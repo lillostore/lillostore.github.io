@@ -1581,6 +1581,91 @@
     color: var(--surface);
   }
 
+  /* a category already in the look keeps a dot, so the full stack stays visible */
+  .vto-cat.has::after {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-inline-start: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: middle;
+    opacity: 0.85;
+  }
+
+  .vto-look {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: var(--s2) var(--s3);
+  }
+
+  .vto-look-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .vto-look-lead {
+    font-weight: 800;
+    color: var(--accent-text);
+  }
+
+  .vto-look-items { display: contents; }
+
+  .vto-look-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .vto-look-cat { font-weight: 400; color: var(--muted); font-size: 0.7rem; }
+
+  .vto-look-x { font-size: 0.62rem; color: var(--accent-text); }
+
+  .vto-order-btn { margin-top: 2px; }
+
+  .vto-sel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    min-height: 1.6em;
+  }
+
+  .vto-sel-row .vto-shade-name { margin: 0; }
+
+  .vto-clear {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
   .vto-strength {
     display: inline-flex;
     padding: 3px;
@@ -1643,6 +1728,9 @@
     .vto-swatch { width: 32px; height: 32px; }
     .vto-label { margin-bottom: 4px; }
     .vto-hint { padding: 6px 10px; font-size: 0.72rem; }
+    .vto-look { padding: 7px 10px; gap: 6px; }
+    .vto-look-line { font-size: 0.74rem; gap: 4px; }
+    .vto-look-item { font-size: 0.7rem; padding: 2px 8px; }
   }
 
   /* ============================================================
@@ -2084,6 +2172,14 @@
         <canvas id="vto-canvas" width="1000" height="1000" role="img" aria-label="Try-on preview"></canvas>
       </div>
 
+      <div id="vto-look" class="vto-look" style="display:none;">
+        <div class="vto-look-line">
+          <span class="vto-look-lead" data-i18n="vtoLookLead">اللوك بتاعك:</span>
+          <span id="vto-look-items" class="vto-look-items"></span>
+        </div>
+        <button id="vto-order-btn" class="add-btn vto-order-btn" type="button" data-i18n="vtoOrderLook">اطلبي اللوك كله</button>
+      </div>
+
       <div>
         <div class="vto-label" data-i18n="vtoModels">اختاري الموديل:</div>
         <div id="vto-models" class="vto-models"></div>
@@ -2105,9 +2201,10 @@
         <div id="vto-strength" class="vto-strength" role="group"></div>
       </div>
 
-      <div id="vto-shade-name" class="vto-shade-name"></div>
-
-      <button id="vto-add-btn" class="add-btn" type="button" style="display:none;">أضيفي للسلة</button>
+      <div class="vto-sel-row">
+        <div id="vto-shade-name" class="vto-shade-name"></div>
+        <button id="vto-clear-btn" class="vto-clear" type="button" style="display:none;" data-i18n="vtoClear">امسحي الدرجة</button>
+      </div>
 
       <div id="vto-hint" class="vto-hint" data-i18n="vtoHint">الألوان دي بتظهر من منتجات الروج الحقيقية في المتجر — من غير أي رفع صور.</div>
     </div>
@@ -2623,14 +2720,21 @@
       aiSend: "إرسال",
       vtoTitle: "جربي على موديل",
       vtoModels: "اختاري الموديل:",
-      vtoSub: "اختاري الموديل والدرجة وشوفي الشكل قبل ما تطلبي",
+      vtoSub: "ركّبي اللوك درجة درجة — كل نوع بيفضل على الوش",
       vtoShadeLabel: "اختاري الدرجة:",
       vtoCatLabel: "اختاري النوع:",
       vtoStrengthLabel: "قوة اللون:",
       vtoEmpty: "الدرجات لسه بتيجي — قريب أوي",
       vtoAdd: "أضيفي للسلة",
       vtoOrderWa: "اطلبي على واتساب",
-      vtoHint: "الدرجات دي لسه تحت المراجعة وهتنزل المتجر قريب.",
+      vtoHint: "الدرجات اللي لسه مش في المتجر بتتطلب على واتساب في رسالة واحدة.",
+      vtoLookLead: "اللوك بتاعك:",
+      vtoOrderLook: "اطلبي اللوك كله",
+      vtoClear: "امسحي الدرجة",
+      vtoRemove: "شيلها من اللوك",
+      vtoAddedLook: function (n) { return n + " في السلة — افتحي السلة وكملي الأوردر"; },
+      vtoWaDone: function (n) { return "فتحنا واتساب — " + n + (n === 1 ? " درجة" : " درجات") + " من اللوك"; },
+      vtoMixedDone: function (a, b) { return a + " في السلة و" + b + " على واتساب"; },
       currency: "جنيه",
       addToCart: "أضف للسلة",
       outOfStock: "نفد المخزون",
@@ -2745,14 +2849,21 @@
       aiSend: "Send",
       vtoTitle: "Try on a model",
       vtoModels: "Pick a model:",
-      vtoSub: "Pick a model and a shade, and see it before you order",
+      vtoSub: "Build the look shade by shade — each category stays on",
       vtoShadeLabel: "Pick a shade:",
       vtoCatLabel: "Pick a category:",
       vtoStrengthLabel: "Colour strength:",
       vtoEmpty: "Shades are on their way — coming soon.",
       vtoAdd: "Add to cart",
       vtoOrderWa: "Order on WhatsApp",
-      vtoHint: "These shades are still under review and are coming to the store soon.",
+      vtoHint: "Shades that are not in the store yet are ordered on WhatsApp in one message.",
+      vtoLookLead: "Your look:",
+      vtoOrderLook: "Order the whole look",
+      vtoClear: "Clear shade",
+      vtoRemove: "Remove from the look",
+      vtoAddedLook: function (n) { return n + " in your cart — open the cart to finish"; },
+      vtoWaDone: function (n) { return "WhatsApp opened with " + n + " shades from the look"; },
+      vtoMixedDone: function (a, b) { return a + " in the cart and " + b + " on WhatsApp"; },
       currency: "EGP",
       addToCart: "Add to cart",
       outOfStock: "Out of stock",
@@ -2982,11 +3093,11 @@
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   }
 
-  function addToCart(productId) {
+  function addToCart(productId, quiet) {
     const prod = findProduct(productId);
     if (!prod) return;
     if (!isInStock(prod)) {
-      showToast(T().outOfStock);
+      if (!quiet) showToast(T().outOfStock);
       return;
     }
     const ci = hasColors(prod) ? colorIndexOf(prod) : 0;
@@ -3007,7 +3118,7 @@
     }
     persistCart();
     renderCartAll();
-    showToast(T().added);
+    if (!quiet) showToast(T().added);
   }
 
   const lineKey = (item) => item.id + "::" + (item.ci || 0);
@@ -3944,15 +4055,32 @@
     const strengthBox = $("vto-strength");
     const emptyEl = $("vto-empty");
     const nameEl = $("vto-shade-name");
-    const addBtn = $("vto-add-btn");
+    const clearBtn = $("vto-clear-btn");
+    const lookBox = $("vto-look");
+    const lookItemsEl = $("vto-look-items");
+    const orderBtn = $("vto-order-btn");
     const closeBtn = $("close-vto-btn");
 
     const photos = {};
     const lipMasks = {};
     let modelIdx = 0;
     let catId = null;
-    let level = 1;
-    const chosen = {};
+
+    /* The look: one shade per category, held while she moves between
+       categories, so setting the lips never wipes the eyes. Each entry keeps
+       the shade's hex as well as its id, so a look already on the face
+       survives the catalogue reloading with a real product behind that
+       colour (the product's shade replaces the demo one). */
+    const look = {};
+    /* Strength is per category too — a strong liner with a light shadow. */
+    const levels = {};
+    const lvlOf = (c) => (levels[c] == null ? 1 : levels[c]);
+
+    /* Paint order, back to front. Foundation evens the skin first, the lenses
+       recolour the iris, the eye make-up builds shadow -> liner -> kohl ->
+       mascara, and the lips go on last so nothing lands on top of them. */
+    const LAYERS = ["foundation", "lens", "eyeshadow", "eyeliner", "kohl", "mascara", "lip"];
+
     let loading = null;
 
     const HEX_RE = /^#[0-9a-f]{6}$/i;
@@ -3998,11 +4126,51 @@
       return list;
     }
 
+    const shadeById = (cat, id) => (cat && id ? (shades(cat).find((s) => s.id === id) || null) : null);
+
+    function setShade(cat, id) {
+      const s = shadeById(cat, id);
+      if (!s) return;
+      look[cat] = { id: s.id, hex: hexKey(s.hex) };
+    }
+
+    /* The shade in a category as the catalogue has it now: the same colour
+       first (so a real product takes over from its demo shade), the same id
+       second. Null when that colour is gone from the store. */
+    function shadeFor(cat) {
+      const sel = look[cat];
+      if (!sel) return null;
+      const list = shades(cat);
+      return list.find((s) => hexKey(s.hex) === sel.hex) || list.find((s) => s.id === sel.id) || null;
+    }
+
+    /* Everything she is wearing, in the order it goes on. Only categories she
+       actually set appear here: the catalogue is never part of the look. */
+    function lookItems() {
+      return LAYERS.filter((c) => look[c]).map((c) => {
+        const shade = shadeFor(c);
+        if (!shade) return null;
+        const prod = productForShade(c, shade.hex);
+        return { cat: c, shade: shade, lvl: lvlOf(c), prod: prod, stocked: !!(prod && isInStock(prod)) };
+      }).filter(Boolean);
+    }
+
     /* The store takes its orders on WhatsApp, so a shade with no product
-       behind it is ordered there instead of becoming a cart line. */
-    function shadeOrderUrl(cat, shade) {
-      const c = CATS.find((x) => x.id === cat);
-      const msg = `عايزة أطلب: ${c ? c.ar : ""} — ${shade.name || shade.name_en || ""}`;
+       behind it (or one that is sold out) is ordered there instead of
+       becoming a cart line. One message carries the whole WhatsApp side of
+       the look, and says so when the rest went to the cart. */
+    function lookOrderUrl(items, cartedCount) {
+      const catName = (id) => { const c = CATS.find((x) => x.id === id); return c ? L(c.ar, c.en) : ""; };
+      const lines = items.map((it) => "- " + catName(it.cat) + ": " + shadeLabel(it.shade));
+      const head = currentLang === "en"
+        ? "I'd like to order this look from Lillo Store:"
+        : "عايزة أطلب اللوك ده من ليلو ستور:";
+      const tail = cartedCount
+        ? (currentLang === "en"
+            ? "(" + cartedCount + " more shades from the look are in my cart on the site)"
+            : "(" + cartedCount + " درجات تانية من اللوك في السلة على الموقع)")
+        : "";
+      const msg = [head].concat(lines, tail ? [tail] : []).join("\n");
       return "https://wa.me/" + STORE_CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
     }
     const catsWithShades = () => CATS.filter((c) => shades(c.id).length);
@@ -4290,6 +4458,12 @@
     function drawLens(model, shade, lvl) {
       const st = ST[lvl].lens;
       const tgt = hexToHsl(shade.hex);
+      const tgtRgb = hexToRgb(shade.hex);
+      /* A shade with colour in it sets the iris hue; a near-neutral shade
+         (a grey lens) leaves the iris its own hue and only takes the colour
+         out of it, so grey stays grey instead of sliding round the wheel
+         into blue. The mix below adds the shade's own cast back on top. */
+      const hueW = Math.min(1, Math.max(0, (tgt.s - 0.12) / 0.10));
       ["L", "R"].forEach((k) => {
         const e = model.eyes[k];
         if (!e) return;
@@ -4331,19 +4505,25 @@
             const src = rgbToHsl(r0, g0, b0);
             let dh = tgt.h - src.h;
             if (dh > 0.5) dh -= 1; else if (dh < -0.5) dh += 1;
-            const nh = (src.h + dh * w + 1) % 1;
-            const ns = src.s + (Math.max(tgt.s, 0.30) - src.s) * w;
+            const nh = (src.h + dh * hueW + 1) % 1;
+            const ns = src.s + (Math.max(tgt.s, 0.05) - src.s) * Math.min(1, w * 2.2);
             const nl = src.l + (tgt.l - src.l) * w * 0.30;
             const c = hslToRgb(nh, ns, nl);
-            d[i] = c[0] * 255;
-            d[i + 1] = c[1] * 255;
-            d[i + 2] = c[2] * 255;
+            /* a neutral shade still leaves its own cast (a cool steel grey)
+               by tinting toward the shade itself, never by rotating the hue */
+            const mix = (1 - hueW) * w * 0.30;
+            d[i] = 255 * (c[0] * (1 - mix) + tgtRgb[0] * mix);
+            d[i + 1] = 255 * (c[1] * (1 - mix) + tgtRgb[1] * mix);
+            d[i + 2] = 255 * (c[2] * (1 - mix) + tgtRgb[2] * mix);
           }
         }
         ctx.putImageData(img, X, Y);
       });
     }
 
+    /* Repaints the whole stack from the bare photo on every change, in
+       LAYERS order, each category at its own strength. Nothing is composited
+       on top of an older state, so no layer can drift out of order. */
     function paint() {
       const model = TRYON_MODELS[modelIdx];
       const img = photos[model.id];
@@ -4353,39 +4533,50 @@
       ctx.clearRect(0, 0, SIZE, SIZE);
       if (!img) return;
       ctx.drawImage(img, 0, 0, SIZE, SIZE);
-      const list = catId ? shades(catId) : [];
-      const shade = list.find((s) => s.id === chosen[catId]);
-      if (!shade) return;
-      if (catId === "lip") drawLip(model, shade, level);
-      else if (catId === "eyeshadow") drawShadow(model, shade, level);
-      else if (catId === "eyeliner") drawLiner(model, shade, level);
-      else if (catId === "kohl") drawKohl(model, shade, level);
-      else if (catId === "mascara") drawMascara(model, shade, level);
-      else if (catId === "lens") drawLens(model, shade, level);
-      else if (catId === "foundation") drawFoundation(model, shade, level);
-      ctx.globalCompositeOperation = "source-over";
-      ctx.globalAlpha = 1;
-      ctx.filter = "none";
+      LAYERS.forEach((cat) => {
+        const shade = shadeFor(cat);
+        if (!shade) return;
+        const lvl = lvlOf(cat);
+        if (cat === "foundation") drawFoundation(model, shade, lvl);
+        else if (cat === "lens") drawLens(model, shade, lvl);
+        else if (cat === "eyeshadow") drawShadow(model, shade, lvl);
+        else if (cat === "eyeliner") drawLiner(model, shade, lvl);
+        else if (cat === "kohl") drawKohl(model, shade, lvl);
+        else if (cat === "mascara") drawMascara(model, shade, lvl);
+        else if (cat === "lip") drawLip(model, shade, lvl);
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+        ctx.filter = "none";
+      });
     }
 
     /* ---------- UI ---------- */
     function markSelection() {
-      const list = catId ? shades(catId) : [];
-      catsBox.querySelectorAll("[data-cat]").forEach((b) => b.classList.toggle("on", b.dataset.cat === catId));
-      shadesBox.querySelectorAll("[data-shade]").forEach((b) => b.classList.toggle("on", b.dataset.shade === chosen[catId]));
-      strengthBox.querySelectorAll("[data-lvl]").forEach((b) => b.classList.toggle("on", Number(b.dataset.lvl) === level));
-      const sel = list.find((s) => s.id === chosen[catId]);
+      catsBox.querySelectorAll("[data-cat]").forEach((b) => {
+        b.classList.toggle("on", b.dataset.cat === catId);
+        b.classList.toggle("has", !!look[b.dataset.cat]);
+      });
+      const sel = shadeFor(catId);
+      shadesBox.querySelectorAll("[data-shade]").forEach((b) => b.classList.toggle("on", !!sel && b.dataset.shade === sel.id));
+      const lvl = lvlOf(catId);
+      strengthBox.querySelectorAll("[data-lvl]").forEach((b) => b.classList.toggle("on", Number(b.dataset.lvl) === lvl));
       nameEl.textContent = sel ? shadeLabel(sel) : "";
-      if (sel) {
-        addBtn.style.display = "";
-        const prod = productForShade(catId, sel.hex);
-        const price = Number(prod ? prod.price : 0);
-        addBtn.textContent = !prod
-          ? T().vtoOrderWa
-          : (price > 0 ? T().vtoAdd + " — " + price + " " + T().currency : T().vtoAdd);
-      } else {
-        addBtn.style.display = "none";
-      }
+      clearBtn.style.display = sel ? "" : "none";
+    }
+
+    /* The line under the stage: what she is wearing right now, each item a
+       tap away from being removed, and one button that orders this look. */
+    function renderLook() {
+      const items = lookItems();
+      lookBox.style.display = items.length ? "" : "none";
+      lookItemsEl.innerHTML = items.map((it, i) => {
+        const c = CATS.find((x) => x.id === it.cat);
+        return '<button type="button" class="vto-look-item" data-drop="' + it.cat + '" title="' + esc(T().vtoRemove) + '" aria-label="' + esc((c ? L(c.ar, c.en) + " " : "") + shadeLabel(it.shade)) + '">' +
+            '<span class="vto-look-cat">' + esc(c ? L(c.ar, c.en) : "") + "</span> " + esc(shadeLabel(it.shade)) +
+            '<span class="vto-look-x" aria-hidden="true">✕</span>' +
+          "</button>";
+      }).join("");
+      orderBtn.textContent = items.length ? T().vtoOrderLook + " (" + items.length + ")" : T().vtoOrderLook;
     }
 
     function renderUI() {
@@ -4393,7 +4584,6 @@
       if (!cats.some((c) => c.id === catId)) catId = cats.length ? cats[0].id : null;
       const hasShades = cats.length > 0;
       const list = catId ? shades(catId) : [];
-      if (catId && !list.some((s) => s.id === chosen[catId])) chosen[catId] = list.length ? list[0].id : null;
 
       modelsBox.innerHTML = TRYON_MODELS.map((m, i) =>
         '<button type="button" class="vto-model' + (i === modelIdx ? " on" : "") + '" data-model="' + i + '" aria-label="' + esc(L(m.label, m.label_en)) + '">' +
@@ -4411,16 +4601,17 @@
       shadesBox.style.display = list.length ? "flex" : "none";
       emptyEl.style.display = hasShades ? "none" : "block";
       shadesBox.innerHTML = list.map((s) =>
-        '<button type="button" class="vto-swatch' + (s.id === chosen[catId] ? " on" : "") + '" data-shade="' + esc(s.id) + '" style="background:' + esc(s.hex) + '" title="' + esc(shadeLabel(s)) + '" aria-label="' + esc(shadeLabel(s)) + '"></button>'
+        '<button type="button" class="vto-swatch' + (s.id === (shadeFor(catId) || {}).id ? " on" : "") + '" data-shade="' + esc(s.id) + '" style="background:' + esc(s.hex) + '" title="' + esc(shadeLabel(s)) + '" aria-label="' + esc(shadeLabel(s)) + '"></button>'
       ).join("");
 
       strengthGroup.style.display = hasShades ? "" : "none";
       strengthBox.style.display = list.length ? "flex" : "none";
       strengthBox.innerHTML = STRENGTHS.map((s, i) =>
-        '<button type="button" class="vto-str' + (i === level ? " on" : "") + '" data-lvl="' + i + '">' + esc(L(s.ar, s.en)) + "</button>"
+        '<button type="button" class="vto-str' + (i === lvlOf(catId) ? " on" : "") + '" data-lvl="' + i + '">' + esc(L(s.ar, s.en)) + "</button>"
       ).join("");
 
       markSelection();
+      renderLook();
       nameEl.style.display = hasShades ? "" : "none";
       /* Shown while any shade on screen has no product behind it, and gone by
          itself once every shade is a real product. */
@@ -4477,30 +4668,53 @@
       renderUI();
     });
 
+    /* Tap a shade to set that category. Tapping the shade already on the
+       face takes the category off again. Nothing touches the other
+       categories, so the look builds up instead of replacing itself. */
     shadesBox.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-shade]");
-      if (!btn) return;
-      chosen[catId] = btn.dataset.shade;
-      markSelection();
-      paint();
+      if (!btn || !catId) return;
+      const sel = shadeFor(catId);
+      if (sel && sel.id === btn.dataset.shade) delete look[catId];
+      else setShade(catId, btn.dataset.shade);
+      renderUI();
     });
 
     strengthBox.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-lvl]");
-      if (!btn) return;
+      if (!btn || !catId) return;
       const next = Number(btn.dataset.lvl);
-      if (next === level) return;
-      level = next;
-      markSelection();
-      paint();
+      if (lvlOf(catId) === next) return;
+      levels[catId] = next;
+      renderUI();
     });
 
-    addBtn.addEventListener("click", () => {
-      const sel = (catId ? shades(catId) : []).find((s) => s.id === chosen[catId]);
-      if (!sel) return;
-      const prod = productForShade(catId, sel.hex);
-      if (prod) { addToCart(prod.id); return; }
-      window.open(shadeOrderUrl(catId, sel), "_blank", "noopener");
+    clearBtn.addEventListener("click", () => {
+      if (!catId || !look[catId]) return;
+      delete look[catId];
+      renderUI();
+    });
+
+    lookItemsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-drop]");
+      if (!btn) return;
+      delete look[btn.dataset.drop];
+      renderUI();
+    });
+
+    /* One action for the whole look. Shades with a product go to the cart,
+       shades without one go to WhatsApp in a single message; a mixed look
+       does both and says what it did. */
+    orderBtn.addEventListener("click", () => {
+      const items = lookItems();
+      if (!items.length) return;
+      const carted = items.filter((it) => it.stocked);
+      const rest = items.filter((it) => !it.stocked);
+      carted.forEach((it) => addToCart(it.prod.id, true));
+      if (rest.length) window.open(lookOrderUrl(rest, carted.length), "_blank", "noopener");
+      if (carted.length && rest.length) showToast(T().vtoMixedDone(carted.length, rest.length));
+      else if (carted.length) { showToast(T().vtoAddedLook(carted.length)); openCart(); }
+      else showToast(T().vtoWaDone(rest.length));
     });
 
     document.addEventListener("lillo:catalog", () => {
