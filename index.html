@@ -1510,6 +1510,7 @@
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
+    flex: 0 0 auto;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--r-md);
@@ -1633,6 +1634,15 @@
     border-radius: var(--r-sm);
     padding: var(--s2) var(--s3);
     line-height: 1.55;
+  }
+
+  @media (max-width: 430px) {
+    .vto-panel { padding: var(--s3); gap: var(--s2); max-height: 94dvh; }
+    .vto-stage { max-width: 260px; align-self: center; }
+    .vto-model { width: 52px; height: 52px; }
+    .vto-swatch { width: 32px; height: 32px; }
+    .vto-label { margin-bottom: 4px; }
+    .vto-hint { padding: 6px 10px; font-size: 0.72rem; }
   }
 
   /* ============================================================
@@ -2619,7 +2629,8 @@
       vtoStrengthLabel: "قوة اللون:",
       vtoEmpty: "الدرجات لسه بتيجي — قريب أوي",
       vtoAdd: "أضيفي للسلة",
-      vtoHint: "كل درجة هنا جاية من منتج حقيقي في المتجر — من غير أي رفع صور، ومفيش حاجة بتطلع من جهازك.",
+      vtoOrderWa: "اطلبي على واتساب",
+      vtoHint: "الدرجات دي لسه تحت المراجعة وهتنزل المتجر قريب.",
       currency: "جنيه",
       addToCart: "أضف للسلة",
       outOfStock: "نفد المخزون",
@@ -2740,7 +2751,8 @@
       vtoStrengthLabel: "Colour strength:",
       vtoEmpty: "Shades are on their way — coming soon.",
       vtoAdd: "Add to cart",
-      vtoHint: "Every shade here comes from a real product in the store — no photo upload, nothing leaves your device.",
+      vtoOrderWa: "Order on WhatsApp",
+      vtoHint: "These shades are still under review and are coming to the store soon.",
       currency: "EGP",
       addToCart: "Add to cart",
       outOfStock: "Out of stock",
@@ -3538,7 +3550,8 @@
        eyes.*.wg      wing quad off the outer corner
        eyes.*.br      brow band (kept out of the foundation wash)
        eyes.*.iris    iris centre + radius
-       skin           median skin colour inside the face oval */
+       skin           median skin colour inside the face oval
+       oval           face outline, used by the foundation wash */
     const TRYON_MODELS = [
       {
         id: "fair-hijab",
@@ -3560,6 +3573,13 @@
           ]
         },
         skin: [0.682,0.498,0.404],
+          oval: [
+            [0.4300,0.2830],[0.4790,0.2886],[0.5255,0.3050],[0.5672,0.3314],[0.6020,0.3666],[0.6282,0.4087],
+            [0.6445,0.4556],[0.6500,0.5050],[0.6445,0.5544],[0.6282,0.6013],[0.6020,0.6434],[0.5672,0.6786],
+            [0.5255,0.7050],[0.4790,0.7214],[0.4300,0.7270],[0.3810,0.7214],[0.3345,0.7050],[0.2928,0.6786],
+            [0.2580,0.6434],[0.2318,0.6013],[0.2155,0.5544],[0.2100,0.5050],[0.2155,0.4556],[0.2318,0.4087],
+            [0.2580,0.3666],[0.2928,0.3314],[0.3345,0.3050],[0.3810,0.2886]
+          ],
         eyes: {
           L: {
             up: [[.4551,.4283],[.4513,.4235],[.4470,.4191],[.4425,.4149],[.4377,.4111],[.4325,.4078],[.4271,.4049],[.4214,.4025],[.4155,.4008],[.4095,.3998],[.4033,.3995],[.3972,.3998],[.3911,.4006],[.3853,.4024],[.3796,.4049],[.3743,.4079],[.3690,.4110]],
@@ -3603,6 +3623,13 @@
             ]
         },
         skin: [0.608,0.400,0.353],
+          oval: [
+            [0.4780,0.1050],[0.5305,0.1140],[0.5804,0.1407],[0.6251,0.1835],[0.6625,0.2405],[0.6906,0.3088],
+            [0.7081,0.3849],[0.7140,0.4650],[0.7081,0.5451],[0.6906,0.6212],[0.6625,0.6895],[0.6251,0.7465],
+            [0.5804,0.7893],[0.5305,0.8160],[0.4780,0.8250],[0.4255,0.8160],[0.3756,0.7893],[0.3309,0.7465],
+            [0.2935,0.6895],[0.2654,0.6212],[0.2479,0.5451],[0.2420,0.4650],[0.2479,0.3849],[0.2654,0.3088],
+            [0.2935,0.2405],[0.3309,0.1835],[0.3756,0.1407],[0.4255,0.1140]
+          ],
         eyes: {
           L: {
             up: [[.3748,.4196],[.3695,.4135],[.3635,.4081],[.3572,.4030],[.3505,.3985],[.3434,.3947],[.3360,.3914],[.3283,.3890],[.3204,.3874],[.3124,.3870],[.3043,.3877],[.2965,.3897],[.2890,.3926],[.2825,.3973],[.2769,.4032],[.2726,.4100],[.2695,.4175]],
@@ -3646,6 +3673,13 @@
           ]
         },
         skin: [0.584,0.380,0.263],
+          oval: [
+            [0.4200,0.1000],[0.4830,0.1093],[0.5428,0.1366],[0.5964,0.1807],[0.6413,0.2393],[0.6750,0.3095],
+            [0.6959,0.3877],[0.7030,0.4700],[0.6959,0.5523],[0.6750,0.6305],[0.6413,0.7007],[0.5964,0.7593],
+            [0.5428,0.8034],[0.4830,0.8307],[0.4200,0.8400],[0.3570,0.8307],[0.2972,0.8034],[0.2436,0.7593],
+            [0.1987,0.7007],[0.1650,0.6305],[0.1441,0.5523],[0.1370,0.4700],[0.1441,0.3877],[0.1650,0.3095],
+            [0.1987,0.2393],[0.2436,0.1807],[0.2972,0.1366],[0.3570,0.1093]
+          ],
         eyes: {
           L: {
             up: [[.4087,.4327],[.4032,.4253],[.3970,.4185],[.3907,.4119],[.3837,.4059],[.3760,.4008],[.3680,.3964],[.3595,.3928],[.3507,.3904],[.3415,.3892],[.3323,.3890],[.3232,.3897],[.3141,.3913],[.3053,.3938],[.2972,.3981],[.2899,.4036],[.2833,.4101]],
@@ -3689,6 +3723,13 @@
             ]
         },
         skin: [0.710,0.435,0.302],
+          oval: [
+            [0.5100,0.1350],[0.5667,0.1447],[0.6206,0.1731],[0.6690,0.2190],[0.7094,0.2800],[0.7397,0.3530],
+            [0.7586,0.4343],[0.7650,0.5200],[0.7586,0.6057],[0.7397,0.6870],[0.7094,0.7600],[0.6690,0.8210],
+            [0.6206,0.8669],[0.5667,0.8953],[0.5100,0.9050],[0.4533,0.8953],[0.3994,0.8669],[0.3510,0.8210],
+            [0.3106,0.7600],[0.2803,0.6870],[0.2614,0.6057],[0.2550,0.5200],[0.2614,0.4343],[0.2803,0.3530],
+            [0.3106,0.2800],[0.3510,0.2190],[0.3994,0.1731],[0.4533,0.1447]
+          ],
         eyes: {
           L: {
             up: [[.4209,.4061],[.4157,.3999],[.4098,.3944],[.4036,.3893],[.3970,.3846],[.3901,.3805],[.3828,.3768],[.3754,.3737],[.3676,.3715],[.3597,.3701],[.3516,.3696],[.3436,.3703],[.3357,.3718],[.3281,.3745],[.3212,.3787],[.3151,.3840],[.3097,.3900]],
@@ -3732,6 +3773,13 @@
             ]
         },
         skin: [0.506,0.392,0.329],
+          oval: [
+            [0.4900,0.1370],[0.5552,0.1469],[0.6171,0.1759],[0.6727,0.2227],[0.7191,0.2850],[0.7540,0.3595],
+            [0.7757,0.4425],[0.7830,0.5300],[0.7757,0.6175],[0.7540,0.7005],[0.7191,0.7750],[0.6727,0.8373],
+            [0.6171,0.8841],[0.5552,0.9131],[0.4900,0.9230],[0.4248,0.9131],[0.3629,0.8841],[0.3073,0.8373],
+            [0.2609,0.7750],[0.2260,0.7005],[0.2043,0.6175],[0.1970,0.5300],[0.2043,0.4425],[0.2260,0.3595],
+            [0.2609,0.2850],[0.3073,0.2227],[0.3629,0.1759],[0.4248,0.1469]
+          ],
         eyes: {
           L: {
             up: [[.2994,.4231],[.2940,.4173],[.2878,.4123],[.2814,.4076],[.2745,.4037],[.2671,.4007],[.2596,.3982],[.2518,.3964],[.2439,.3954],[.2360,.3950],[.2280,.3953],[.2201,.3963],[.2124,.3981],[.2049,.4008],[.1984,.4053],[.1930,.4111],[.1901,.4185]],
@@ -3774,6 +3822,60 @@
       { id: "foundation", ar: "كريم أساس",   en: "Foundation" }
     ];
     const CAT_IDS = CATS.map((c) => c.id);
+
+    /* Shades the store does not stock yet. They exist so the try-on can be
+       seen and used today, while Eyad adds real product colours. A shade here
+       carries no product id and no price: it is shown, and ordered on
+       WhatsApp, until a catalogue product with the same hex in the same
+       category appears. Then that product's shade replaces it in the list and
+       the button becomes the normal add-to-cart, with no edit to this array. */
+    const DEMO_SHADES = [
+      /* ---- روج ---- */
+      { id: "__shade-lip-true-red",   cat: "lip",        hex: "#C8102E", name: "أحمر صريح",  name_en: "True Red"      },
+      { id: "__shade-lip-red-brown",  cat: "lip",        hex: "#8E2E28", name: "بني محمر",   name_en: "Red-Brown"     },
+      { id: "__shade-lip-nude",       cat: "lip",        hex: "#BE8B78", name: "نيود",       name_en: "Nude"          },
+      { id: "__shade-lip-rose",       cat: "lip",        hex: "#B25E6E", name: "روز",        name_en: "Rose"          },
+      { id: "__shade-lip-pink",       cat: "lip",        hex: "#D6357A", name: "بينك فاقع",  name_en: "Bright Pink"   },
+      { id: "__shade-lip-berry",      cat: "lip",        hex: "#6E2140", name: "بيري",       name_en: "Berry"         },
+      { id: "__shade-lip-warm-brown", cat: "lip",        hex: "#7D4A33", name: "بني دافئ",   name_en: "Warm Brown"    },
+      { id: "__shade-lip-coral",      cat: "lip",        hex: "#E2664E", name: "كورال",      name_en: "Coral"         },
+
+      /* ---- آيشادو ---- */
+      { id: "__shade-es-warm-brown",  cat: "eyeshadow",  hex: "#8A5A3B", name: "بني دافئ",   name_en: "Warm Brown"    },
+      { id: "__shade-es-burgundy",    cat: "eyeshadow",  hex: "#6B2233", name: "خمري",       name_en: "Burgundy"      },
+      { id: "__shade-es-bronze",      cat: "eyeshadow",  hex: "#A9762F", name: "برونزي",     name_en: "Bronze"        },
+      { id: "__shade-es-mauve",       cat: "eyeshadow",  hex: "#7A4A63", name: "موف",        name_en: "Mauve"         },
+      { id: "__shade-es-pearl",       cat: "eyeshadow",  hex: "#C8A98A", name: "بيج لامع",   name_en: "Shimmer Beige" },
+
+      /* ---- آيلاينر ---- */
+      { id: "__shade-el-black",       cat: "eyeliner",   hex: "#111111", name: "أسود",       name_en: "Black"         },
+      { id: "__shade-el-brown",       cat: "eyeliner",   hex: "#3A2418", name: "بني غامق",   name_en: "Dark Brown"    },
+      { id: "__shade-el-navy",        cat: "eyeliner",   hex: "#1B2A4A", name: "كحلي",       name_en: "Navy"          },
+      { id: "__shade-el-olive",       cat: "eyeliner",   hex: "#3E4A22", name: "زيتي",       name_en: "Olive"         },
+
+      /* ---- كحل ---- */
+      { id: "__shade-ko-black",       cat: "kohl",       hex: "#0E0E0E", name: "أسود",       name_en: "Black"         },
+      { id: "__shade-ko-brown",       cat: "kohl",       hex: "#4A3324", name: "بني ترابي",  name_en: "Earthy Brown"  },
+      { id: "__shade-ko-navy",        cat: "kohl",       hex: "#1E2C4A", name: "أزرق ليلي",  name_en: "Midnight Blue" },
+
+      /* ---- ماسكارا ---- */
+      { id: "__shade-ma-black",       cat: "mascara",    hex: "#0F0F0F", name: "أسود",       name_en: "Black"         },
+      { id: "__shade-ma-brown",       cat: "mascara",    hex: "#3B2A1E", name: "بني",        name_en: "Brown"         },
+      { id: "__shade-ma-blue",        cat: "mascara",    hex: "#16233D", name: "أزرق داكن",  name_en: "Deep Blue"     },
+
+      /* ---- عدسات ملونة ---- */
+      { id: "__shade-le-grey",        cat: "lens",       hex: "#8E9AA6", name: "رمادي",      name_en: "Grey"          },
+      { id: "__shade-le-honey",       cat: "lens",       hex: "#B07A2E", name: "عسلي",       name_en: "Honey"         },
+      { id: "__shade-le-green",       cat: "lens",       hex: "#4E7A52", name: "أخضر",       name_en: "Green"         },
+      { id: "__shade-le-blue",        cat: "lens",       hex: "#3E6FA8", name: "أزرق",       name_en: "Blue"          },
+      { id: "__shade-le-hazel",       cat: "lens",       hex: "#9A6B3F", name: "بني فاتح",   name_en: "Light Brown"   },
+
+      /* ---- كريم أساس ---- */
+      { id: "__shade-fo-light",       cat: "foundation", hex: "#E8C4A8", name: "فاتح",       name_en: "Light"         },
+      { id: "__shade-fo-medium",      cat: "foundation", hex: "#D3A379", name: "متوسط",      name_en: "Medium"        },
+      { id: "__shade-fo-tan",         cat: "foundation", hex: "#B07E52", name: "قمحي",       name_en: "Tan"           },
+      { id: "__shade-fo-deep",        cat: "foundation", hex: "#8A5A38", name: "غامق",       name_en: "Deep"          }
+    ];
 
     /* The three steps of the strength control. */
     const STRENGTHS = [
@@ -3861,8 +3963,22 @@
       const raw = p && p.tryOn && p.tryOn.category ? String(p.tryOn.category).toLowerCase() : "lip";
       return CAT_IDS.indexOf(raw) === -1 ? "lip" : raw;
     }
+    const hexKey = (h) => String(h == null ? "" : h).trim().toLowerCase();
+
+    /* The product a shade is sold as, or null when the store does not stock
+       that colour yet. This is the only thing that decides where the button
+       goes: a real product means the normal cart, no product means a WhatsApp
+       order. Nothing here tests whether a shade came from DEMO_SHADES. */
+    function productForShade(cat, hex) {
+      const h = hexKey(hex);
+      if (!h) return null;
+      return (allProducts || []).find((p) =>
+        p && p.tryOn && catOf(p) === cat && hexKey(p.tryOn.hex) === h
+      ) || null;
+    }
+
     function shades(cat) {
-      return (allProducts || [])
+      const list = (allProducts || [])
         .filter((p) => p && p.tryOn && HEX_RE.test(String(p.tryOn.hex || "").trim()) && catOf(p) === cat)
         .map((p) => ({
           id: p.id,
@@ -3871,6 +3987,23 @@
           name_en: p.tryOn.name_en || p.name_en || p.name || "",
           price: p.price
         }));
+      /* A shade a product already covers is skipped, so the catalogue's own
+         shade (with its price) is the only one on screen for that colour. */
+      const stocked = new Set(list.map((s) => hexKey(s.hex)));
+      DEMO_SHADES.forEach((d) => {
+        if (d.cat !== cat || stocked.has(hexKey(d.hex))) return;
+        stocked.add(hexKey(d.hex));
+        list.push({ id: d.id, hex: d.hex, name: d.name, name_en: d.name_en, price: 0 });
+      });
+      return list;
+    }
+
+    /* The store takes its orders on WhatsApp, so a shade with no product
+       behind it is ordered there instead of becoming a cart line. */
+    function shadeOrderUrl(cat, shade) {
+      const c = CATS.find((x) => x.id === cat);
+      const msg = `عايزة أطلب: ${c ? c.ar : ""} — ${shade.name || shade.name_en || ""}`;
+      return "https://wa.me/" + STORE_CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
     }
     const catsWithShades = () => CATS.filter((c) => shades(c.id).length);
 
@@ -4245,8 +4378,11 @@
       nameEl.textContent = sel ? shadeLabel(sel) : "";
       if (sel) {
         addBtn.style.display = "";
-        const price = Number(sel.price);
-        addBtn.textContent = price > 0 ? T().vtoAdd + " — " + price + " " + T().currency : T().vtoAdd;
+        const prod = productForShade(catId, sel.hex);
+        const price = Number(prod ? prod.price : 0);
+        addBtn.textContent = !prod
+          ? T().vtoOrderWa
+          : (price > 0 ? T().vtoAdd + " — " + price + " " + T().currency : T().vtoAdd);
       } else {
         addBtn.style.display = "none";
       }
@@ -4286,7 +4422,10 @@
 
       markSelection();
       nameEl.style.display = hasShades ? "" : "none";
-      hintEl.style.display = hasShades ? "" : "none";
+      /* Shown while any shade on screen has no product behind it, and gone by
+         itself once every shade is a real product. */
+      const unstocked = cats.some((c) => shades(c.id).some((s) => !productForShade(c.id, s.hex)));
+      hintEl.style.display = unstocked ? "" : "none";
       paint();
     }
 
@@ -4359,7 +4498,9 @@
     addBtn.addEventListener("click", () => {
       const sel = (catId ? shades(catId) : []).find((s) => s.id === chosen[catId]);
       if (!sel) return;
-      addToCart(sel.id);
+      const prod = productForShade(catId, sel.hex);
+      if (prod) { addToCart(prod.id); return; }
+      window.open(shadeOrderUrl(catId, sel), "_blank", "noopener");
     });
 
     document.addEventListener("lillo:catalog", () => {
