@@ -1838,7 +1838,7 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3c3.2 3.8 6 6.4 6 9.6A6 6 0 0 1 6 12.6C6 9.4 8.8 6.8 12 3z"></path>
         </svg>
-        <span data-i18n="vtoLabel">تجربة الروج</span>
+        <span data-i18n="vtoLabel">جربي على موديل</span>
       </button>
     </div>
 
@@ -2079,18 +2079,18 @@
         <div id="vto-models" class="vto-models"></div>
       </div>
 
-      <div>
+      <div id="vto-category-group">
         <div class="vto-label" data-i18n="vtoCatLabel">اختاري النوع:</div>
         <div id="vto-cats" class="vto-cats"></div>
       </div>
 
       <div>
-        <div class="vto-label" data-i18n="vtoShadeLabel">اختاري الدرجة:</div>
+        <div id="vto-shade-label" class="vto-label" data-i18n="vtoShadeLabel">اختاري الدرجة:</div>
         <div id="vto-shades" class="vto-shades"></div>
         <div id="vto-empty" class="vto-empty" data-i18n="vtoEmpty" style="display:none;"></div>
       </div>
 
-      <div>
+      <div id="vto-strength-group">
         <div class="vto-label" data-i18n="vtoStrengthLabel">قوة اللون:</div>
         <div id="vto-strength" class="vto-strength" role="group"></div>
       </div>
@@ -2099,7 +2099,7 @@
 
       <button id="vto-add-btn" class="add-btn" type="button" style="display:none;">أضيفي للسلة</button>
 
-      <div class="vto-hint" data-i18n="vtoHint">الألوان دي بتظهر من منتجات الروج الحقيقية في المتجر — من غير أي رفع صور.</div>
+      <div id="vto-hint" class="vto-hint" data-i18n="vtoHint">الألوان دي بتظهر من منتجات الروج الحقيقية في المتجر — من غير أي رفع صور.</div>
     </div>
   </div>
 
@@ -2617,7 +2617,7 @@
       vtoShadeLabel: "اختاري الدرجة:",
       vtoCatLabel: "اختاري النوع:",
       vtoStrengthLabel: "قوة اللون:",
-      vtoEmpty: "لسه مفيش درجات متاحة. أول ما تضيفي منتجات بألوانها هتظهر هنا.",
+      vtoEmpty: "الدرجات لسه بتيجي — قريب أوي",
       vtoAdd: "أضيفي للسلة",
       vtoHint: "كل درجة هنا جاية من منتج حقيقي في المتجر — من غير أي رفع صور، ومفيش حاجة بتطلع من جهازك.",
       currency: "جنيه",
@@ -2738,7 +2738,7 @@
       vtoShadeLabel: "Pick a shade:",
       vtoCatLabel: "Pick a category:",
       vtoStrengthLabel: "Colour strength:",
-      vtoEmpty: "No shades yet. They show up here as soon as products with colours are added.",
+      vtoEmpty: "Shades are on their way — coming soon.",
       vtoAdd: "Add to cart",
       vtoHint: "Every shade here comes from a real product in the store — no photo upload, nothing leaves your device.",
       currency: "EGP",
@@ -3834,6 +3834,10 @@
     const ctx = canvas.getContext("2d");
     const modelsBox = $("vto-models");
     const catsBox = $("vto-cats");
+    const categoryGroup = $("vto-category-group");
+    const shadeLabelEl = $("vto-shade-label");
+    const strengthGroup = $("vto-strength-group");
+    const hintEl = $("vto-hint");
     const shadesBox = $("vto-shades");
     const strengthBox = $("vto-strength");
     const emptyEl = $("vto-empty");
@@ -4251,6 +4255,7 @@
     function renderUI() {
       const cats = catsWithShades();
       if (!cats.some((c) => c.id === catId)) catId = cats.length ? cats[0].id : null;
+      const hasShades = cats.length > 0;
       const list = catId ? shades(catId) : [];
       if (catId && !list.some((s) => s.id === chosen[catId])) chosen[catId] = list.length ? list[0].id : null;
 
@@ -4260,28 +4265,33 @@
         "</button>"
       ).join("");
 
+      categoryGroup.style.display = hasShades ? "" : "none";
       catsBox.style.display = cats.length ? "flex" : "none";
       catsBox.innerHTML = cats.map((c) =>
         '<button type="button" class="vto-cat' + (c.id === catId ? " on" : "") + '" data-cat="' + c.id + '">' + esc(L(c.ar, c.en)) + "</button>"
       ).join("");
 
+      shadeLabelEl.style.display = hasShades ? "" : "none";
       shadesBox.style.display = list.length ? "flex" : "none";
-      emptyEl.style.display = list.length ? "none" : "block";
+      emptyEl.style.display = hasShades ? "none" : "block";
       shadesBox.innerHTML = list.map((s) =>
         '<button type="button" class="vto-swatch' + (s.id === chosen[catId] ? " on" : "") + '" data-shade="' + esc(s.id) + '" style="background:' + esc(s.hex) + '" title="' + esc(shadeLabel(s)) + '" aria-label="' + esc(shadeLabel(s)) + '"></button>'
       ).join("");
 
+      strengthGroup.style.display = hasShades ? "" : "none";
       strengthBox.style.display = list.length ? "flex" : "none";
       strengthBox.innerHTML = STRENGTHS.map((s, i) =>
         '<button type="button" class="vto-str' + (i === level ? " on" : "") + '" data-lvl="' + i + '">' + esc(L(s.ar, s.en)) + "</button>"
       ).join("");
 
       markSelection();
+      nameEl.style.display = hasShades ? "" : "none";
+      hintEl.style.display = hasShades ? "" : "none";
       paint();
     }
 
     function syncChip() {
-      fab.style.display = catsWithShades().length ? "" : "none";
+      fab.style.display = "";
     }
 
     function loadPhotos() {
