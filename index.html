@@ -4718,13 +4718,18 @@
     const picked = hasColors(prod) ? pColors(prod)[ci] : null;
     const variant = (picked && picked.productId) ? (allProducts.find((p) => p.id === picked.productId) || prod) : prod;
     const lineId = variant.id;
-    const existing = cart.find((c) => c.id === lineId && (c.ci || 0) === (picked ? 0 : ci));
+    /* One line per product, and that line keeps the shade she picked last: a
+       colour that is its own product keeps its own line, a colour that lives
+       on the same product updates the one line's shade. */
+    const lineCi = variant === prod ? ci : 0;
+    const existing = cart.find((c) => c.id === lineId);
     if (existing) {
       existing.qty += 1;
+      existing.ci = lineCi;
     } else {
       cart.push({
         id: lineId,
-        ci: picked ? 0 : ci,
+        ci: lineCi,
         name: variant.name,
         name_en: variant.name_en || variant.name,
         price: variant.price,
@@ -5861,14 +5866,25 @@
       look[cat] = { id: s.id, hex: hexKey(s.hex) };
     }
 
-    /* The shade in a category as the catalogue has it now: the same colour
-       first (so a real product takes over from its demo shade), the same id
-       second. Null when that colour is gone from the store. */
+    /* The shade in a category as the catalogue has it now: the same id first,
+       because two brands can sell the same colour and the shade she tapped is
+       the shade she gets; the same colour second, which is how a demo colour
+       hands over to the real product that replaced it. Null when both are
+       gone from the store. */
     function shadeFor(cat) {
       const sel = look[cat];
       if (!sel) return null;
       const list = shades(cat);
-      return list.find((s) => hexKey(s.hex) === sel.hex) || list.find((s) => s.id === sel.id) || null;
+      return list.find((s) => s.id === sel.id) || list.find((s) => hexKey(s.hex) === sel.hex) || null;
+    }
+
+    /* The shade on the face is the colour that goes into the cart, so a look
+       ordered from here does not arrive as the product's first colour. */
+    function pickColor(prod, shade) {
+      const cols = pColors(prod);
+      const h = hexKey(shade.hex);
+      const i = cols.findIndex((c) => hexKey(c.hex) === h);
+      if (i >= 0) colorPick[prod.id] = i;
     }
 
     /* Everything she is wearing, in the order it goes on. Only categories she
@@ -5877,7 +5893,10 @@
       return LAYERS.filter((c) => look[c]).map((c) => {
         const shade = shadeFor(c);
         if (!shade) return null;
-        const prod = productForShade(c, shade.hex);
+        /* The product the shade came from wins over the first product with
+           the same colour, so two brands that sell one colour keep their own
+           name and their own price in the cart. */
+        const prod = (shade.pid && findProduct(shade.pid)) || productForShade(c, shade.hex);
         return { cat: c, shade: shade, lvl: lvlOf(c), prod: prod, stocked: !!(prod && isInStock(prod)) };
       }).filter(Boolean);
     }
@@ -6659,7 +6678,7 @@
       if (!items.length) return;
       const carted = items.filter((it) => it.stocked);
       const rest = items.filter((it) => !it.stocked);
-      carted.forEach((it) => addToCart(it.prod.id, true));
+      carted.forEach((it) => { pickColor(it.prod, it.shade); addToCart(it.prod.id, true); });
       if (rest.length) window.open(lookOrderUrl(rest, carted.length), "_blank", "noopener");
       if (carted.length && rest.length) showToast(T().vtoMixedDone(carted.length, rest.length));
       /* The cart sits under the try-on panel, so the try-on closes first and
