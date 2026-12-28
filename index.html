@@ -868,6 +868,7 @@
     height: 7px;
     border-radius: 50%;
     background: rgba(0, 0, 0, 0.18);
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.65);
     transition: background 0.2s, transform 0.2s;
   }
 
@@ -3599,32 +3600,17 @@
       ] }
     },
     {
-      id: "contour-palette-6",
-      name: "باليت كونتر ٦ ألوان",
-      name_en: "Contouring Long Wear Palette (6-pan)",
+      id: "ruby-rose-blush-palette",
+      name: "باليت روبي روز بلاشر وكونتر ١٢ لون",
+      name_en: "Ruby Rose Blush Script Contour & Blush Palette (12-pan)",
       category: "مكياج",
       category_en: "Makeup",
       price: 140,
       available: true,
       image: "contour-palette-6.jpg",
-      description: "باليت فيه ٦ درجات من الفاتح للغامق، لتحديد الوش وتظليل الخدود والأنف.",
-      description_en: "Six-pan palette with shades from light to deep for contouring the face, cheeks and nose.",
-      tryOn: { category: "blush", shades: [
-        { hex: "#BC8B88", name: "وردي ترابي", name_en: "Dusty Pink" },
-        { hex: "#B56868", name: "وردي دافئ", name_en: "Warm Rose" }
-      ] }
-    },
-    {
-      id: "ruby-rose-blush-palette",
-      name: "باليت بلاشر روبي روز ٦ ألوان",
-      name_en: "Ruby Rose Blush Script 6-Pan Blush Palette",
-      category: "مكياج",
-      category_en: "Makeup",
-      price: 140,
-      available: true,
-      image: "ruby-rose-blush-palette.jpg",
-      description: "باليت بلاشر من روبي روز فيه ٦ درجات من الوردي الفاتح للطوبي، قوامه مات.",
-      description_en: "Ruby Rose blush palette with six shades from light pink to brick, in a matte finish.",
+      gallery: ["contour-palette-6.jpg", "ruby-rose-blush-palette.jpg"],
+      description: "باليت واحد بوشين: الوش كونتر والظهر بلاشر، ١٢ لون.",
+      description_en: "One palette with two faces: the front is contour and the back is blush, 12 colours.",
       tryOn: { category: "blush", brand: "Ruby Rose", shades: [
         { hex: "#582E3A", name: "توتي غامق", name_en: "Deep Plum" },
         { hex: "#D2315B", name: "بينك", name_en: "Pink" },
@@ -4285,8 +4271,10 @@
      real colour on three skin tones.
      ============================================================ */
   const PAL_SPEC = {
-    "contour-palette-6": { box: [0.165, 0.045, 0.855, 0.945], cols: 2, rows: 3, cat: "blush", use: "cheek" },
-    "ruby-rose-blush-palette": { box: [0.175, 0.035, 0.855, 0.945], cols: 2, rows: 3, cat: "blush", use: "cheek" },
+    /* Its shop photo is the contour face, so the six blush pans carry their own
+       colours instead of being read off that photo. */
+    "ruby-rose-blush-palette": { cols: 2, rows: 3, cat: "blush", use: "cheek",
+      hexes: ["#582E3A", "#D2315B", "#882833", "#AF3438", "#D94E5F", "#AF3A3E"] },
     /* These two are photographed closed in the shop, so their pans are listed
        from the brand's own product photo instead of being read off a photo
        that never shows them. Order follows the palette itself: left to right,
