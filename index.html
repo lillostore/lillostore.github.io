@@ -1496,6 +1496,7 @@
     width: min(460px, 100%);
     max-height: 92vh;
     overflow-y: auto;
+    padding-top: 0;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--r-xl);
@@ -1506,15 +1507,76 @@
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
   }
 
+  /* The model keeps its size and stays in sight while the controls under it
+     scroll; tapping it fills the screen, tapping again brings it back. */
+  .vto-panel .sheet-head { padding-top: var(--s4); }
+  .vto-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    margin: 0 calc(-1 * var(--s4));
+    padding: 0 var(--s4) var(--s3);
+    background: var(--surface);
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    box-shadow: 0 14px 16px -16px rgba(0, 0, 0, 0.55);
+  }
+
   .vto-stage {
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
     flex: 0 0 auto;
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--r-md);
     overflow: hidden;
+    box-shadow: 0 12px 18px -14px rgba(0, 0, 0, 0.45);
+  }
+  .vto-zoom-btn {
+    position: absolute;
+    inset-inline-end: 8px;
+    bottom: 8px;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+  }
+  #vto-modal.zoomed { background: #000; }
+  #vto-modal.zoomed .vto-panel { box-shadow: none; }
+  #vto-modal.zoomed > .vto-panel > *:not(.vto-sticky) { display: none !important; }
+  #vto-modal.zoomed .vto-panel .sheet-head { display: none !important; }
+  #vto-modal.zoomed .vto-sticky { background: transparent; box-shadow: none; margin: 0; padding: 0; position: static; }
+  #vto-modal.zoomed #vto-canvas {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: min(100vw, 100dvh);
+    height: min(100vw, 100dvh);
+    max-width: none;
+    max-height: none;
+    background: #000;
+    z-index: 70;
+    border-radius: 0;
+  }
+  #vto-modal.zoomed .vto-zoom-btn {
+    position: fixed;
+    top: 10px;
+    bottom: auto;
+    inset-inline-end: 10px;
+    width: 34px;
+    height: 34px;
+    z-index: 72;
+    background: rgba(255, 255, 255, 0.22);
   }
 
   .vto-stage canvas { width: 100%; height: 100%; display: block; }
@@ -1887,6 +1949,35 @@
 
   @media (max-width: 720px) { .hdr .brand-logo img { height: 54px; } }
   @media (min-width: 860px) { .hdr .brand-logo img { height: 68px; } }
+
+  /* ===== palette screen + skin-tone swatch screen ===== */
+  .lpal-back{position:fixed;inset:0;z-index:9000;display:none;align-items:flex-end;justify-content:center;background:rgba(20,14,18,.46);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
+  .lpal-back.on{display:flex;}
+  .lpal-sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:16px 14px 22px;box-shadow:0 -12px 40px rgba(0,0,0,.18);}
+  .lpal-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+  .lpal-title{flex:1;min-width:0;}
+  .lpal-title h3{margin:0 0 4px;font-size:15px;line-height:1.35;color:#2c2024;font-weight:800;}
+  .lpal-sub{font-size:12px;color:#8a6f78;font-weight:600;}
+  .lpal-close{border:0;background:#f4ecef;color:#6d4f59;width:32px;height:32px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;flex:none;}
+  .lpal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;direction:ltr;}
+  .lpan{border:0;background:#faf6f7;border-radius:14px;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;font:inherit;text-align:center;}
+  .lpan:active{transform:scale(.98);}
+  .lpan-chip{display:block;width:100%;aspect-ratio:1/1;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
+  .lpan-name{font-size:11.5px;font-weight:700;color:#3a2b30;line-height:1.2;}
+  .lpan-try{font-size:11px;font-weight:800;color:#a3405c;background:#fbe9ef;border-radius:999px;padding:3px 9px;}
+  .lpal-note{margin:12px 2px 0;font-size:11px;color:#9b8089;line-height:1.5;}
+  .lpal-tones{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px;}
+  .ltone{border-radius:14px;padding:0;overflow:hidden;position:relative;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;}
+  .ltone span.blob{width:74%;height:64%;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.12);}
+  .ltone b{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:10.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);}
+  .lzoom{border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:#f6f1f2;position:relative;}
+  .lzoom img{width:100%;height:100%;object-fit:cover;transform:scale(2.3);transition:transform .25s ease;}
+  .lzoom.out img{transform:scale(1);}
+  .lzoom i{position:absolute;inset:auto 8px 8px auto;background:rgba(0,0,0,.5);color:#fff;font-size:10.5px;font-style:normal;padding:3px 8px;border-radius:999px;}
+  .lcard-open{margin:6px 0 8px;width:100%;border:1px dashed #d8bcc6;background:#fdf5f8;color:#8c3f58;font:inherit;font-size:11.5px;font-weight:800;border-radius:10px;padding:7px 8px;cursor:pointer;}
+  .lcard-open:active{transform:scale(.99);}
+  .lcard-open.tryon-btn{border-style:solid;background:#fff0f5;border-color:#e3b7c6;}
+  #modal-tryon-btn{margin:0 0 10px;}
 </style>
 </head>
 <body>
@@ -2080,6 +2171,7 @@
         <button id="modal-add-btn" class="add-btn" type="button" style="flex:1;">أضف للسلة</button>
         <button id="modal-share-btn" class="share-btn" type="button">مشاركة</button>
       </div>
+      <button id="modal-tryon-btn" class="lcard-open tryon-btn" type="button">جربيه على الموديل</button>
 
       <div id="reviews-section" class="reviews-box">
         <div class="rating-summary">
@@ -2192,29 +2284,19 @@
   <!-- ============================ TRY-ON ============================ -->
   <div id="vto-modal" class="backdrop" aria-hidden="true">
     <div class="vto-panel" role="dialog" aria-modal="true">
-      <div class="sheet-head">
-        <div>
-          <div style="font-weight:800;font-size:0.95rem;" data-i18n="vtoTitle">جربي على موديل</div>
-          <div style="font-size:0.72rem;color:var(--muted);" data-i18n="vtoSub">اختاري الموديل والدرجة وشوفي الشكل قبل ما تطلبي</div>
+      <div class="vto-sticky">
+        <div class="sheet-head">
+          <div>
+            <div style="font-weight:800;font-size:0.95rem;" data-i18n="vtoTitle">جربي على موديل</div>
+            <div style="font-size:0.72rem;color:var(--muted);" data-i18n="vtoSub">اختاري الموديل والدرجة وشوفي الشكل قبل ما تطلبي</div>
+          </div>
+          <button id="close-vto-btn" class="close-btn" type="button" aria-label="Close">✕</button>
         </div>
-        <button id="close-vto-btn" class="close-btn" type="button" aria-label="Close">✕</button>
-      </div>
 
-      <div class="vto-stage">
-        <canvas id="vto-canvas" width="1000" height="1000" role="img" aria-label="Try-on preview"></canvas>
-      </div>
-
-      <div id="vto-look" class="vto-look" style="display:none;">
-        <div class="vto-look-line">
-          <span class="vto-look-lead" data-i18n="vtoLookLead">اللوك بتاعك:</span>
-          <span id="vto-look-items" class="vto-look-items"></span>
+        <div class="vto-stage" id="vto-stage">
+          <canvas id="vto-canvas" width="1000" height="1000" role="img" aria-label="Try-on preview"></canvas>
+          <button id="vto-zoom-btn" class="vto-zoom-btn" type="button" aria-label="تكبير">⤢</button>
         </div>
-        <button id="vto-order-btn" class="add-btn vto-order-btn" type="button" data-i18n="vtoOrderLook">اطلبي اللوك كله</button>
-      </div>
-
-      <div>
-        <div class="vto-label" data-i18n="vtoModels">اختاري الموديل:</div>
-        <div id="vto-models" class="vto-models"></div>
       </div>
 
       <div id="vto-category-group">
@@ -2231,6 +2313,19 @@
       <div id="vto-strength-group">
         <div class="vto-label" data-i18n="vtoStrengthLabel">قوة اللون:</div>
         <div id="vto-strength" class="vto-strength" role="group"></div>
+      </div>
+
+      <div id="vto-look" class="vto-look" style="display:none;">
+        <div class="vto-look-line">
+          <span class="vto-look-lead" data-i18n="vtoLookLead">اللوك بتاعك:</span>
+          <span id="vto-look-items" class="vto-look-items"></span>
+        </div>
+        <button id="vto-order-btn" class="add-btn vto-order-btn" type="button" data-i18n="vtoOrderLook">اطلبي اللوك كله</button>
+      </div>
+
+      <div>
+        <div class="vto-label" data-i18n="vtoModels">اختاري الموديل:</div>
+        <div id="vto-models" class="vto-models"></div>
       </div>
 
       <div class="vto-sel-row">
@@ -2267,7 +2362,10 @@
       available: true,
       image: "kohl.jpg",
       description: "قلم كحل عملي للاستخدام اليومي بثبات مريح وتحديد سهل.",
-      description_en: "Practical everyday kohl pencil with comfortable wear and easy definition."
+      description_en: "Practical everyday kohl pencil with comfortable wear and easy definition.",
+      tryOn: { category: "kohl", shades: [
+        { hex: "#141414", name: "أسود", name_en: "Black" }
+      ] }
     },
     {
       id: "blooming-peach-mist",
@@ -3157,7 +3255,10 @@
       available: true,
       image: "might-cinema-liquid-highlighter-hex.jpg",
       description: "هايلايتر سائل من مايت سينما في علبة سداسية، لمعة خفيفة على الخد أو فوق كريم الأساس.",
-      description_en: "MIGHT CINEMA liquid highlighter in a hex bottle, a light glow for the cheek or over foundation."
+      description_en: "MIGHT CINEMA liquid highlighter in a hex bottle, a light glow for the cheek or over foundation.",
+      tryOn: { category: "highlighter", brand: "MIGHT CINEMA", shades: [
+        { hex: "#E3D8DA", name: "لؤلؤي", name_en: "Pearl" }
+      ] }
     },
     {
       id: "might-cinema-liquid-blusher",
@@ -3877,6 +3978,283 @@
     return `<div class="${modal ? "modal-colors" : "pcard-colors"}"${modal ? ' id="modal-colors"' : ""}>${btns}<span class="swatch-name">${esc(colorName(list[sel]))}</span></div>`;
   }
 
+
+  /* ============================================================
+     PALETTES + SKIN-TONE SWATCHES
+     Colours are read off each product's own photo, so nothing here is
+     invented: a palette shows its real pans, a powder or cream shows its
+     real colour on three skin tones.
+     ============================================================ */
+  const PAL_SPEC = {
+    "contour-palette-6": { box: [0.165, 0.045, 0.855, 0.945], cols: 2, rows: 3, cat: "blush", use: "cheek" },
+    "ruby-rose-blush-palette": { box: [0.175, 0.035, 0.855, 0.945], cols: 2, rows: 3, cat: "blush", use: "cheek" },
+    /* These two are photographed closed in the shop, so their pans are listed
+       from the brand's own product photo instead of being read off a photo
+       that never shows them. Order follows the palette itself: left to right,
+       top row first. */
+    "might-cinema-eyeshadow-28": {
+      cols: 7, cat: "eyeshadow", use: "lid",
+      hexes: ["#333133", "#E2E0E1", "#74727C", "#946D65", "#AA7769", "#CAC1BD", "#6A696D",
+        "#ABACB0", "#EAC5C2", "#E9C9B4", "#B07E6A", "#E2BB99", "#8E534A", "#A77E72",
+        "#EB9E9B", "#EACFB9", "#B6675F", "#7B4544", "#BF8879", "#C89C93", "#D48E74",
+        "#E8D1CC", "#EABCCB", "#988186", "#CF816E", "#AF8987", "#824C42", "#C8C7CB"]
+    },
+    "sandra-face-book": {
+      cols: 4, cat: "eyeshadow", use: "lid",
+      hexes: ["#D4C5BE", "#D59274", "#FD897E", "#FCAEC7", "#F3DDA5", "#D18C90", "#FCC2A2", "#A16049",
+        "#E4B795", "#E29A78", "#915963", "#A15D4A", "#C28265", "#D38BA6", "#B97465", "#D09C7B",
+        "#8B5F49", "#DBA08F", "#9A7160", "#77585D", "#E15554", "#BC795B", "#C79A7A"],
+      /* the book's cheek and glow pans sit next to its eyeshadows */
+      layers: ["eyeshadow", "eyeshadow", "eyeshadow", "eyeshadow", "eyeshadow", "eyeshadow",
+        "eyeshadow", "eyeshadow", "eyeshadow", "eyeshadow", "eyeshadow", "eyeshadow",
+        "eyeshadow", "eyeshadow", "eyeshadow", "eyeshadow", "eyeshadow", "eyeshadow",
+        "eyeshadow", "eyeshadow", "blush", "highlighter", "highlighter"]
+    }
+  };
+  /* Powders and creams: nothing to wear on a face, so they get the skin-tone
+     screen instead of the try-on. The colour is the product's own: the shade
+     printed on the pack where the pack shows it, otherwise the product's real
+     colour in words (a cream is white, a primer gel is clear) rather than a
+     colour read off the box it comes in. */
+  const SW_SPEC = {
+    "new-nude-loose-powder": { hex: "#C9A98C", label_ar: "بيج", label_en: "Beige", note_ar: "درجة البودرة زي ما هي مطبوعة على العلبة.", note_en: "The shade as printed on the pack." },
+    "new-nude-compact-powder": { hex: "#E7D3BC", label_ar: "بيج فاتح", label_en: "Light beige", note_ar: "البودرة نفسها مش ظاهرة في الصورة، دي درجتها المعتادة.", note_en: "The powder itself is not in the photo; this is its usual shade." },
+    "disaar-vitamin-c-cream": { hex: "#F7F1E9", label_ar: "أبيض", label_en: "White", note_ar: "الكريم لونه أبيض، اللي بيبان على البشرة لمعة خفيفة.", note_en: "The cream is white; on skin it leaves a light sheen." },
+    "rose-berry-primer": { hex: "#F1EDE7", label_ar: "شفاف", label_en: "Clear", note_ar: "الجل شفاف، وأثره على البشرة مطفي.", note_en: "The gel is clear and leaves a matte finish." }
+  };
+  const SKIN_TONES = [{ hex: "#F2D5BF", ar: "فاتح", en: "Light" }, { hex: "#D8A57C", ar: "متوسط", en: "Medium" }, { hex: "#7C4A32", ar: "غامق", en: "Deep" }];
+  const L_T = {
+    ar: { openPal: "شوف الباليتة", openSw: "شوفيه على البشرة", pan: "لون", tryIt: "جربيه", tryOnModel: "جربيه على الموديل",
+      notePal: "الألوان دي متاخدة من صورة الباليتة نفسها. دوسي على أي لون عشان تجربيه على الموديل.",
+      noteSw: "دوسي على صورة المنتج عشان تقرّبيها.",
+      tones: "على البشرة", zoom: "اضغطي للتقريب" },
+    en: { openPal: "See the palette", openSw: "See it on skin", pan: "Shade", tryIt: "Try it", tryOnModel: "Try it on the model",
+      notePal: "These colours are read from the palette's own photo. Tap any pan to try it on the model.",
+      noteSw: "Tap the product photo to zoom in.",
+      tones: "On skin", zoom: "Tap to zoom" }
+  };
+  const lt = () => L_T[currentLang] || L_T.ar;
+
+  /* Every card carries a way onto the model: a try-on product goes straight to
+     the stage with its shade on, a palette opens its pans, and a powder or a
+     cream (nothing to wear on a face) opens the skin-tone screen. */
+  function pcardExtra(item) {
+    if (PAL_SPEC[item.id]) {
+      return '<button class="lcard-open tryon-btn" type="button" data-pal="' + esc(item.id) + '">' + esc(lt().tryOnModel) + "</button>";
+    }
+    if (SW_SPEC[item.id]) {
+      return '<button class="lcard-open" type="button" data-sw="' + esc(item.id) + '">' + esc(lt().openSw) + "</button>";
+    }
+    const tryBtn = '<button class="lcard-open tryon-btn" type="button" data-tryon="' + esc(item.id) + '">' + esc(lt().tryOnModel) + "</button>";
+    return item.tryOn ? colorSwatchesHTML(item) + tryBtn : colorSwatchesHTML(item);
+  }
+
+  function rgbToHexStr(r, g, b) {
+    return "#" + [r, g, b].map((v) => ("0" + Math.max(0, Math.min(255, Math.round(v))).toString(16)).slice(-2)).join("").toUpperCase();
+  }
+
+  /* Mean colour of the middle of a box of an image, read from the pixels of
+     the photo the shop already has. */
+  function sampleColour(src, box) {
+    return new Promise((resolve) => {
+      const im = new Image();
+      im.onload = () => {
+        try {
+          const c = document.createElement("canvas");
+          c.width = im.naturalWidth;
+          c.height = im.naturalHeight;
+          const x = c.getContext("2d");
+          x.drawImage(im, 0, 0);
+          const w = Math.max(2, Math.floor((box[2] - box[0]) * c.width * 0.46));
+          const h = Math.max(2, Math.floor((box[3] - box[1]) * c.height * 0.46));
+          const cx = Math.max(0, Math.floor(((box[0] + box[2]) / 2) * c.width - w / 2));
+          const cy = Math.max(0, Math.floor(((box[1] + box[3]) / 2) * c.height - h / 2));
+          const d = x.getImageData(cx, cy, w, h).data;
+          /* A plain mean drags the colour toward the case edge and the shadow
+             under the pan. Averaging the middle half of the brightness range
+             keeps the pan itself. */
+          const px = [];
+          for (let i = 0; i < d.length; i += 4) {
+            px.push([d[i], d[i + 1], d[i + 2], 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]]);
+          }
+          px.sort((a, b) => a[3] - b[3]);
+          const lo = Math.floor(px.length * 0.25), hi = Math.ceil(px.length * 0.75);
+          let r = 0, g = 0, b = 0, n = 0;
+          for (let k = lo; k < hi; k++) { r += px[k][0]; g += px[k][1]; b += px[k][2]; n++; }
+          resolve(n ? rgbToHexStr(r / n, g / n, b / n) : null);
+        } catch (e) { resolve(null); }
+      };
+      im.onerror = () => resolve(null);
+      im.src = src;
+    });
+  }
+
+  function palCells(spec) {
+    const [x0, y0, x1, y1] = spec.box;
+    const cells = [];
+    for (let r = 0; r < spec.rows; r++) {
+      for (let c = 0; c < spec.cols; c++) {
+        cells.push([
+          x0 + (x1 - x0) * (c / spec.cols),
+          y0 + (y1 - y0) * (r / spec.rows),
+          x0 + (x1 - x0) * ((c + 1) / spec.cols),
+          y0 + (y1 - y0) * ((r + 1) / spec.rows)
+        ]);
+      }
+    }
+    return cells;
+  }
+
+  /* The pans of a palette, as colours sampled from its photo. */
+  function arNum(n) {
+    const d = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+    return String(n).split("").map((ch) => (d[+ch] || ch)).join("");
+  }
+
+  function palettePans(prod) {
+    const spec = PAL_SPEC[prod.id];
+    if (!spec) return Promise.resolve([]);
+    const read = Array.isArray(spec.hexes) && spec.hexes.length
+      ? Promise.resolve(spec.hexes)
+      : Promise.all(palCells(spec).map((cell) => sampleColour(prod.image, cell)));
+    return read.then((hexes) =>
+      hexes.map((hex, i) => ({
+        hex: hex || "#cccccc",
+        name: lt().pan + " " + arNum(i + 1),
+        name_en: "Shade " + (i + 1),
+        cat: (Array.isArray(spec.layers) && spec.layers[i]) || spec.cat
+      }))
+    );
+  }
+
+  /* A palette has to be a real, buyable product in the try-on list too, so a
+     pan that is worn can be ordered. Shades the catalogue already carries keep
+     their own names; a palette whose pans were never listed gets them now. */
+  function ensurePalShades(prod, pans) {
+    const spec = PAL_SPEC[prod.id];
+    const same = prod.tryOn && Array.isArray(prod.tryOn.shades) && prod.tryOn.shades.length === pans.length;
+    if (same && !Array.isArray(spec.layers)) return;
+    prod.tryOn = {
+      category: (prod.tryOn && prod.tryOn.category) || spec.cat,
+      brand: prod.tryOn && prod.tryOn.brand,
+      layers: Array.isArray(spec.layers) ? pans.map((p) => p.cat) : undefined,
+      shades: pans.map((p, i) => ({ hex: p.hex, name: p.name, name_en: p.name_en }))
+    };
+  }
+
+  function palSheetHTML(prod, pans) {
+    const brand = prod.brand || prod.brand_en || "";
+    const tiles = pans.map((p, i) => {
+      const label = (prod.tryOn && prod.tryOn.shades[i] && prod.tryOn.shades[i].name) || p.name;
+      return '<button class="lpan" type="button" data-pantry="' + i + '" data-pancat="' + esc(p.cat || "") + '">' +
+        '<span class="lpan-chip" style="background:' + esc(p.hex) + '"></span>' +
+        '<span class="lpan-name">' + esc(label) + "</span>" +
+        '<span class="lpan-try">' + esc(lt().tryIt) + "</span>" +
+        "</button>";
+    }).join("");
+    return '<div class="lpal-head"><div class="lpal-title"><h3>' + esc(pName(prod)) + "</h3>" +
+      '<div class="lpal-sub">' + esc([brand, prod.price + " " + T().currency].filter(Boolean).join(" · ")) + "</div></div>" +
+      '<button class="lpal-close" type="button" data-lclose="1" aria-label="close">✕</button></div>' +
+      '<div class="lpal-grid">' + tiles + "</div>" +
+      '<p class="lpal-note">' + esc(lt().notePal) + "</p>";
+  }
+
+  function swSheetHTML(prod, spec) {
+    const brand = prod.brand || prod.brand_en || "";
+    const en = currentLang === "en";
+    const tones = SKIN_TONES.map((t) =>
+      '<div class="ltone" style="background:' + t.hex + '">' +
+        '<span class="blob" style="background:radial-gradient(closest-side,' + esc(spec.hex) + ' 0%,' + esc(spec.hex) + ' 62%,rgba(255,255,255,0) 100%);opacity:.9"></span>' +
+        "<b>" + esc(en ? t.en : t.ar) + "</b></div>"
+    ).join("");
+    return '<div class="lpal-head"><div class="lpal-title"><h3>' + esc(pName(prod)) + "</h3>" +
+      '<div class="lpal-sub">' + esc([brand, prod.price + " " + T().currency, (en ? spec.label_en : spec.label_ar)].filter(Boolean).join(" · ")) + "</div></div>" +
+      '<button class="lpal-close" type="button" data-lclose="1" aria-label="close">✕</button></div>' +
+      '<div class="lpal-tones">' + tones + "</div>" +
+      '<div class="lzoom" data-zoom="1"><img src="' + esc(prod.image) + '" alt="' + esc(pName(prod)) + '" /><i>' + esc(lt().zoom) + "</i></div>" +
+      '<p class="lpal-note">' + esc(en ? spec.note_en : spec.note_ar) + "</p>" +
+      '<p class="lpal-note">' + esc(lt().noteSw) + "</p>";
+  }
+
+  let lpalProd = null, lpalPans = [];
+
+  function lpalOpen(html) {
+    let back = document.getElementById("lpal-back");
+    if (!back) {
+      back = document.createElement("div");
+      back.id = "lpal-back";
+      back.className = "lpal-back";
+      back.innerHTML = '<div class="lpal-sheet" id="lpal-sheet"></div>';
+      document.body.appendChild(back);
+    }
+    document.getElementById("lpal-sheet").innerHTML = html;
+    back.classList.add("on");
+  }
+
+  function lpalClose() {
+    const back = document.getElementById("lpal-back");
+    if (back) back.classList.remove("on");
+  }
+
+  function openPalette(id) {
+    const prod = findProduct(id);
+    if (!prod) return;
+    lpalOpen('<div class="lpal-note">…</div>');
+    palettePans(prod).then((pans) => {
+      if (!pans.length) { lpalClose(); return; }
+      ensurePalShades(prod, pans);
+      lpalProd = prod;
+      lpalPans = pans;
+      lpalOpen(palSheetHTML(prod, pans));
+    });
+  }
+
+  /* From a card straight onto the model: the product is preselected, the shade
+     the card is showing is the one that goes on, and the cart keeps it. */
+  function openTryOnFor(id) {
+    const prod = findProduct(id);
+    if (!prod) return;
+    if (PAL_SPEC[id]) { openPalette(id); return; }
+    if (SW_SPEC[id]) { openSwatch(id); return; }
+    if (!prod.tryOn || !window.__vtoApply) return;
+    const ci = hasColors(prod) ? colorIndexOf(prod) : 0;
+    const picked = hasColors(prod) ? pColors(prod)[ci] : null;
+    const variant = (picked && picked.productId) ? (findProduct(picked.productId) || prod) : prod;
+    const tv = variant.tryOn || prod.tryOn;
+    const many = Array.isArray(tv.shades) && tv.shades.length > 1;
+    window.__vtoApply(tv.category || "lip", many ? variant.id + "#0" : variant.id);
+  }
+
+  function openSwatch(id) {
+    const prod = findProduct(id);
+    if (!prod) return;
+    lpalOpen(swSheetHTML(prod, SW_SPEC[prod.id]));
+  }
+
+  document.addEventListener("click", (e) => {
+    const tryOn = e.target.closest && e.target.closest("[data-tryon]");
+    if (tryOn) { e.preventDefault(); e.stopPropagation(); openTryOnFor(tryOn.getAttribute("data-tryon")); return; }
+    const pal = e.target.closest && e.target.closest("[data-pal]");
+    if (pal) { e.preventDefault(); e.stopPropagation(); openPalette(pal.getAttribute("data-pal")); return; }
+    const sw = e.target.closest && e.target.closest("[data-sw]");
+    if (sw) { e.preventDefault(); e.stopPropagation(); openSwatch(sw.getAttribute("data-sw")); return; }
+    if (e.target.closest && e.target.closest("[data-lclose]")) { lpalClose(); return; }
+    if (e.target.id === "lpal-back") { lpalClose(); return; }
+    const zoom = e.target.closest && e.target.closest("[data-zoom]");
+    if (zoom) { zoom.classList.toggle("out"); return; }
+    const pan = e.target.closest && e.target.closest("[data-pantry]");
+    if (pan && lpalProd) {
+      const i = Number(pan.getAttribute("data-pantry"));
+      const spec = PAL_SPEC[lpalProd.id];
+      const shade = (lpalProd.tryOn && lpalProd.tryOn.shades[i]) || lpalPans[i];
+      if (!shade || !window.__vtoApply) return;
+      const panCat = (lpalPans[i] && lpalPans[i].cat) || (Array.isArray(spec.layers) && spec.layers[i]) || spec.cat;
+      const shadeId = lpalProd.id + "#" + i;
+      lpalClose();
+      window.__vtoApply(panCat, shadeId);
+    }
+  }, true);
+
   function esc(str) {
     return String(str == null ? "" : str)
       .replace(/&/g, "&amp;")
@@ -4221,7 +4599,7 @@
             <h3 class="pcard-name">${esc(pName(item))}</h3>
             ${meta.length ? `<div class="pcard-meta">${meta.join("<span>·</span>")}</div>` : `<div class="pcard-meta"></div>`}
             <div class="pcard-price">${item.price} ${t.currency}</div>
-            ${colorSwatchesHTML(item)}
+            ${pcardExtra(item)}
             <button class="add-btn" type="button" data-add="${esc(item.id)}" ${inStock ? "" : "disabled"}>${inStock ? t.addToCart : t.outOfStock}</button>
           </div>
         </article>
@@ -4357,6 +4735,14 @@
     addBtn.textContent = inStock ? t.addToCart : t.outOfStock;
     addBtn.onclick = () => addToCart(prod.id);
 
+    const tryOnBtn = $("modal-tryon-btn");
+    if (tryOnBtn) {
+      const canTry = !!(PAL_SPEC[prod.id] || SW_SPEC[prod.id] || prod.tryOn);
+      tryOnBtn.style.display = canTry ? "" : "none";
+      tryOnBtn.textContent = SW_SPEC[prod.id] ? lt().openSw : lt().tryOnModel;
+      tryOnBtn.onclick = () => openTryOnFor(prod.id);
+    }
+
     const shareBtn = $("modal-share-btn");
     shareBtn.textContent = t.shareProduct;
     shareBtn.onclick = async () => {
@@ -4389,6 +4775,7 @@
         ${s.image ? `<img src="${esc(s.image)}" alt="${esc(pName(s))}" loading="lazy" onerror="this.style.visibility='hidden'" />` : ""}
         <div style="font-size:0.76rem;font-weight:700;margin-top:5px;line-height:1.35;">${esc(pName(s))}</div>
         <div style="font-size:0.74rem;color:var(--accent-text);font-weight:700;margin-top:2px;">${s.price} ${t.currency}</div>
+        ${(PAL_SPEC[s.id] || SW_SPEC[s.id] || s.tryOn) ? `<button class="lcard-open tryon-btn" type="button" data-tryon="${esc(s.id)}" style="margin:6px 0 0;font-size:10.5px;padding:5px 6px;">${esc(SW_SPEC[s.id] ? lt().openSw : lt().tryOnModel)}</button>` : ""}
       </div>
     `).join("");
 
@@ -5002,32 +5389,37 @@
     /* A product carries one shade (tryOn.hex) or a list of them
        (tryOn.shades). The list is how one palette puts several of its pans on
        the face while staying a single product, with one price, in the shop. */
-    function shadeRows(p) {
+    function shadeRows(p, cat) {
       const t = p && p.tryOn;
       if (!t) return [];
       const rows = Array.isArray(t.shades) && t.shades.length ? t.shades : [t];
-      return rows.map((v, i) => ({
+      const base = catOf(p);
+      const list = rows.map((v, i) => ({
         id: rows.length > 1 ? p.id + "#" + i : p.id,
         hex: String(v.hex || "").trim(),
         name: v.name || t.name || p.name || "",
         name_en: v.name_en || t.name_en || p.name_en || p.name || "",
-        brand: v.brand || t.brand || ""
+        brand: v.brand || t.brand || "",
+        /* One palette can put pans in more than one place (a cheek pan and lid
+           pans in the same book), so each shade carries its own layer. */
+        layer: (Array.isArray(t.layers) && t.layers[i]) || base
       })).filter((v) => HEX_RE.test(v.hex));
+      return cat ? list.filter((v) => v.layer === cat) : list;
     }
 
     function productForShade(cat, hex) {
       const h = hexKey(hex);
       if (!h) return null;
       return (allProducts || []).find((p) =>
-        p && p.tryOn && catOf(p) === cat && shadeRows(p).some((v) => hexKey(v.hex) === h)
+        p && p.tryOn && shadeRows(p, cat).some((v) => hexKey(v.hex) === h)
       ) || null;
     }
 
     function shades(cat) {
       const list = [];
       (allProducts || []).forEach((p) => {
-        if (!p || !p.tryOn || catOf(p) !== cat) return;
-        shadeRows(p).forEach((v) => list.push({
+        if (!p || !p.tryOn) return;
+        shadeRows(p, cat).forEach((v) => list.push({
           id: v.id,
           hex: v.hex,
           name: v.name,
@@ -5745,6 +6137,38 @@
       return loading;
     }
 
+    /* Used by the palette screen: wear a pan and open the stage on it. */
+    window.__vtoApply = function (cat, shadeId) {
+      setShade(cat, shadeId);
+      catId = cat;
+      openVto();
+      renderUI();
+      paint();
+      /* The model is pinned at the top of the panel, so just start at the top. */
+      setTimeout(() => {
+        const pnl = modal.querySelector(".vto-panel");
+        if (pnl) pnl.scrollTop = 0;
+      }, 60);
+    };
+
+    /* Tap the model to fill the screen with it, tap again to come back. */
+    const stageBox = $("vto-stage");
+    const zoomBtn = $("vto-zoom-btn");
+    function setZoom(on) {
+      const z = on == null ? !modal.classList.contains("zoomed") : on;
+      modal.classList.toggle("zoomed", z);
+      if (zoomBtn) {
+        zoomBtn.textContent = z ? "✕" : "⤢";
+        zoomBtn.setAttribute("aria-label", z ? "إغلاق التكبير" : "تكبير");
+      }
+
+    }
+    if (stageBox) stageBox.addEventListener("click", (e) => {
+      if (e.target.closest && e.target.closest("#vto-zoom-btn")) return;
+      setZoom();
+    });
+    if (zoomBtn) zoomBtn.addEventListener("click", (e) => { e.stopPropagation(); setZoom(); });
+
     function openVto() {
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -5754,6 +6178,7 @@
     }
 
     function closeVto() {
+      setZoom(false);
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
       lockScroll();
@@ -6085,12 +6510,18 @@
      to whatever the JSON holds, by id and never replacing a JSON entry, so a
      products.json written before these products cannot empty the try-on. */
   function withTryOnProducts(list) {
+    const byId = new Map(FALLBACK_PRODUCTS.filter((p) => p && p.id).map((p) => [p.id, p]));
+    /* An id in products.json always wins on price and copy, but its try-on
+       colours are filled in from this file when the JSON entry has none. */
+    const merged = list.map((p) => {
+      const f = p && byId.get(p.id);
+      return f && f.tryOn && !p.tryOn ? Object.assign({}, p, { tryOn: f.tryOn }) : p;
+    });
     const have = new Set(list.map((p) => p && p.id));
     /* Anything in this file that products.json does not carry is added too, so
-       a product added here shows on the site without touching products.json.
-       An id in products.json always wins, so prices edited there stay in charge. */
+       a product added here shows on the site without touching products.json. */
     const extra = FALLBACK_PRODUCTS.filter((p) => p && !have.has(p.id));
-    return extra.length ? list.concat(extra) : list;
+    return extra.length ? merged.concat(extra) : merged;
   }
 
   async function init() {
