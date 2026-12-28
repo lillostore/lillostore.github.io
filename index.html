@@ -1605,7 +1605,35 @@
   .vto-model img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .vto-model.on { border-color: var(--accent-text); transform: scale(1.05); }
 
-  .vto-shades { display: flex; align-items: center; gap: var(--s2); overflow-x: auto; padding: 2px; }
+  .vto-shades { display: flex; align-items: flex-start; gap: var(--s2); overflow-x: auto; padding: 2px 2px 4px; }
+
+  /* Shades are grouped by brand: one block per brand, its name written above
+     its own colours, and a hairline between one brand and the next. The name
+     sticks to the reading edge while that brand's colours scroll past it. */
+  .shade-group { flex: 0 0 auto; display: flex; flex-direction: column; gap: 5px; }
+  .shade-group-name {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    white-space: nowrap;
+    width: max-content;
+    max-width: 232px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+  .shade-group.origin .shade-group-name { color: var(--accent-text); }
+  .shade-group-row { display: flex; align-items: center; gap: var(--s2); }
+  .vto-shade-sep {
+    flex: 0 0 auto;
+    width: 2px;
+    align-self: stretch;
+    margin: 2px 8px;
+    background: var(--muted);
+    opacity: 0.35;
+    border-radius: 2px;
+  }
 
   /* A shade is a colour dot with its own price under it: shades of the same
      product can be sold at different prices. */
@@ -5352,6 +5380,9 @@
     const lipMasks = {};
     let modelIdx = 0;
     let catId = null;
+    /* The product the try-on was opened from: its brand's shades go first in
+       the strip, so what she tapped is right under her thumb. */
+    let originId = null;
 
     /* The look: one shade per category, held while she moves between
        categories, so setting the lips never wipes the eyes. Each entry keeps
@@ -5421,6 +5452,7 @@
         if (!p || !p.tryOn) return;
         shadeRows(p, cat).forEach((v) => list.push({
           id: v.id,
+          pid: p.id,
           hex: v.hex,
           name: v.name,
           name_en: v.name_en,
@@ -5437,6 +5469,50 @@
         list.push({ id: d.id, hex: d.hex, name: d.name, name_en: d.name_en, price: 0 });
       });
       return list;
+    }
+
+    /* The strip, split by brand. The brand she came from leads, then the
+       brands in the order the catalogue lists them. A brand with no name of
+       its own (the demo colours) gets its own block at the end. */
+    function shadeGroups(cat) {
+      const list = shades(cat);
+      const other = L("ألوان تانية", "Other");
+      const groups = [];
+      const byKey = new Map();
+      list.forEach((s) => {
+        const key = String(s.brand || "").trim() || other;
+        let g = byKey.get(key);
+        if (!g) {
+          g = { key: key, label: key, items: [], origin: false };
+          byKey.set(key, g);
+          groups.push(g);
+        }
+        g.items.push(s);
+      });
+      const origin = originId ? groups.find((g) => g.items.some((s) => s.pid === originId)) : null;
+      if (origin) {
+        origin.origin = true;
+        const prod = findProduct(originId);
+        /* A palette or a book gets its own name on the label, because its
+           pans are not the brand's whole line. */
+        const named = !!PAL_SPEC[originId] && prod;
+        if (named) {
+          const nm = currentLang === "en" ? (prod.name_en || prod.name) : (prod.name || prod.name_en);
+          const short = String(nm || "").replace(/\s+/g, " ").trim();
+          if (short) origin.label = origin.label + " · " + short;
+        }
+        groups.splice(groups.indexOf(origin), 1);
+        groups.unshift(origin);
+      }
+      return groups;
+    }
+
+    function swatchHTML(s) {
+      const label = (brandOf(s) ? brandOf(s) + " · " : "") + shadeLabel(s) + (s.price ? " · " + s.price + " " + T().currency : "");
+      return '<button type="button" class="vto-swatch' + (s.id === (shadeFor(catId) || {}).id ? " on" : "") + '" data-shade="' + esc(s.id) + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
+          '<span class="vto-swatch-dot" style="background:' + esc(s.hex) + '"></span>' +
+          (s.price ? '<span class="vto-swatch-price">' + esc(s.price) + "</span>" : "") +
+        "</button>";
     }
 
     const shadeById = (cat, id) => (cat && id ? (shades(cat).find((s) => s.id === id) || null) : null);
@@ -6097,13 +6173,13 @@
       shadeLabelEl.style.display = hasShades ? "" : "none";
       shadesBox.style.display = list.length ? "flex" : "none";
       emptyEl.style.display = hasShades ? "none" : "block";
-      shadesBox.innerHTML = list.map((s) => {
-        const label = (brandOf(s) ? brandOf(s) + " · " : "") + shadeLabel(s) + (s.price ? " · " + s.price + " " + T().currency : "");
-        return '<button type="button" class="vto-swatch' + (s.id === (shadeFor(catId) || {}).id ? " on" : "") + '" data-shade="' + esc(s.id) + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
-            '<span class="vto-swatch-dot" style="background:' + esc(s.hex) + '"></span>' +
-            (s.price ? '<span class="vto-swatch-price">' + esc(s.price) + "</span>" : "") +
-          "</button>";
-      }).join("");
+      shadesBox.innerHTML = shadeGroups(catId).map((g, gi) =>
+        (gi ? '<span class="vto-shade-sep" aria-hidden="true"></span>' : "") +
+        '<div class="shade-group' + (g.origin ? " origin" : "") + '">' +
+          '<div class="shade-group-name" title="' + esc(g.label) + '">' + esc(g.label) + "</div>" +
+          '<div class="shade-group-row">' + g.items.map(swatchHTML).join("") + "</div>" +
+        "</div>"
+      ).join("");
 
       strengthGroup.style.display = hasShades ? "" : "none";
       strengthBox.style.display = list.length ? "flex" : "none";
@@ -6139,6 +6215,7 @@
 
     /* Used by the palette screen: wear a pan and open the stage on it. */
     window.__vtoApply = function (cat, shadeId) {
+      originId = String(shadeId == null ? "" : shadeId).split("#")[0] || null;
       setShade(cat, shadeId);
       catId = cat;
       openVto();
@@ -6184,7 +6261,7 @@
       lockScroll();
     }
 
-    fab.addEventListener("click", openVto);
+    fab.addEventListener("click", () => { originId = null; openVto(); });
     closeBtn.addEventListener("click", closeVto);
     modal.addEventListener("click", (e) => { if (e.target.id === "vto-modal") closeVto(); });
 
