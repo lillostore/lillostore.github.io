@@ -2296,6 +2296,135 @@
   }
 }
 </style>
+<style id="hero-v2">
+  /* ============================================================
+     HERO v2 — full-bleed model, copy over a scrim, product strip
+     ============================================================ */
+  .hero.hero-lux {
+    position: relative;
+    display: block;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    min-height: 252px;
+    background: #241d1f;
+  }
+
+  .hero.hero-lux .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--hero-pos, 52% 40%);
+    transform: scale(var(--hero-zoom, 1.1));
+  }
+
+  .hero.hero-lux .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(24,14,18,0) 0%, rgba(24,14,18,.18) 24%, rgba(24,14,18,.52) 44%,
+      rgba(24,14,18,.90) 60%, rgba(24,14,18,.96) 100%);
+  }
+
+  .hero.hero-lux .hero-copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 252px;
+    padding: 16px 16px 12px;
+  }
+
+  .hero.hero-lux .hero-kicker { color: #f3cdd4; font-size: .66rem; letter-spacing: .14em; margin-bottom: 6px; }
+  .hero.hero-lux .hero-title  { color: #fff; font-size: 1.3rem; line-height: 1.3; font-weight: 800; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+  .hero.hero-lux .hero-sub    { color: rgba(255,255,255,.82); font-size: .76rem; margin-top: 6px; font-weight: 600; }
+
+  .hero-cta {
+    margin-top: 13px;
+    align-self: flex-start;
+    background: #fff;
+    color: #241d1f;
+    font-family: inherit;
+    font-size: .75rem;
+    font-weight: 800;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .hero-cta:active { transform: scale(.97); }
+
+  /* The three products under the dots: small on purpose, one row, no filters.
+     It should read as a shelf under the banner, not a second grid. */
+  .hero-strip {
+    display: flex;
+    align-items: stretch;
+    margin: 10px 0 0;
+    padding: 8px 2px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .hero-strip .hs-item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0 5px;
+    border: none;
+    background: none;
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .hero-strip .hs-item + .hs-item { border-inline-start: 1px solid var(--border); }
+
+  .hero-strip .hs-thumb {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--accent-soft);
+    display: block;
+  }
+
+  .hero-strip .hs-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  .hero-strip .hs-name {
+    width: 100%;
+    min-height: 3.96em;
+    font-size: .58rem;
+    font-weight: 700;
+    line-height: 1.32;
+    color: var(--text);
+    text-align: center;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hero-strip .hs-price { font-size: .58rem; font-weight: 800; color: var(--accent-text); }
+
+  @media (min-width: 720px) {
+    .hero-strip { padding: 12px 6px; }
+    .hero-strip .hs-thumb { width: 64px; height: 64px; flex-basis: 64px; border-radius: 14px; }
+    .hero-strip .hs-name, .hero-strip .hs-price { font-size: .72rem; }
+    .hero-strip .hs-item { gap: 6px; }
+  }
+  </style>
 </head>
 <body>
   <!-- ============================ HEADER ============================ -->
@@ -2355,15 +2484,18 @@
       <button id="json-alert-close" class="close-btn" type="button" style="width:26px;height:26px;" aria-label="Close">✕</button>
     </div>
 
-    <section id="hero-banner" class="hero" aria-label="Featured">
+    <section id="hero-banner" class="hero hero-lux" aria-label="Featured">
+      <img class="hero-bg" src="tryon-fair-hijab.jpg" alt="جربي اللون على موديل" style="--hero-pos:52% 40%;--hero-zoom:1.12" />
+      <div class="hero-scrim"></div>
       <div class="hero-copy">
-        <span class="hero-kicker" id="hero-kicker"></span>
-        <span class="hero-title" id="hero-title"></span>
-        <span class="hero-sub" id="hero-sub"></span>
+        <span class="hero-kicker">مكياج</span>
+        <span class="hero-title">جربي اللون على موديل</span>
+        <span class="hero-sub">قبل ما تطلبي — شوفي الدرجة على وجهها</span>
+        <button class="hero-cta" type="button" data-hero-cta="1">جربي الآن <span aria-hidden="true">←</span></button>
       </div>
-      <img id="hero-img" class="hero-img" src="blooming-peach.jpg" alt="" />
     </section>
     <div id="hero-dots" class="dots"></div>
+    <div id="hero-strip" class="hero-strip"></div>
 
     <div class="services">
       <button id="ai-fab-btn" class="service-chip" type="button">
@@ -3876,30 +4008,50 @@
     },
   ];
 
+  /* The hero: one model photo per slide, the copy over a scrim, one pill, and
+     three real products in the strip under the dots. `strip` holds product ids
+     only: names, prices and photos are read from the catalogue at render time,
+     so a price change in products.json shows up here without touching this. */
   const HERO_SLIDES = [
     {
-      cat: "عطور وسبلاش",
-      img: "blooming-peach.jpg",
-      ar: "بادي سبلاش — انتعاش يدوم طويلاً",
-      arSub: "اضغطي لتصفح المجموعة الكاملة",
-      en: "Body Splash — Freshness that lasts",
-      enSub: "Tap to browse the full collection"
-    },
-    {
-      cat: "عطور وسبلاش",
-      img: "lush-melody.jpg",
-      ar: "لاش ميلودي وماجيكال ميلون — روائح فاكهية منعشة",
-      arSub: "200 جنيه للزجاجة",
-      en: "Lush Melody & Magical Melon — Fruity freshness",
-      enSub: "200 EGP per bottle"
-    },
-    {
       cat: "مكياج",
-      img: "kohl.jpg",
-      ar: "أساسيات المكياج اليومي — ثبات وبساطة",
-      arSub: "اطلبي مباشرة عبر واتساب",
-      en: "Everyday makeup essentials — simple & lasting",
-      enSub: "Order directly on WhatsApp"
+      img: "tryon-fair-hijab.jpg",
+      pos: "52% 40%",
+      zoom: 1.12,
+      ar: "جربي اللون على موديل",
+      arSub: "قبل ما تطلبي — شوفي الدرجة على وجهها",
+      en: "Try the colour on a model",
+      enSub: "Before you order — see the shade on her face",
+      cta: "جربي الآن",
+      ctaEn: "Try it now",
+      tryOn: true,
+      strip: ["mn-generation-2-foundation", "might-cinema-liquid-blusher", "might-cinema-fixer-spray"]
+    },
+    {
+      cat: "عطور وسبلاش",
+      img: "tryon-wheat.jpg",
+      pos: "50% 14%",
+      zoom: 1.1,
+      ar: "ريحة تفضل معاك اليوم كله",
+      arSub: "بادي سبلاش خفيف — رشي واطلعي",
+      en: "A scent that stays with you",
+      enSub: "Light body splash — spray and go",
+      cta: "تصفحي المجموعة",
+      ctaEn: "Shop the collection",
+      strip: ["blooming-peach-mist", "lush-melody-mist", "magical-melon-mist"]
+    },
+    {
+      cat: "العناية بالبشرة",
+      img: "tryon-wheat-hijab.jpg",
+      pos: "50% 30%",
+      zoom: 1.1,
+      ar: "روتين بسيط لبشرة صافية",
+      arSub: "سيرمات وواقي شمس مختارين",
+      en: "A simple routine for clear skin",
+      enSub: "Serums and sunscreen, chosen for you",
+      cta: "تصفحي الروتين",
+      ctaEn: "Shop the routine",
+      strip: ["skinova-mattifying-gel", "glamy-sun-defender", "skinova-sunscreen-gel"]
     }
   ];
 
@@ -4962,21 +5114,60 @@
   /* ============================================================
      HERO
      ============================================================ */
+  /* Products that sit small in their photo get a nudge inside the 46 px tile. */
+  const HERO_STRIP_ZOOM = {};
+
   function renderHero() {
     const slide = HERO_SLIDES[heroIdx % HERO_SLIDES.length];
     const isEn = currentLang === "en";
-    $("hero-kicker").textContent = isEn ? (CAT_EN[slide.cat] || slide.cat) : slide.cat;
-    $("hero-title").textContent = isEn ? slide.en : slide.ar;
-    $("hero-sub").textContent = isEn ? slide.enSub : slide.arSub;
-    const img = $("hero-img");
-    img.style.visibility = "visible";
-    img.src = slide.img;
-    img.alt = isEn ? slide.en : slide.ar;
-    img.onerror = () => { img.style.visibility = "hidden"; };
+    const kicker = isEn ? (CAT_EN[slide.cat] || slide.cat) : slide.cat;
+    const title = isEn ? slide.en : slide.ar;
+    const sub = isEn ? slide.enSub : slide.arSub;
+    const cta = isEn ? (slide.ctaEn || slide.cta) : slide.cta;
+    const hero = $("hero-banner");
+    hero.classList.add("hero-lux");
+    hero.innerHTML =
+      '<img class="hero-bg" src="' + esc(slide.img) + '" alt="' + esc(title) + '"' +
+        ' style="--hero-pos:' + esc(slide.pos || "52% 40%") + ';--hero-zoom:' + esc(slide.zoom || 1.1) + '" />' +
+      '<div class="hero-scrim"></div>' +
+      '<div class="hero-copy">' +
+        '<span class="hero-kicker">' + esc(kicker) + '</span>' +
+        '<span class="hero-title">' + esc(title) + '</span>' +
+        '<span class="hero-sub">' + esc(sub) + '</span>' +
+        '<button class="hero-cta" type="button" data-hero-cta="1">' + esc(cta) +
+          ' <span aria-hidden="true">' + (isEn ? "→" : "←") + '</span></button>' +
+      '</div>';
 
     $("hero-dots").innerHTML = HERO_SLIDES.map((_, i) =>
       `<button class="dot ${i === heroIdx ? "active" : ""}" type="button" aria-label="Slide ${i + 1}" data-slide="${i}"></button>`
     ).join("");
+
+    renderHeroStrip();
+  }
+
+  /* The shelf under the dots. Ids come from the slide; everything shown about
+     the product comes from the catalogue, so prices never go stale. */
+  function renderHeroStrip() {
+    const box = $("hero-strip");
+    if (!box) return;
+    const slide = HERO_SLIDES[heroIdx % HERO_SLIDES.length];
+    const items = (slide.strip || []).map((id) => findProduct(id)).filter(Boolean);
+    /* If the catalogue has none of them, take the shelf away rather than leave
+       an empty bar under the banner. */
+    box.hidden = !items.length;
+    box.innerHTML = items.map((p) => {
+      const name = pName(p);
+      const img = pImage(p);
+      const zoom = HERO_STRIP_ZOOM[p.id] ? ' style="transform:scale(' + HERO_STRIP_ZOOM[p.id] + ')"' : "";
+      return '<button class="hs-item" type="button" data-strip-product="' + esc(p.id) + '" aria-label="' + esc(name) + '">' +
+        '<span class="hs-thumb">' +
+          (img ? '<img src="' + esc(img) + '" alt="" loading="lazy"' + zoom +
+            ' onerror="this.style.visibility=\'hidden\'" />' : '') +
+        '</span>' +
+        '<span class="hs-name">' + esc(name) + '</span>' +
+        '<span class="hs-price">' + p.price + ' ' + T().currency + '</span>' +
+      '</button>';
+    }).join("");
   }
 
   function restartHeroTimer() {
@@ -6858,10 +7049,29 @@
     renderProducts();
   });
 
-  $("hero-banner").addEventListener("click", () => {
+  $("hero-banner").addEventListener("click", (e) => {
     const slide = HERO_SLIDES[heroIdx % HERO_SLIDES.length];
+    /* The pill sits inside the card, and the card itself opens the category:
+       stop the card's own tap so the pill only does the one thing it says. */
+    if (e.target.closest("[data-hero-cta]")) {
+      e.stopPropagation();
+      if (slide.tryOn) {
+        const lip = allProducts.find((p) => p && p.tryOn && p.tryOn.category === "lip") ||
+                    allProducts.find((p) => p && p.tryOn);
+        if (lip) { openTryOnFor(lip.id); return; }
+        if (window.__vtoApply) { window.__vtoApply("lip", null); return; }
+      }
+      setCategory(slide.cat);
+      $("products-list").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     setCategory(slide.cat);
     $("products-list").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("hero-strip").addEventListener("click", (e) => {
+    const item = e.target.closest("[data-strip-product]");
+    if (item) openModal(item.dataset.stripProduct);
   });
 
   $("hero-dots").addEventListener("click", (e) => {
