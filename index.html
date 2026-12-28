@@ -2208,6 +2208,49 @@
   .brand-logo img{max-width:calc(100vw - 248px)}
 }
 </style>
+<style id="lux5-pmodal">
+/* Product modal: unhurried open, quick smooth close. Transform/opacity only. */
+#product-modal{
+  background:rgba(28,18,21,.45);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+#product-modal.open{animation:pmVeil .34s cubic-bezier(.4,0,.2,1) both}
+@keyframes pmVeil{from{opacity:0}to{opacity:1}}
+
+#product-modal .sheet{animation:none}
+#product-modal.open .sheet{animation:pmRise .38s cubic-bezier(.16,1,.3,1) both}
+@keyframes pmRise{
+  from{opacity:0;transform:translateY(34px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+#product-modal.open .sheet > *{animation:pmItem .42s cubic-bezier(.22,.61,.36,1) both}
+@keyframes pmItem{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#product-modal.open .sheet-head{animation-delay:.04s}
+#product-modal.open .pmodal-media{animation-delay:.07s}
+#product-modal.open #modal-colors{animation-delay:.10s}
+#product-modal.open #modal-title{animation-delay:.11s}
+#product-modal.open #modal-price{animation-delay:.13s}
+#product-modal.open #modal-desc{animation-delay:.15s}
+#product-modal.open #modal-notes{animation-delay:.17s}
+#product-modal.open .pmodal-actions{animation-delay:.19s}
+#product-modal.open #modal-tryon-btn{animation-delay:.21s}
+
+#product-modal.closing{animation:pmVeilOut .24s ease both}
+@keyframes pmVeilOut{from{opacity:1}to{opacity:0}}
+#product-modal.closing .sheet{animation:pmSink .24s cubic-bezier(.4,0,.7,1) both}
+@keyframes pmSink{
+  from{opacity:1;transform:none}
+  to{opacity:0;transform:translateY(14px) scale(.985)}
+}
+#product-modal.closing .sheet > *{animation:none!important;opacity:1!important;transform:none!important}
+
+@media (prefers-reduced-motion: reduce){
+  #product-modal, #product-modal .sheet, #product-modal .sheet > *{
+    animation:none!important;transition:none!important;
+  }
+}
+</style>
 </head>
 <body>
   <!-- ============================ HEADER ============================ -->
@@ -5059,6 +5102,8 @@
     renderReviews(productId);
 
     const modal = $("product-modal");
+    clearTimeout(modal._luxCloseTimer);
+    modal.classList.remove("closing");
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     if (!keepScroll) modal.querySelector(".sheet").scrollTop = 0;
@@ -5067,14 +5112,24 @@
 
   function closeModal() {
     const modal = $("product-modal");
-    modal.classList.remove("open");
+    const finish = () => {
+      clearTimeout(modal._luxCloseTimer);
+      modal.classList.remove("open");
+      modal.classList.remove("closing");
+      currentModalId = null;
+      lockScroll();
+      if (modalFromCart) {
+        modalFromCart = false;
+        openCart();
+      }
+    };
+    if (modal.classList.contains("closing")) return;
+    if (!modal.classList.contains("open")) { finish(); return; }
     modal.setAttribute("aria-hidden", "true");
-    currentModalId = null;
-    lockScroll();
-    if (modalFromCart) {
-      modalFromCart = false;
-      openCart();
-    }
+    modal.classList.add("closing");
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    clearTimeout(modal._luxCloseTimer);
+    modal._luxCloseTimer = setTimeout(finish, reduce ? 0 : 250);
   }
 
   /* ============================================================
