@@ -1545,18 +1545,35 @@
 
   .vto-shades { display: flex; align-items: center; gap: var(--s2); overflow-x: auto; padding: 2px; }
 
+  /* A shade is a colour dot with its own price under it: shades of the same
+     product can be sold at different prices. */
   .vto-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    font: inherit;
+    color: var(--muted);
+  }
+
+  .vto-swatch-dot {
     width: 34px;
     height: 34px;
     border-radius: 50%;
     border: 2px solid var(--border);
-    cursor: pointer;
-    flex-shrink: 0;
-    padding: 0;
+    display: block;
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
 
-  .vto-swatch.on { border-color: var(--text); transform: scale(1.12); }
+  .vto-swatch-price { font-size: 0.6rem; font-weight: 700; line-height: 1; }
+
+  .vto-swatch.on .vto-swatch-dot { border-color: var(--text); transform: scale(1.12); }
+  .vto-swatch.on .vto-swatch-price { color: var(--text); }
 
   .vto-cats { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: 2px; }
 
@@ -1711,6 +1728,8 @@
     min-height: 1.2em;
   }
 
+  .vto-shade-price { color: var(--muted); font-weight: 700; margin-inline-start: 6px; }
+
   .vto-hint {
     font-size: 0.74rem;
     color: var(--muted);
@@ -1725,7 +1744,7 @@
     .vto-panel { padding: var(--s3); gap: var(--s2); max-height: 94dvh; }
     .vto-stage { max-width: 260px; align-self: center; }
     .vto-model { width: 52px; height: 52px; }
-    .vto-swatch { width: 32px; height: 32px; }
+    .vto-swatch-dot { width: 32px; height: 32px; }
     .vto-label { margin-bottom: 4px; }
     .vto-hint { padding: 6px 10px; font-size: 0.72rem; }
     .vto-look { padding: 7px 10px; gap: 6px; }
@@ -2605,7 +2624,479 @@
       image: "glamy-sun-defender.jpg",
       description: "واقي شمس SPF50+ من Glamy Lab للاستخدام اليومي، بيحمي من UVA و UVB.",
       description_en: "Glamy Lab Sun Defender SPF50+ for daily use, UVA/UVB protection."
-    },  ];
+    },
+
+    /* ---- منتجات التجربة (try-on): كل درجة منتج لوحده بنفس الصورة وبنفس السعر،
+       عشان السلة تاخد اللون اللي اتجرب بالظبط. ---- */
+    {
+      id: "neers-pro-lipstick-1",
+      name: "روج ستيك نيورس برو – أحمر طوبي",
+      name_en: "Neers Pro Lip Stick – Brick Red",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 40,
+      available: true,
+      image: "neers-pro-lipstick.jpg",
+      description: "روج ستيك مطفي بثبات طويل ودرجات دافئة تناسب كل يوم، ٦ درجات متوفرة.",
+      description_en: "Matte lip stick with long wear and warm everyday shades, 6 shades available.",
+      tryOn: { hex: "#B4573F", category: "lip", name: "أحمر طوبي", name_en: "Brick Red" }
+    },
+    {
+      id: "neers-pro-lipstick-2",
+      name: "روج ستيك نيورس برو – نود بني",
+      name_en: "Neers Pro Lip Stick – Brown Nude",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 40,
+      available: true,
+      image: "neers-pro-lipstick.jpg",
+      description: "روج ستيك مطفي بثبات طويل ودرجات دافئة تناسب كل يوم، ٦ درجات متوفرة.",
+      description_en: "Matte lip stick with long wear and warm everyday shades, 6 shades available.",
+      tryOn: { hex: "#9C645F", category: "lip", name: "نود بني", name_en: "Brown Nude" }
+    },
+    {
+      id: "neers-pro-lipstick-3",
+      name: "روج ستيك نيورس برو – خوخي",
+      name_en: "Neers Pro Lip Stick – Peach",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 40,
+      available: true,
+      image: "neers-pro-lipstick.jpg",
+      description: "روج ستيك مطفي بثبات طويل ودرجات دافئة تناسب كل يوم، ٦ درجات متوفرة.",
+      description_en: "Matte lip stick with long wear and warm everyday shades, 6 shades available.",
+      tryOn: { hex: "#C4785F", category: "lip", name: "خوخي", name_en: "Peach" }
+    },
+    {
+      id: "neers-pro-lipstick-4",
+      name: "روج ستيك نيورس برو – نبيتي",
+      name_en: "Neers Pro Lip Stick – Burgundy",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 40,
+      available: true,
+      image: "neers-pro-lipstick.jpg",
+      description: "روج ستيك مطفي بثبات طويل ودرجات دافئة تناسب كل يوم، ٦ درجات متوفرة.",
+      description_en: "Matte lip stick with long wear and warm everyday shades, 6 shades available.",
+      tryOn: { hex: "#7C3C42", category: "lip", name: "نبيتي", name_en: "Burgundy" }
+    },
+    {
+      id: "neers-pro-lipstick-5",
+      name: "روج ستيك نيورس برو – كراميل",
+      name_en: "Neers Pro Lip Stick – Caramel",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 40,
+      available: true,
+      image: "neers-pro-lipstick.jpg",
+      description: "روج ستيك مطفي بثبات طويل ودرجات دافئة تناسب كل يوم، ٦ درجات متوفرة.",
+      description_en: "Matte lip stick with long wear and warm everyday shades, 6 shades available.",
+      tryOn: { hex: "#9A6249", category: "lip", name: "كراميل", name_en: "Caramel" }
+    },
+    {
+      id: "neers-pro-lipstick-6",
+      name: "روج ستيك نيورس برو – بيج نود",
+      name_en: "Neers Pro Lip Stick – Beige Nude",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 40,
+      available: true,
+      image: "neers-pro-lipstick.jpg",
+      description: "روج ستيك مطفي بثبات طويل ودرجات دافئة تناسب كل يوم، ٦ درجات متوفرة.",
+      description_en: "Matte lip stick with long wear and warm everyday shades, 6 shades available.",
+      tryOn: { hex: "#C9A183", category: "lip", name: "بيج نود", name_en: "Beige Nude" }
+    },
+    {
+      id: "rose-berry-lipstik-1",
+      name: "روج ستيك روز بيري – أحمر",
+      name_en: "Rose Berry Lipstik (MKE) – Red",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 15,
+      available: true,
+      image: "rose-berry-lipstik.jpg",
+      description: "روج ستيك روز بيري بلون مشبع وثبات مريح بسعر اقتصادي، ٤ درجات.",
+      description_en: "Rose Berry lipstick with rich colour and comfortable wear at a friendly price, 4 shades.",
+      tryOn: { hex: "#B0182A", category: "lip", name: "أحمر", name_en: "Red" }
+    },
+    {
+      id: "rose-berry-lipstik-2",
+      name: "روج ستيك روز بيري – بينك",
+      name_en: "Rose Berry Lipstik (MKE) – Pink",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 15,
+      available: true,
+      image: "rose-berry-lipstik.jpg",
+      description: "روج ستيك روز بيري بلون مشبع وثبات مريح بسعر اقتصادي، ٤ درجات.",
+      description_en: "Rose Berry lipstick with rich colour and comfortable wear at a friendly price, 4 shades.",
+      tryOn: { hex: "#C6417A", category: "lip", name: "بينك", name_en: "Pink" }
+    },
+    {
+      id: "rose-berry-lipstik-3",
+      name: "روج ستيك روز بيري – كورال",
+      name_en: "Rose Berry Lipstik (MKE) – Coral",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 15,
+      available: true,
+      image: "rose-berry-lipstik.jpg",
+      description: "روج ستيك روز بيري بلون مشبع وثبات مريح بسعر اقتصادي، ٤ درجات.",
+      description_en: "Rose Berry lipstick with rich colour and comfortable wear at a friendly price, 4 shades.",
+      tryOn: { hex: "#D4644F", category: "lip", name: "كورال", name_en: "Coral" }
+    },
+    {
+      id: "rose-berry-lipstik-4",
+      name: "روج ستيك روز بيري – نود",
+      name_en: "Rose Berry Lipstik (MKE) – Nude",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 15,
+      available: true,
+      image: "rose-berry-lipstik.jpg",
+      description: "روج ستيك روز بيري بلون مشبع وثبات مريح بسعر اقتصادي، ٤ درجات.",
+      description_en: "Rose Berry lipstick with rich colour and comfortable wear at a friendly price, 4 shades.",
+      tryOn: { hex: "#C08A76", category: "lip", name: "نود", name_en: "Nude" }
+    },
+    {
+      id: "orivelle-lipstick",
+      name: "روج أوريفيل",
+      name_en: "Orivelle Long Lasting Lipstick",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 30,
+      available: true,
+      image: "orivelle-lipstick.jpg",
+      description: "روج أوريفيل لونج لاستنج بلمسة كريمية ولون ثابت طول اليوم.",
+      description_en: "Orivelle long-lasting lipstick with a creamy finish and colour that stays.",
+      tryOn: { hex: "#A81C2E", category: "lip", name: "أحمر", name_en: "Red" }
+    },
+    {
+      id: "flormar-lip-pencil-1",
+      name: "قلم روج فلورمار مات – 401",
+      name_en: "Flormar Matte Color Lipstick Pencil – 401",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 25,
+      available: true,
+      image: "flormar-lip-pencil.jpg",
+      description: "قلم روج مات من فلورمار بأرقام 401 لحد 409، سهل التحديد ومريح على الشفايف.",
+      description_en: "Flormar matte lipstick pencil, shades 401 to 409: easy to line and comfortable on the lips.",
+      tryOn: { hex: "#B02A32", category: "lip", name: "401", name_en: "401" }
+    },
+    {
+      id: "flormar-lip-pencil-2",
+      name: "قلم روج فلورمار مات – 403",
+      name_en: "Flormar Matte Color Lipstick Pencil – 403",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 25,
+      available: true,
+      image: "flormar-lip-pencil.jpg",
+      description: "قلم روج مات من فلورمار بأرقام 401 لحد 409، سهل التحديد ومريح على الشفايف.",
+      description_en: "Flormar matte lipstick pencil, shades 401 to 409: easy to line and comfortable on the lips.",
+      tryOn: { hex: "#A85B4A", category: "lip", name: "403", name_en: "403" }
+    },
+    {
+      id: "flormar-lip-pencil-3",
+      name: "قلم روج فلورمار مات – 404",
+      name_en: "Flormar Matte Color Lipstick Pencil – 404",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 25,
+      available: true,
+      image: "flormar-lip-pencil.jpg",
+      description: "قلم روج مات من فلورمار بأرقام 401 لحد 409، سهل التحديد ومريح على الشفايف.",
+      description_en: "Flormar matte lipstick pencil, shades 401 to 409: easy to line and comfortable on the lips.",
+      tryOn: { hex: "#C0664F", category: "lip", name: "404", name_en: "404" }
+    },
+    {
+      id: "flormar-lip-pencil-4",
+      name: "قلم روج فلورمار مات – 405",
+      name_en: "Flormar Matte Color Lipstick Pencil – 405",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 25,
+      available: true,
+      image: "flormar-lip-pencil.jpg",
+      description: "قلم روج مات من فلورمار بأرقام 401 لحد 409، سهل التحديد ومريح على الشفايف.",
+      description_en: "Flormar matte lipstick pencil, shades 401 to 409: easy to line and comfortable on the lips.",
+      tryOn: { hex: "#8E3B4B", category: "lip", name: "405", name_en: "405" }
+    },
+    {
+      id: "flormar-lip-pencil-5",
+      name: "قلم روج فلورمار مات – 406",
+      name_en: "Flormar Matte Color Lipstick Pencil – 406",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 25,
+      available: true,
+      image: "flormar-lip-pencil.jpg",
+      description: "قلم روج مات من فلورمار بأرقام 401 لحد 409، سهل التحديد ومريح على الشفايف.",
+      description_en: "Flormar matte lipstick pencil, shades 401 to 409: easy to line and comfortable on the lips.",
+      tryOn: { hex: "#7A2E3A", category: "lip", name: "406", name_en: "406" }
+    },
+    {
+      id: "flormar-lip-pencil-6",
+      name: "قلم روج فلورمار مات – 407",
+      name_en: "Flormar Matte Color Lipstick Pencil – 407",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 25,
+      available: true,
+      image: "flormar-lip-pencil.jpg",
+      description: "قلم روج مات من فلورمار بأرقام 401 لحد 409، سهل التحديد ومريح على الشفايف.",
+      description_en: "Flormar matte lipstick pencil, shades 401 to 409: easy to line and comfortable on the lips.",
+      tryOn: { hex: "#B5482F", category: "lip", name: "407", name_en: "407" }
+    },
+    {
+      id: "flormar-lip-pencil-7",
+      name: "قلم روج فلورمار مات – 409",
+      name_en: "Flormar Matte Color Lipstick Pencil – 409",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 25,
+      available: true,
+      image: "flormar-lip-pencil.jpg",
+      description: "قلم روج مات من فلورمار بأرقام 401 لحد 409، سهل التحديد ومريح على الشفايف.",
+      description_en: "Flormar matte lipstick pencil, shades 401 to 409: easy to line and comfortable on the lips.",
+      tryOn: { hex: "#6E2436", category: "lip", name: "409", name_en: "409" }
+    },
+    {
+      id: "vio-kiss-me-1",
+      name: "قلم روج كيس مي – 06",
+      name_en: "Vio Kiss Me Lipstick Pencil – 06",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 30,
+      available: true,
+      image: "vio-kiss-me.jpg",
+      description: "قلم روج كيس مي بغطا جليتر ولون ثابت، درجتين 06 و08.",
+      description_en: "Vio Kiss Me lipstick pencil with a glitter cap and steady colour, shades 06 and 08.",
+      tryOn: { hex: "#C2426B", category: "lip", name: "06", name_en: "06" }
+    },
+    {
+      id: "vio-kiss-me-2",
+      name: "قلم روج كيس مي – 08",
+      name_en: "Vio Kiss Me Lipstick Pencil – 08",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 30,
+      available: true,
+      image: "vio-kiss-me.jpg",
+      description: "قلم روج كيس مي بغطا جليتر ولون ثابت، درجتين 06 و08.",
+      description_en: "Vio Kiss Me lipstick pencil with a glitter cap and steady colour, shades 06 and 08.",
+      tryOn: { hex: "#D06A7A", category: "lip", name: "08", name_en: "08" }
+    },
+    {
+      id: "sky-diamond-gloss-1",
+      name: "ليب جلوس سكاي داياموند – برتقالي",
+      name_en: "SKY DIAMOND Lipgloss – Orange",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 35,
+      available: true,
+      image: "sky-diamond-gloss.jpg",
+      description: "ليب جلوس لامع بلمعة خفيفة وأربع ألوان تناسب أي لوك.",
+      description_en: "Glossy lip gloss with a light shine in four colours for any look.",
+      tryOn: { hex: "#E08A3C", category: "lip", name: "برتقالي", name_en: "Orange" }
+    },
+    {
+      id: "sky-diamond-gloss-2",
+      name: "ليب جلوس سكاي داياموند – بمبي",
+      name_en: "SKY DIAMOND Lipgloss – Pink",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 35,
+      available: true,
+      image: "sky-diamond-gloss.jpg",
+      description: "ليب جلوس لامع بلمعة خفيفة وأربع ألوان تناسب أي لوك.",
+      description_en: "Glossy lip gloss with a light shine in four colours for any look.",
+      tryOn: { hex: "#E06A8A", category: "lip", name: "بمبي", name_en: "Pink" }
+    },
+    {
+      id: "sky-diamond-gloss-3",
+      name: "ليب جلوس سكاي داياموند – أزرق",
+      name_en: "SKY DIAMOND Lipgloss – Blue",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 35,
+      available: true,
+      image: "sky-diamond-gloss.jpg",
+      description: "ليب جلوس لامع بلمعة خفيفة وأربع ألوان تناسب أي لوك.",
+      description_en: "Glossy lip gloss with a light shine in four colours for any look.",
+      tryOn: { hex: "#4A7FC1", category: "lip", name: "أزرق", name_en: "Blue" }
+    },
+    {
+      id: "sky-diamond-gloss-4",
+      name: "ليب جلوس سكاي داياموند – بنفسجي",
+      name_en: "SKY DIAMOND Lipgloss – Purple",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 35,
+      available: true,
+      image: "sky-diamond-gloss.jpg",
+      description: "ليب جلوس لامع بلمعة خفيفة وأربع ألوان تناسب أي لوك.",
+      description_en: "Glossy lip gloss with a light shine in four colours for any look.",
+      tryOn: { hex: "#8E5FB0", category: "lip", name: "بنفسجي", name_en: "Purple" }
+    },
+    {
+      id: "amanda-lip-balm-1",
+      name: "ليب بالم أماندا – Tropical",
+      name_en: "Amanda Milano Lip Care – Tropical",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 35,
+      available: true,
+      image: "amanda-lip-balm.jpg",
+      description: "ليب بالم مرطب بزبدة الشيا بروايح فاكهية، بيحافظ على نعومة الشفايف، ٥ ألوان.",
+      description_en: "Moisturising lip balm with shea butter and fruity flavours that keeps lips soft, 5 shades.",
+      tryOn: { hex: "#C4785F", category: "lip", name: "Tropical", name_en: "Tropical" }
+    },
+    {
+      id: "amanda-lip-balm-2",
+      name: "ليب بالم أماندا – Strawberry",
+      name_en: "Amanda Milano Lip Care – Strawberry",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 35,
+      available: true,
+      image: "amanda-lip-balm.jpg",
+      description: "ليب بالم مرطب بزبدة الشيا بروايح فاكهية، بيحافظ على نعومة الشفايف، ٥ ألوان.",
+      description_en: "Moisturising lip balm with shea butter and fruity flavours that keeps lips soft, 5 shades.",
+      tryOn: { hex: "#C4262E", category: "lip", name: "Strawberry", name_en: "Strawberry" }
+    },
+    {
+      id: "amanda-lip-balm-3",
+      name: "ليب بالم أماندا – Cherry",
+      name_en: "Amanda Milano Lip Care – Cherry",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 35,
+      available: true,
+      image: "amanda-lip-balm.jpg",
+      description: "ليب بالم مرطب بزبدة الشيا بروايح فاكهية، بيحافظ على نعومة الشفايف، ٥ ألوان.",
+      description_en: "Moisturising lip balm with shea butter and fruity flavours that keeps lips soft, 5 shades.",
+      tryOn: { hex: "#B01F45", category: "lip", name: "Cherry", name_en: "Cherry" }
+    },
+    {
+      id: "amanda-lip-balm-4",
+      name: "ليب بالم أماندا – Peach",
+      name_en: "Amanda Milano Lip Care – Peach",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 35,
+      available: true,
+      image: "amanda-lip-balm.jpg",
+      description: "ليب بالم مرطب بزبدة الشيا بروايح فاكهية، بيحافظ على نعومة الشفايف، ٥ ألوان.",
+      description_en: "Moisturising lip balm with shea butter and fruity flavours that keeps lips soft, 5 shades.",
+      tryOn: { hex: "#D9764E", category: "lip", name: "Peach", name_en: "Peach" }
+    },
+    {
+      id: "amanda-lip-balm-5",
+      name: "ليب بالم أماندا – Watermelon",
+      name_en: "Amanda Milano Lip Care – Watermelon",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 35,
+      available: true,
+      image: "amanda-lip-balm.jpg",
+      description: "ليب بالم مرطب بزبدة الشيا بروايح فاكهية، بيحافظ على نعومة الشفايف، ٥ ألوان.",
+      description_en: "Moisturising lip balm with shea butter and fruity flavours that keeps lips soft, 5 shades.",
+      tryOn: { hex: "#D4506E", category: "lip", name: "Watermelon", name_en: "Watermelon" }
+    },
+    {
+      id: "sheglam-lip-pen-1",
+      name: "قلم روج شيجلام – أحمر",
+      name_en: "SHEGLAM Lipstick Pen Professional – Red",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 40,
+      available: true,
+      image: "sheglam-lip-pen.jpg",
+      description: "قلم روج شيجلام بروفيشنال براس رفيع ولون غني، سهل يتحط في الشنطة.",
+      description_en: "SHEGLAM Professional lipstick pen with a fine tip and rich colour, easy to carry.",
+      tryOn: { hex: "#B02A32", category: "lip", name: "أحمر", name_en: "Red" }
+    },
+    {
+      id: "sheglam-lip-pen-2",
+      name: "قلم روج شيجلام – نبيتي",
+      name_en: "SHEGLAM Lipstick Pen Professional – Wine",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 40,
+      available: true,
+      image: "sheglam-lip-pen.jpg",
+      description: "قلم روج شيجلام بروفيشنال براس رفيع ولون غني، سهل يتحط في الشنطة.",
+      description_en: "SHEGLAM Professional lipstick pen with a fine tip and rich colour, easy to carry.",
+      tryOn: { hex: "#8E1F2E", category: "lip", name: "نبيتي", name_en: "Wine" }
+    },
+    {
+      id: "sheglam-lip-pen-3",
+      name: "قلم روج شيجلام – أحمر غامق",
+      name_en: "SHEGLAM Lipstick Pen Professional – Deep Red",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 40,
+      available: true,
+      image: "sheglam-lip-pen.jpg",
+      description: "قلم روج شيجلام بروفيشنال براس رفيع ولون غني، سهل يتحط في الشنطة.",
+      description_en: "SHEGLAM Professional lipstick pen with a fine tip and rich colour, easy to carry.",
+      tryOn: { hex: "#C43A3A", category: "lip", name: "أحمر غامق", name_en: "Deep Red" }
+    },
+    {
+      id: "doucce-eyeliner",
+      name: "قلم آيلاينر وايشادو دوس",
+      name_en: "Doucce Perfect Eyeliner & Eyeshadow Pencil",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 35,
+      available: true,
+      image: "doucce-eyeliner.jpg",
+      description: "قلم آيلاينر وايشادو دوس بلمسة ناعمة يسهل دمجها، أسود ثابت طول اليوم.",
+      description_en: "Doucce eyeliner and eyeshadow pencil with a soft, blendable tip in long-wear black.",
+      tryOn: { hex: "#111111", category: "eyeliner", name: "أسود", name_en: "Black" }
+    },
+    {
+      id: "secret-of-pharaoh-pencil-1",
+      name: "قلم دبلاينر سيكرت أوف فاراو – بني غامق",
+      name_en: "Secret of Pharaoh Lip/Eye Pencil – Dark Brown",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 25,
+      available: true,
+      image: "secret-of-pharaoh-pencil.jpg",
+      description: "قلم دبلاينر سيكرت أوف فاراو للعين والشفايف، بني غامق وأسود.",
+      description_en: "Secret of Pharaoh double pencil for lips and eyes, in dark brown and black.",
+      tryOn: { hex: "#3A2418", category: "eyeliner", name: "بني غامق", name_en: "Dark Brown" }
+    },
+    {
+      id: "secret-of-pharaoh-pencil-2",
+      name: "قلم دبلاينر سيكرت أوف فاراو – أسود",
+      name_en: "Secret of Pharaoh Lip/Eye Pencil – Black",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 25,
+      available: true,
+      image: "secret-of-pharaoh-pencil.jpg",
+      description: "قلم دبلاينر سيكرت أوف فاراو للعين والشفايف، بني غامق وأسود.",
+      description_en: "Secret of Pharaoh double pencil for lips and eyes, in dark brown and black.",
+      tryOn: { hex: "#111111", category: "eyeliner", name: "أسود", name_en: "Black" }
+    },
+    {
+      id: "beauty-liner-kohl",
+      name: "قلم كحل بيوتي لاينر",
+      name_en: "Beauty Liner Pencil Crystal",
+      category: "مكياج",
+      category_en: "Makeup",
+      price: 25,
+      available: true,
+      image: "beauty-liner-kohl.jpg",
+      description: "قلم كحل أزرق من بيوتي لاينر كريستال، لمسة لون على العين.",
+      description_en: "Beauty Liner Crystal kohl pencil in blue for a pop of colour on the eye.",
+      tryOn: { hex: "#1B3A6B", category: "kohl", name: "أزرق", name_en: "Blue" }
+    },
+  ];
 
   const HERO_SLIDES = [
     {
@@ -3934,59 +4425,11 @@
     ];
     const CAT_IDS = CATS.map((c) => c.id);
 
-    /* Shades the store does not stock yet. They exist so the try-on can be
-       seen and used today, while Eyad adds real product colours. A shade here
-       carries no product id and no price: it is shown, and ordered on
-       WhatsApp, until a catalogue product with the same hex in the same
-       category appears. Then that product's shade replaces it in the list and
-       the button becomes the normal add-to-cart, with no edit to this array. */
-    const DEMO_SHADES = [
-      /* ---- روج ---- */
-      { id: "__shade-lip-true-red",   cat: "lip",        hex: "#C8102E", name: "أحمر صريح",  name_en: "True Red"      },
-      { id: "__shade-lip-red-brown",  cat: "lip",        hex: "#8E2E28", name: "بني محمر",   name_en: "Red-Brown"     },
-      { id: "__shade-lip-nude",       cat: "lip",        hex: "#BE8B78", name: "نيود",       name_en: "Nude"          },
-      { id: "__shade-lip-rose",       cat: "lip",        hex: "#B25E6E", name: "روز",        name_en: "Rose"          },
-      { id: "__shade-lip-pink",       cat: "lip",        hex: "#D6357A", name: "بينك فاقع",  name_en: "Bright Pink"   },
-      { id: "__shade-lip-berry",      cat: "lip",        hex: "#6E2140", name: "بيري",       name_en: "Berry"         },
-      { id: "__shade-lip-warm-brown", cat: "lip",        hex: "#7D4A33", name: "بني دافئ",   name_en: "Warm Brown"    },
-      { id: "__shade-lip-coral",      cat: "lip",        hex: "#E2664E", name: "كورال",      name_en: "Coral"         },
-
-      /* ---- آيشادو ---- */
-      { id: "__shade-es-warm-brown",  cat: "eyeshadow",  hex: "#8A5A3B", name: "بني دافئ",   name_en: "Warm Brown"    },
-      { id: "__shade-es-burgundy",    cat: "eyeshadow",  hex: "#6B2233", name: "خمري",       name_en: "Burgundy"      },
-      { id: "__shade-es-bronze",      cat: "eyeshadow",  hex: "#A9762F", name: "برونزي",     name_en: "Bronze"        },
-      { id: "__shade-es-mauve",       cat: "eyeshadow",  hex: "#7A4A63", name: "موف",        name_en: "Mauve"         },
-      { id: "__shade-es-pearl",       cat: "eyeshadow",  hex: "#C8A98A", name: "بيج لامع",   name_en: "Shimmer Beige" },
-
-      /* ---- آيلاينر ---- */
-      { id: "__shade-el-black",       cat: "eyeliner",   hex: "#111111", name: "أسود",       name_en: "Black"         },
-      { id: "__shade-el-brown",       cat: "eyeliner",   hex: "#3A2418", name: "بني غامق",   name_en: "Dark Brown"    },
-      { id: "__shade-el-navy",        cat: "eyeliner",   hex: "#1B2A4A", name: "كحلي",       name_en: "Navy"          },
-      { id: "__shade-el-olive",       cat: "eyeliner",   hex: "#3E4A22", name: "زيتي",       name_en: "Olive"         },
-
-      /* ---- كحل ---- */
-      { id: "__shade-ko-black",       cat: "kohl",       hex: "#0E0E0E", name: "أسود",       name_en: "Black"         },
-      { id: "__shade-ko-brown",       cat: "kohl",       hex: "#4A3324", name: "بني ترابي",  name_en: "Earthy Brown"  },
-      { id: "__shade-ko-navy",        cat: "kohl",       hex: "#1E2C4A", name: "أزرق ليلي",  name_en: "Midnight Blue" },
-
-      /* ---- ماسكارا ---- */
-      { id: "__shade-ma-black",       cat: "mascara",    hex: "#0F0F0F", name: "أسود",       name_en: "Black"         },
-      { id: "__shade-ma-brown",       cat: "mascara",    hex: "#3B2A1E", name: "بني",        name_en: "Brown"         },
-      { id: "__shade-ma-blue",        cat: "mascara",    hex: "#16233D", name: "أزرق داكن",  name_en: "Deep Blue"     },
-
-      /* ---- عدسات ملونة ---- */
-      { id: "__shade-le-grey",        cat: "lens",       hex: "#8E9AA6", name: "رمادي",      name_en: "Grey"          },
-      { id: "__shade-le-honey",       cat: "lens",       hex: "#B07A2E", name: "عسلي",       name_en: "Honey"         },
-      { id: "__shade-le-green",       cat: "lens",       hex: "#4E7A52", name: "أخضر",       name_en: "Green"         },
-      { id: "__shade-le-blue",        cat: "lens",       hex: "#3E6FA8", name: "أزرق",       name_en: "Blue"          },
-      { id: "__shade-le-hazel",       cat: "lens",       hex: "#9A6B3F", name: "بني فاتح",   name_en: "Light Brown"   },
-
-      /* ---- كريم أساس ---- */
-      { id: "__shade-fo-light",       cat: "foundation", hex: "#E8C4A8", name: "فاتح",       name_en: "Light"         },
-      { id: "__shade-fo-medium",      cat: "foundation", hex: "#D3A379", name: "متوسط",      name_en: "Medium"        },
-      { id: "__shade-fo-tan",         cat: "foundation", hex: "#B07E52", name: "قمحي",       name_en: "Tan"           },
-      { id: "__shade-fo-deep",        cat: "foundation", hex: "#8A5A38", name: "غامق",       name_en: "Deep"          }
-    ];
+    /* Empty on purpose: every colour the try-on shows is a real product with
+       its own price and its own line in the cart. A shade added here would be
+       a colour the store does not stock, and it would be ordered on WhatsApp
+       instead of going to the cart. */
+    const DEMO_SHADES = [];
 
     /* The three steps of the strength control. */
     const STRENGTHS = [
@@ -4560,7 +5003,9 @@
       shadesBox.querySelectorAll("[data-shade]").forEach((b) => b.classList.toggle("on", !!sel && b.dataset.shade === sel.id));
       const lvl = lvlOf(catId);
       strengthBox.querySelectorAll("[data-lvl]").forEach((b) => b.classList.toggle("on", Number(b.dataset.lvl) === lvl));
-      nameEl.textContent = sel ? shadeLabel(sel) : "";
+      nameEl.innerHTML = sel
+        ? esc(shadeLabel(sel)) + (sel.price ? ' <span class="vto-shade-price">' + esc(sel.price + " " + T().currency) + "</span>" : "")
+        : "";
       clearBtn.style.display = sel ? "" : "none";
     }
 
@@ -4600,9 +5045,13 @@
       shadeLabelEl.style.display = hasShades ? "" : "none";
       shadesBox.style.display = list.length ? "flex" : "none";
       emptyEl.style.display = hasShades ? "none" : "block";
-      shadesBox.innerHTML = list.map((s) =>
-        '<button type="button" class="vto-swatch' + (s.id === (shadeFor(catId) || {}).id ? " on" : "") + '" data-shade="' + esc(s.id) + '" style="background:' + esc(s.hex) + '" title="' + esc(shadeLabel(s)) + '" aria-label="' + esc(shadeLabel(s)) + '"></button>'
-      ).join("");
+      shadesBox.innerHTML = list.map((s) => {
+        const label = shadeLabel(s) + (s.price ? " · " + s.price + " " + T().currency : "");
+        return '<button type="button" class="vto-swatch' + (s.id === (shadeFor(catId) || {}).id ? " on" : "") + '" data-shade="' + esc(s.id) + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
+            '<span class="vto-swatch-dot" style="background:' + esc(s.hex) + '"></span>' +
+            (s.price ? '<span class="vto-swatch-price">' + esc(s.price) + "</span>" : "") +
+          "</button>";
+      }).join("");
 
       strengthGroup.style.display = hasShades ? "" : "none";
       strengthBox.style.display = list.length ? "flex" : "none";
@@ -4713,7 +5162,9 @@
       carted.forEach((it) => addToCart(it.prod.id, true));
       if (rest.length) window.open(lookOrderUrl(rest, carted.length), "_blank", "noopener");
       if (carted.length && rest.length) showToast(T().vtoMixedDone(carted.length, rest.length));
-      else if (carted.length) { showToast(T().vtoAddedLook(carted.length)); openCart(); }
+      /* The cart sits under the try-on panel, so the try-on closes first and
+         she lands on the cart with the look already in it. */
+      else if (carted.length) { showToast(T().vtoAddedLook(carted.length)); closeVto(); openCart(); }
       else showToast(T().vtoWaDone(rest.length));
     });
 
@@ -4969,6 +5420,16 @@
     $("json-alert").classList.remove("show");
   });
 
+  /* The try-on colours live in this file, but the live site loads its
+     products from products.json. Every product that carries `tryOn` is added
+     to whatever the JSON holds, by id and never replacing a JSON entry, so a
+     products.json written before these products cannot empty the try-on. */
+  function withTryOnProducts(list) {
+    const have = new Set(list.map((p) => p && p.id));
+    const extra = FALLBACK_PRODUCTS.filter((p) => p && p.tryOn && !have.has(p.id));
+    return extra.length ? list.concat(extra) : list;
+  }
+
   async function init() {
     if (window.location.protocol === "file:") {
       // Opening the file directly: fetch is blocked, the built-in catalogue is identical.
@@ -4981,7 +5442,7 @@
         } else {
           const data = await res.json();
           if (Array.isArray(data) && data.length) {
-            allProducts = data;
+            allProducts = withTryOnProducts(data);
             jsonLoadFailed = false;
           } else {
             jsonLoadFailed = true;
