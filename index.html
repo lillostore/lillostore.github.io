@@ -4407,7 +4407,11 @@
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   }
 
-  function addToCart(productId, quiet) {
+  /* One line per product. Adding something already in the cart never doubles
+     it: the line keeps quantity 1 and takes the shade she just picked, so a
+     palette with a different pan on it is still one palette. Quantity only
+     moves with + and - in the cart. */
+  function addToCart(productId, quiet, shade) {
     const prod = findProduct(productId);
     if (!prod) return;
     if (!isInStock(prod)) {
@@ -4420,7 +4424,8 @@
     const lineId = variant.id;
     const existing = cart.find((c) => c.id === lineId && (c.ci || 0) === (picked ? 0 : ci));
     if (existing) {
-      existing.qty += 1;
+      if (shade) existing.shade = shade;
+      if (existing.qty > 1) existing.qty = 1;
     } else {
       cart.push({
         id: lineId,
@@ -4430,6 +4435,7 @@
         price: variant.price,
         size: variant.size || "",
         size_en: variant.size_en || variant.size || "",
+        shade: shade || null,
         qty: 1
       });
     }
@@ -4488,7 +4494,8 @@
     }
     box.innerHTML = cart.map((item) => {
       const img = lineImage(item);
-      const col = lineColorLabel(item);
+      const sh = item.shade;
+      const col = sh ? (currentLang === "en" ? (sh.name_en || sh.name) : (sh.name || sh.name_en)) : lineColorLabel(item);
       const sz = lineSize(item);
       return `
         <div class="cline">
@@ -6321,7 +6328,7 @@
       if (!items.length) return;
       const carted = items.filter((it) => it.stocked);
       const rest = items.filter((it) => !it.stocked);
-      carted.forEach((it) => addToCart(it.prod.id, true));
+      carted.forEach((it) => addToCart(it.prod.id, true, { hex: it.shade.hex, name: it.shade.name, name_en: it.shade.name_en }));
       if (rest.length) window.open(lookOrderUrl(rest, carted.length), "_blank", "noopener");
       if (carted.length && rest.length) showToast(T().vtoMixedDone(carted.length, rest.length));
       /* The cart sits under the try-on panel, so the try-on closes first and
