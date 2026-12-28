@@ -414,5 +414,262 @@
     "category": "العناية بالبشرة",
     "category_en": "Skincare",
     "available": true
+  },
+  {
+    "id": "nude-airbrush-flawless-foundation",
+    "name": "كريم اساس ايربراش فلوليس نود",
+    "name_en": "New Nude Airbrush Flawless Longwear Foundation",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 110,
+    "available": true,
+    "image": "nude-airbrush-flawless-foundation.jpg",
+    "gallery": [
+      "nude-airbrush-flawless-foundation.jpg",
+      "nude-airbrush-flawless-foundation-2.jpg"
+    ],
+    "description": "كريم اساس بتغطية كاملة وثبات طول اليوم والليلة، مناسب للبشرة الدهنية والعادية.",
+    "description_en": "Full-coverage foundation that stays all day and night, suited to oily and normal skin."
+  },
+  {
+    "id": "might-cinema-compact-powder",
+    "name": "بودرة مايت سينما المطفية (كومباكت + لوس)",
+    "name_en": "Might Cinema Matte Compact & Loose Powder",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 160,
+    "available": true,
+    "image": "might-cinema-compact-powder.jpg",
+    "gallery": [
+      "might-cinema-compact-powder.jpg",
+      "might-cinema-compact-powder-2.jpg"
+    ],
+    "colors": [
+      {
+        "ar": "درجة 100",
+        "en": "Shade 100",
+        "hex": "#E7CDB4"
+      },
+      {
+        "ar": "درجة 102",
+        "en": "Shade 102",
+        "hex": "#D9B291"
+      }
+    ],
+    "description": "بودرة مطفية ناعمة بتشيل اللمعة وبتخلي المكياج ثابت طول اليوم.",
+    "description_en": "Soft matte powder that kills shine and keeps makeup in place all day."
+  },
+  {
+    "id": "karite-makeup-remover-3in1",
+    "name": "مزيل مكياج كارييه 3 في 1 بالصبار",
+    "name_en": "Karité 3-in-1 Makeup Remover with Aloe Vera",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 40,
+    "size": "125 مللي",
+    "size_en": "125 ml",
+    "available": true,
+    "image": "karite-makeup-remover-3in1.jpg",
+    "description": "مزيل مكياج 3 في 1 بالصبار بينضف المكياج ويرطب البشرة في نفس الوقت.",
+    "description_en": "3-in-1 aloe vera makeup remover that cleans makeup off and hydrates the skin at the same time."
+  },
+  {
+    "id": "mn-generation-2-foundation",
+    "name": "كريم اساس M.N جينيريشن 2",
+    "name_en": "M.N Generation-II Foundation",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 110,
+    "available": true,
+    "image": "mn-generation-2-foundation.jpg",
+    "colors": [
+      {
+        "ar": "درجة 1",
+        "en": "Shade 1",
+        "hex": "#EFD3B8",
+        "image": "mn-generation-2-foundation.jpg"
+      },
+      {
+        "ar": "درجة 3",
+        "en": "Shade 3",
+        "hex": "#C69A72",
+        "image": "mn-generation-2-foundation.jpg"
+      }
+    ],
+    "description": "كريم اساس كريمي خفيف على البشرة بتغطية متوسطة وثبات 24 ساعة، متوفر بدرجتين 1 و 3.",
+    "description_en": "Creamy lightweight foundation with medium coverage and 24-hour wear, available in shades 1 and 3."
+  },
+  {
+    "id": "mn-silky-primer",
+    "name": "برايمر M.N سيلكي 15 مللي",
+    "name_en": "M.N Skin Base Visage Silky Primer",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 115,
+    "size": "15 مللي",
+    "size_en": "15 ml",
+    "available": true,
+    "image": "mn-silky-primer.jpg",
+    "description": "برايمر بينعم البشرة وبيجهزها للمكياج عشان يثبت أطول.",
+    "description_en": "Primer that smooths the skin and preps it so makeup lasts longer."
+  },
+  {
+    "id": "might-cinema-fixer-spray",
+    "name": "مثبت مكياج بخاخ من مايت سينما",
+    "name_en": "Might Cinema Fixer Spray",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 120,
+    "available": true,
+    "image": "might-cinema-fixer-spray.jpg",
+    "gallery": [
+      "might-cinema-fixer-spray.jpg",
+      "might-cinema-fixer-spray-2.jpg"
+    ],
+    "description": "بخاخ مثبت للمكياج بيثبته طول اليوم من غير ما يسيح.",
+    "description_en": "Setting spray that holds makeup all day without letting it slide."
+  },
+  {
+    "id": "sandra-skin-defense-primer",
+    "name": "برايمر ساندرا سكين ديفينس",
+    "name_en": "Sandra-Cosmetics Skin Defense Makeup Primer",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 140,
+    "available": true,
+    "image": "sandra-skin-defense-primer.jpg",
+    "description": "برايمر لكل أنواع البشرة بيملأ المسام وبيثبت المكياج.",
+    "description_en": "Primer for all skin types that fills pores and keeps makeup in place."
+  },
+  {
+    "id": "might-cinema-blur-primer",
+    "name": "برايمر مايت سينما المطفي",
+    "name_en": "Might Cinema Smooth & Blur Primer",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 155,
+    "available": true,
+    "image": "might-cinema-blur-primer.jpg",
+    "description": "برايمر مطفي بيخفي المسام واللمعة ويدي مظهر ناعم قدام الكاميرا.",
+    "description_en": "Matte primer that blurs pores and shine for a smooth, camera-ready finish."
+  },
+  {
+    "id": "reta-makeup-remover",
+    "name": "مزيل مكياج من ريتا 250 مللي",
+    "name_en": "Reta Makeup Remover 250 ml",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 40,
+    "size": "250 مللي",
+    "size_en": "250 ml",
+    "available": true,
+    "image": "reta-makeup-remover.jpg",
+    "description": "مزيل مكياج لطيف بينضف البشرة من المكياج والأتربة.",
+    "description_en": "Gentle makeup remover that clears makeup and dust from the skin."
+  },
+  {
+    "id": "might-cinema-liquid-blusher",
+    "name": "بلاشر سائل من مايت سينما",
+    "name_en": "Might Cinema Long Lasting Liquid Blusher",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 115,
+    "available": true,
+    "image": "might-cinema-liquid-blusher.jpg",
+    "colors": [
+      {
+        "ar": "درجة 103",
+        "en": "Shade 103",
+        "hex": "#E08D7E"
+      },
+      {
+        "ar": "درجة 104",
+        "en": "Shade 104",
+        "hex": "#C4626B"
+      }
+    ],
+    "description": "بلاشر سائل بلمسة مطفية وثبات طويل، بيدي لون طبيعي على الخد.",
+    "description_en": "Liquid blusher with a matte finish and long wear that gives a natural colour on the cheek."
+  },
+  {
+    "id": "mn-pro-bb-cream",
+    "name": "كريم BB من M.N",
+    "name_en": "M.N Pro BB Blemish Balm Cream",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 110,
+    "size": "42 مللي",
+    "size_en": "42 ml",
+    "available": true,
+    "image": "mn-pro-bb-cream.jpg",
+    "colors": [
+      {
+        "ar": "درجة 2",
+        "en": "Shade 2",
+        "hex": "#E8C6A8",
+        "image": "mn-pro-bb-cream.jpg"
+      },
+      {
+        "ar": "درجة 4",
+        "en": "Shade 4",
+        "hex": "#C99A6F",
+        "image": "mn-pro-bb-cream.jpg"
+      }
+    ],
+    "description": "كريم BB خفيف بيوحد لون البشرة وبيحميها من الشمس، متوفر بدرجتين 2 و 4.",
+    "description_en": "Light BB cream that evens out the skin tone and protects from the sun, available in shades 2 and 4."
+  },
+  {
+    "id": "might-cinema-remover-bunny",
+    "name": "مزيل مكياج مايت سينما باني",
+    "name_en": "Might Cinema Makeup Remover - Bunny",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 60,
+    "available": true,
+    "image": "might-cinema-remover-bunny.jpg",
+    "description": "مزيل مكياج مايت سينما بالعلبة الوردي باني، بينضف المكياج من غير ما ينشف البشرة.",
+    "description_en": "Might Cinema makeup remover in the pink Bunny bottle, clears makeup without drying the skin."
+  },
+  {
+    "id": "might-cinema-remover-dogy",
+    "name": "مزيل مكياج مايت سينما دوجي",
+    "name_en": "Might Cinema Makeup Remover - Dogy",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 60,
+    "available": true,
+    "image": "might-cinema-remover-dogy.jpg",
+    "description": "مزيل مكياج مايت سينما بالعلبة البرتقالي دوجي، بينضف المكياج من غير ما ينشف البشرة.",
+    "description_en": "Might Cinema makeup remover in the orange Dogy bottle, clears makeup without drying the skin."
+  },
+  {
+    "id": "nude-born-this-way-foundation",
+    "name": "كريم اساس نود بورن ذيس واي",
+    "name_en": "New Nude Born This Way Foundation",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 110,
+    "available": true,
+    "image": "nude-born-this-way-foundation.jpg",
+    "description": "كريم اساس من نود بتغطية قابلة للتجميع ولمسة نهائية طبيعية، مناسب للاستخدام اليومي.",
+    "description_en": "New Nude foundation with buildable coverage and a natural finish, good for everyday use."
+  },
+  {
+    "id": "sandra-face-book",
+    "name": "كتاب ساندرا – كومباكت باودر + هايلايت + ايشادو + بلاشر",
+    "name_en": "Sandra-Cosmetics 4-in-1 Face Book",
+    "category": "مكياج",
+    "category_en": "Makeup",
+    "price": 140,
+    "available": true,
+    "image": "sandra-face-book.jpg",
+    "gallery": [
+      "sandra-face-book.jpg",
+      "sandra-face-book-3.jpg",
+      "sandra-face-book-2.jpg"
+    ],
+    "description": "كتاب من ساندرا فيه 28 لون: بودرة وكومباكت باودر وهايلايت وايشادو وبلاشر في علبة واحدة، ينفع للشنطة والسفر.",
+    "description_en": "Sandra face book with 28 pans of powder, compact powder, highlighter, eyeshadow and blusher in one box, handy for a bag or travel."
   }
 ]

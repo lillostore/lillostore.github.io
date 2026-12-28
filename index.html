@@ -844,9 +844,34 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    position: relative;
+    touch-action: pan-y;
   }
 
   .pmodal-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+
+  /* Dots for a product that carries more than one photo (the `gallery` array
+     in products.json). A product without a gallery shows no dots. */
+  .pmodal-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 10px;
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .pmodal-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.18);
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .pmodal-dots i.on { background: var(--accent); transform: scale(1.2); }
 
   .cat-tag {
     display: inline-flex;
@@ -2432,6 +2457,7 @@
 
       <div id="modal-img-wrap" class="pmodal-media">
         <img id="modal-img" src="" alt="" />
+        <div id="modal-dots" class="pmodal-dots"></div>
       </div>
       <div id="modal-colors" class="modal-colors"></div>
 
@@ -5015,6 +5041,28 @@
     $("modal-notes").innerHTML = notes.map((n) => `<span class="note-chip">${esc(n)}</span>`).join("");
   }
 
+  /* A product may carry several photos in `gallery`. The sheet shows them as
+     a swipeable strip with dots; a product without `gallery` behaves exactly
+     as before and shows its single `image`. */
+  let modalGallery = [];
+  let modalGalleryIdx = 0;
+
+  function renderModalDots() {
+    const box = $("modal-dots");
+    if (!box) return;
+    box.innerHTML = modalGallery.length > 1
+      ? modalGallery.map((_, i) => `<i class="${i === modalGalleryIdx ? "on" : ""}"></i>`).join("")
+      : "";
+  }
+
+  function setModalGallery(i) {
+    if (modalGallery.length < 2) return;
+    modalGalleryIdx = (i + modalGallery.length) % modalGallery.length;
+    const img = $("modal-img");
+    if (img) img.src = modalGallery[modalGalleryIdx];
+    renderModalDots();
+  }
+
   function openModal(productId, keepScroll) {
     const prod = findProduct(productId);
     if (!prod) return;
@@ -5032,14 +5080,18 @@
     const imgWrap = $("modal-img-wrap");
     const img = $("modal-img");
     const src0 = pImage(prod);
-    if (src0) {
-      img.src = src0;
+    const gal = Array.isArray(prod.gallery) ? prod.gallery.filter(Boolean) : [];
+    modalGallery = gal.length ? gal : (src0 ? [src0] : []);
+    modalGalleryIdx = 0;
+    if (modalGallery.length) {
+      img.src = modalGallery[0];
       img.alt = pName(prod);
       imgWrap.style.display = "flex";
       img.onerror = () => { imgWrap.style.display = "none"; };
     } else {
       imgWrap.style.display = "none";
     }
+    renderModalDots();
     const colorBox = $("modal-colors");
     if (colorBox) colorBox.innerHTML = colorSwatchesHTML(prod, true);
 
@@ -6740,6 +6792,29 @@
     if (card) openModal(card.dataset.id);
   });
 
+  /* Swipe the product photos on a phone, tap the dots on a desktop. */
+  (function initModalSwipe() {
+    const wrap = $("modal-img-wrap");
+    if (!wrap) return;
+    let sx = 0, sy = 0, tracking = false;
+    wrap.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      tracking = true;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    wrap.addEventListener("touchend", (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const t = e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        setModalGallery(modalGalleryIdx + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+  })();
+
   $("modal-colors").addEventListener("click", (e) => {
     const b = e.target.closest("[data-swatch]");
     if (!b) return;
@@ -6747,7 +6822,12 @@
     if (!prod) return;
     colorPick[prod.id] = Number(b.dataset.ci) || 0;
     const chosen = pColors(prod)[colorIndexOf(prod)];
-    if (chosen && chosen.image) $("modal-img").src = chosen.image;
+    if (chosen && chosen.image) {
+      modalGallery = [chosen.image];
+      modalGalleryIdx = 0;
+      $("modal-img").src = chosen.image;
+      renderModalDots();
+    }
     $("modal-colors").innerHTML = colorSwatchesHTML(prod, true);
     renderProducts();
   });
