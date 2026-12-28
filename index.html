@@ -1992,6 +1992,11 @@
   .lpan:active{transform:scale(.98);}
   .lpan-chip{display:block;width:100%;aspect-ratio:1/1;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
   .lpan-name{font-size:11.5px;font-weight:700;color:#3a2b30;line-height:1.2;}
+  .lpal-group{margin-top:10px;}
+  .lpal-group:first-child{margin-top:0;}
+  .lpal-group-title{display:flex;align-items:center;gap:8px;margin:0 0 6px;}
+  .lpal-group-title b{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#7a646b;white-space:nowrap;}
+  .lpal-group-title i{flex:1 1 auto;height:1px;background:rgba(122,100,107,.28);border-radius:1px;}
   .lpan-try{font-size:11px;font-weight:800;color:#a3405c;background:#fbe9ef;border-radius:999px;padding:3px 9px;}
   .lpal-note{margin:12px 2px 0;font-size:11px;color:#9b8089;line-height:1.5;}
   .lpal-tones{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px;}
@@ -4148,7 +4153,9 @@
     return read.then((hexes) =>
       hexes.map((hex, i) => ({
         hex: hex || "#cccccc",
-        name: lt().pan + " " + arNum(i + 1),
+        /* Each label is written in its own language once, here, so a pan can
+           never come out as half Arabic-Indic and half Latin. */
+        name: "لون " + arNum(i + 1),
         name_en: "Shade " + (i + 1),
         cat: (Array.isArray(spec.layers) && spec.layers[i]) || spec.cat
       }))
@@ -4170,20 +4177,57 @@
     };
   }
 
+  /* A book can hold more than one kind of make-up: the Sandra book is 20 lid
+     colours, a blusher and two highlighters. Each kind gets its own heading
+     inside the sheet, and the pans keep the order they sit in the palette. */
+  const PAL_CATS = {
+    eyeshadow: ["شادو", "Eyeshadow"],
+    blush: ["بلاشر", "Blusher"],
+    highlighter: ["هايلايتر", "Highlighter"],
+    foundation: ["كومباكت باودر", "Compact powder"],
+    kohl: ["كحل", "Kohl"],
+    eyeliner: ["آيلاينر", "Eyeliner"],
+    brow: ["حواجب", "Brows"],
+    lip: ["روج", "Lip"],
+    lens: ["عدسات", "Lenses"]
+  };
+  const palCatLabel = (cat) => {
+    const pair = PAL_CATS[cat];
+    if (!pair) return cat || "";
+    return currentLang === "en" ? pair[1] : pair[0];
+  };
+
   function palSheetHTML(prod, pans) {
     const brand = prod.brand || prod.brand_en || "";
-    const tiles = pans.map((p, i) => {
-      const label = (prod.tryOn && prod.tryOn.shades[i] && prod.tryOn.shades[i].name) || p.name;
+    const tile = (p, i) => {
+      const sh = prod.tryOn && prod.tryOn.shades[i];
+      const label = sh ? (currentLang === "en" ? (sh.name_en || sh.name) : (sh.name || sh.name_en)) : p.name;
       return '<button class="lpan" type="button" data-pantry="' + i + '" data-pancat="' + esc(p.cat || "") + '">' +
         '<span class="lpan-chip" style="background:' + esc(p.hex) + '"></span>' +
         '<span class="lpan-name">' + esc(label) + "</span>" +
         '<span class="lpan-try">' + esc(lt().tryIt) + "</span>" +
         "</button>";
-    }).join("");
+    };
+    const groups = [];
+    pans.forEach((p, i) => {
+      const key = p.cat || "";
+      let g = groups[groups.length - 1];
+      if (!g || g.key !== key) { g = { key: key, items: [] }; groups.push(g); }
+      g.items.push({ p: p, i: i });
+    });
+    const mixed = groups.length > 1;
+    const body = mixed
+      ? groups.map((g) =>
+          '<div class="lpal-group">' +
+            '<div class="lpal-group-title"><b>' + esc(palCatLabel(g.key)) + '</b><i></i></div>' +
+            '<div class="lpal-grid">' + g.items.map((it) => tile(it.p, it.i)).join("") + "</div>" +
+          "</div>"
+        ).join("")
+      : '<div class="lpal-grid">' + pans.map((p, i) => tile(p, i)).join("") + "</div>";
     return '<div class="lpal-head"><div class="lpal-title"><h3>' + esc(pName(prod)) + "</h3>" +
       '<div class="lpal-sub">' + esc([brand, prod.price + " " + T().currency].filter(Boolean).join(" · ")) + "</div></div>" +
       '<button class="lpal-close" type="button" data-lclose="1" aria-label="close">✕</button></div>' +
-      '<div class="lpal-grid">' + tiles + "</div>" +
+      body +
       '<p class="lpal-note">' + esc(lt().notePal) + "</p>";
   }
 
