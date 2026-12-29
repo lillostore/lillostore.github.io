@@ -893,6 +893,89 @@
 
   .pmodal-dots i.on { background: var(--accent); transform: scale(1.2); }
 
+  /* ---- photo navigation inside the product sheet -------------------------
+     One photo at a time, moved by the arrows, a swipe or the keyboard. The
+     arrows sit at the inline start and end, so Arabic puts "next" on the left
+     and English puts it on the right, and their chevrons flip with the page
+     direction. A product with a single photo shows neither arrows nor dots. */
+  .pmodal-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+  }
+
+  .pmodal-track img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  html[dir="rtl"] .pmodal-track { direction: rtl; }
+
+  .pmodal-track.sliding { transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+  .pnav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.62);
+    color: #2a2224;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    z-index: 3;
+    transition: opacity 0.18s, background 0.18s;
+  }
+
+  body.dark .pnav {
+    background: rgba(30, 26, 28, 0.6);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #f6f0f2;
+  }
+
+  .pnav:hover { background: rgba(255, 255, 255, 0.86); }
+  body.dark .pnav:hover { background: rgba(46, 39, 42, 0.86); }
+  .pnav svg { width: 20px; height: 20px; display: block; }
+  .pnav:disabled { opacity: 0.28; cursor: default; }
+
+  .pnav-prev { left: 10px; }
+  .pnav-next { right: 10px; }
+  html[dir="rtl"] .pnav-prev { left: auto; right: 10px; }
+  html[dir="rtl"] .pnav-next { right: auto; left: 10px; }
+  html[dir="rtl"] .pnav svg { transform: scaleX(-1); }
+
+  .pmodal-media.multi .pnav { display: flex; }
+  .pmodal-media.multi { cursor: grab; }
+  .pmodal-media.multi:active { cursor: grabbing; }
+
+  @media (max-width: 520px) {
+    .pnav { width: 40px; height: 40px; }
+    .pnav-prev { left: 8px; }
+    .pnav-next { right: 8px; }
+    html[dir="rtl"] .pnav-prev { right: 8px; }
+    html[dir="rtl"] .pnav-next { left: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pmodal-track.sliding { transition: none; }
+  }
+
   .cat-tag {
     display: inline-flex;
     background: var(--accent-soft);
@@ -2608,7 +2691,13 @@
       </div>
 
       <div id="modal-img-wrap" class="pmodal-media">
-        <img id="modal-img" src="" alt="" />
+        <div id="modal-track" class="pmodal-track"></div>
+        <button id="modal-prev" class="pnav pnav-prev" type="button" aria-label="الصورة السابقة">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button id="modal-next" class="pnav pnav-next" type="button" aria-label="الصورة التالية">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
         <div id="modal-dots" class="pmodal-dots"></div>
       </div>
       <div id="modal-colors" class="modal-colors"></div>
@@ -5244,11 +5333,38 @@
     $("modal-notes").innerHTML = notes.map((n) => `<span class="note-chip">${esc(n)}</span>`).join("");
   }
 
-  /* A product may carry several photos in `gallery`. The sheet shows them as
-     a swipeable strip with dots; a product without `gallery` behaves exactly
-     as before and shows its single `image`. */
+  /* ============================================================
+     PRODUCT PHOTOS
+     A product shows one photo, or several from its `gallery`. The sheet
+     shows one at a time and moves with the arrows, a swipe or the keyboard.
+     One gesture is exactly one photo and it always settles on a whole photo.
+     A colour can bring its own photos, so the arrows walk that colour's set
+     and picking another colour starts again at its first photo.
+     ============================================================ */
   let modalGallery = [];
   let modalGalleryIdx = 0;
+
+  const photoNum = (n) => (currentLang === "en" ? String(n) : arNum(n));
+  const isRTL = () => document.documentElement.dir === "rtl";
+
+  /* The photos that belong to the colour in use. A colour may carry its own
+     `gallery`; otherwise its own `image` leads and the product's extra photos
+     follow it. A product with no colours shows its `gallery` as it is. */
+  function galleryFor(prod, ci) {
+    const list = pColors(prod);
+    const c = list[ci];
+    const own = c && Array.isArray(c.gallery) ? c.gallery.filter(Boolean) : [];
+    if (own.length) return own;
+    const base = Array.isArray(prod.gallery) ? prod.gallery.filter(Boolean) : [];
+    if (c && c.image) {
+      if (!base.length) return [c.image];
+      if (base[0] === c.image) return base;
+      const extras = base.filter((src) => src !== prod.image && src !== base[0]);
+      return [c.image].concat(extras);
+    }
+    if (base.length) return base;
+    return prod.image ? [prod.image] : [];
+  }
 
   function renderModalDots() {
     const box = $("modal-dots");
@@ -5258,12 +5374,62 @@
       : "";
   }
 
-  function setModalGallery(i) {
-    if (modalGallery.length < 2) return;
-    modalGalleryIdx = (i + modalGallery.length) % modalGallery.length;
-    const img = $("modal-img");
-    if (img) img.src = modalGallery[modalGalleryIdx];
+  /* Arrows appear only when a product really has more than one photo, and the
+     one at either end dims instead of pretending to work. */
+  function syncPhotoNav() {
+    const wrap = $("modal-img-wrap");
+    const prev = $("modal-prev"), next = $("modal-next");
+    if (!wrap || !prev || !next) return;
+    const multi = modalGallery.length > 1;
+    wrap.classList.toggle("multi", multi);
+    prev.disabled = !multi || modalGalleryIdx <= 0;
+    next.disabled = !multi || modalGalleryIdx >= modalGallery.length - 1;
+    prev.setAttribute("aria-label", L("الصورة السابقة", "Previous photo"));
+    next.setAttribute("aria-label", L("الصورة التالية", "Next photo"));
+  }
+
+  /* The track holds the photos side by side. Its offset is a whole number of
+     photo widths, and Arabic runs the other way, so the sign flips. */
+  function trackOffset(idx) {
+    const wrap = $("modal-img-wrap");
+    const w = wrap ? wrap.clientWidth : 0;
+    return (isRTL() ? 1 : -1) * idx * w;
+  }
+
+  function paintTrack(animate) {
+    const track = $("modal-track");
+    if (!track) return;
+    track.classList.toggle("sliding", !!animate);
+    track.style.transform = `translate3d(${trackOffset(modalGalleryIdx)}px,0,0)`;
+  }
+
+  function buildPhotoTrack(prod) {
+    const track = $("modal-track");
+    const wrap = $("modal-img-wrap");
+    if (!track || !wrap) return;
+    const name = pName(prod);
+    track.classList.remove("sliding");
+    track.innerHTML = modalGallery.map((src, i) => {
+      const alt = modalGallery.length > 1
+        ? `${name} — ${photoNum(i + 1)} ${L("من", "of")} ${photoNum(modalGallery.length)}`
+        : name;
+      return `<img src="${esc(src)}" alt="${esc(alt)}" draggable="false"${i ? ' loading="lazy"' : ""} onerror="this.style.visibility='hidden'" />`;
+    }).join("");
+    modalGalleryIdx = 0;
+    wrap.style.display = modalGallery.length ? "flex" : "none";
+    paintTrack(false);
     renderModalDots();
+    syncPhotoNav();
+  }
+
+  function setModalGallery(i, animate) {
+    if (modalGallery.length < 2) return;
+    const to = Math.max(0, Math.min(modalGallery.length - 1, i));
+    if (to === modalGalleryIdx) { paintTrack(animate !== false); return; }
+    modalGalleryIdx = to;
+    paintTrack(animate !== false);
+    renderModalDots();
+    syncPhotoNav();
   }
 
   function openModal(productId, keepScroll) {
@@ -5280,21 +5446,8 @@
     const sz = pSize(prod);
     $("modal-price").textContent = sz ? `${prod.price} ${t.currency} — ${sz}` : `${prod.price} ${t.currency}`;
 
-    const imgWrap = $("modal-img-wrap");
-    const img = $("modal-img");
-    const src0 = pImage(prod);
-    const gal = Array.isArray(prod.gallery) ? prod.gallery.filter(Boolean) : [];
-    modalGallery = gal.length ? gal : (src0 ? [src0] : []);
-    modalGalleryIdx = 0;
-    if (modalGallery.length) {
-      img.src = modalGallery[0];
-      img.alt = pName(prod);
-      imgWrap.style.display = "flex";
-      img.onerror = () => { imgWrap.style.display = "none"; };
-    } else {
-      imgWrap.style.display = "none";
-    }
-    renderModalDots();
+    modalGallery = galleryFor(prod, colorIndexOf(prod));
+    buildPhotoTrack(prod);
     const colorBox = $("modal-colors");
     if (colorBox) colorBox.innerHTML = colorSwatchesHTML(prod, true);
 
@@ -7009,27 +7162,93 @@
     if (card) openModal(card.dataset.id);
   });
 
-  /* Swipe the product photos on a phone, tap the dots on a desktop. */
-  (function initModalSwipe() {
+  /* Arrows, swipe and the keyboard move the product photos. One gesture is
+     one photo: the drag can never travel further than a single photo width,
+     and on release it always settles on a whole photo. */
+  (function initPhotoNav() {
     const wrap = $("modal-img-wrap");
-    if (!wrap) return;
-    let sx = 0, sy = 0, tracking = false;
-    wrap.addEventListener("touchstart", (e) => {
-      if (e.touches.length !== 1) return;
-      tracking = true;
-      sx = e.touches[0].clientX;
-      sy = e.touches[0].clientY;
-    }, { passive: true });
-    wrap.addEventListener("touchend", (e) => {
-      if (!tracking) return;
-      tracking = false;
-      const t = e.changedTouches[0];
-      if (!t) return;
-      const dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        setModalGallery(modalGalleryIdx + (dx < 0 ? 1 : -1));
+    const track = $("modal-track");
+    const prevBtn = $("modal-prev");
+    const nextBtn = $("modal-next");
+    if (!wrap || !track) return;
+
+    /* A swipe can start on an arrow, so the click that follows a swipe is
+       ignored: one gesture must never move two photos. */
+    let navGuardUntil = 0;
+    const navStep = (delta) => (e) => {
+      if (e) e.stopPropagation();
+      if (Date.now() < navGuardUntil) return;
+      setModalGallery(modalGalleryIdx + delta);
+    };
+    if (prevBtn) prevBtn.addEventListener("click", navStep(-1));
+    if (nextBtn) nextBtn.addEventListener("click", navStep(1));
+
+    let dragging = false, startX = 0, startY = 0, dx = 0, axis = "", fromNav = false;
+    const widthOf = () => wrap.clientWidth || 1;
+    /* Positive means "toward the next photo", whichever way the page runs. */
+    const toward = () => (isRTL() ? dx : -dx);
+
+    wrap.addEventListener("pointerdown", (e) => {
+      if (modalGallery.length < 2) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true; axis = ""; dx = 0;
+      fromNav = !!(e.target.closest && e.target.closest(".pnav"));
+      startX = e.clientX; startY = e.clientY;
+      track.classList.remove("sliding");
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const mx = e.clientX - startX, my = e.clientY - startY;
+      if (!axis) {
+        if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+        axis = Math.abs(mx) > Math.abs(my) ? "x" : "y";
+        /* A vertical drag belongs to the sheet, so leave it alone. */
+        if (axis === "y") { dragging = false; paintTrack(true); return; }
       }
-    }, { passive: true });
+      dx = mx;
+      const w = widthOf();
+      const blocked = (modalGalleryIdx <= 0 && toward() < 0) ||
+                      (modalGalleryIdx >= modalGallery.length - 1 && toward() > 0);
+      let d = blocked ? dx * 0.25 : dx;
+      if (d > w) d = w;
+      if (d < -w) d = -w;
+      track.style.transform = `translate3d(${trackOffset(modalGalleryIdx) + d}px,0,0)`;
+    });
+
+    function release() {
+      if (!dragging) return;
+      dragging = false;
+      const w = widthOf();
+      const threshold = Math.max(24, w * 0.12);
+      if (axis === "x" && Math.abs(dx) >= threshold) {
+        setModalGallery(modalGalleryIdx + (toward() > 0 ? 1 : -1));
+        if (fromNav) navGuardUntil = Date.now() + 350;
+      } else {
+        paintTrack(true);
+      }
+      axis = ""; dx = 0; fromNav = false;
+    }
+
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", () => {
+      if (!dragging) return;
+      dragging = false; axis = ""; dx = 0; fromNav = false;
+      paintTrack(true);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const modal = $("product-modal");
+      if (!modal || !modal.classList.contains("open") || modalGallery.length < 2) return;
+      const el = e.target;
+      if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+      const nextKey = isRTL() ? "ArrowLeft" : "ArrowRight";
+      const prevKey = isRTL() ? "ArrowRight" : "ArrowLeft";
+      if (e.key === nextKey) { e.preventDefault(); setModalGallery(modalGalleryIdx + 1); }
+      else if (e.key === prevKey) { e.preventDefault(); setModalGallery(modalGalleryIdx - 1); }
+    });
+
+    window.addEventListener("resize", () => { if (!dragging && modalGallery.length) paintTrack(false); });
   })();
 
   $("modal-colors").addEventListener("click", (e) => {
@@ -7038,13 +7257,10 @@
     const prod = findProduct(b.dataset.swatch);
     if (!prod) return;
     colorPick[prod.id] = Number(b.dataset.ci) || 0;
-    const chosen = pColors(prod)[colorIndexOf(prod)];
-    if (chosen && chosen.image) {
-      modalGallery = [chosen.image];
-      modalGalleryIdx = 0;
-      $("modal-img").src = chosen.image;
-      renderModalDots();
-    }
+    /* A new colour is a new set of photos: start at its first one, never at
+       the index the previous colour was left on. */
+    modalGallery = galleryFor(prod, colorIndexOf(prod));
+    buildPhotoTrack(prod);
     $("modal-colors").innerHTML = colorSwatchesHTML(prod, true);
     renderProducts();
   });
