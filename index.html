@@ -2129,7 +2129,7 @@
   .lpal-note{margin:12px 2px 0;font-size:11px;color:#9b8089;line-height:1.5;}
   .lpal-tones{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px;}
   .ltone{border-radius:14px;padding:0;overflow:hidden;position:relative;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;}
-  .ltone span.blob{width:74%;height:64%;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.12);}
+  .ltone span.blob{width:78%;height:52%;border-radius:58% 42% 46% 54% / 62% 56% 44% 38%;transform:rotate(-7deg);filter:blur(.6px);box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -1px 0 rgba(0,0,0,.10) inset,0 3px 10px rgba(0,0,0,.10);background-image:radial-gradient(60% 55% at 32% 28%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%),linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.06));background-color:var(--c,#fff);opacity:var(--o,.95);}
   .ltone b{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:10.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);}
   .lzoom{border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:#f6f1f2;position:relative;}
   .lzoom img{width:100%;height:100%;object-fit:cover;transform:scale(2.3);transition:transform .25s ease;}
@@ -4553,20 +4553,20 @@
      colour in words (a cream is white, a primer gel is clear) rather than a
      colour read off the box it comes in. */
   const SW_SPEC = {
-    "new-nude-loose-powder": { hex: "#C9A98C", label_ar: "بيج", label_en: "Beige", note_ar: "درجة البودرة زي ما هي مطبوعة على العلبة.", note_en: "The shade as printed on the pack." },
-    "new-nude-compact-powder": { hex: "#E7D3BC", label_ar: "بيج فاتح", label_en: "Light beige", note_ar: "البودرة نفسها مش ظاهرة في الصورة، دي درجتها المعتادة.", note_en: "The powder itself is not in the photo; this is its usual shade." },
-    "disaar-vitamin-c-cream": { hex: "#F7F1E9", label_ar: "أبيض", label_en: "White", note_ar: "الكريم لونه أبيض، اللي بيبان على البشرة لمعة خفيفة.", note_en: "The cream is white; on skin it leaves a light sheen." },
-    "rose-berry-primer": { hex: "#F1EDE7", label_ar: "شفاف", label_en: "Clear", note_ar: "الجل شفاف، وأثره على البشرة مطفي.", note_en: "The gel is clear and leaves a matte finish." }
+    "new-nude-loose-powder": { hex: "#C9A98C", alpha: 0.95, label_ar: "بيج", label_en: "Beige", note_ar: "درجة البودرة زي ما هي مطبوعة على العلبة.", note_en: "The shade as printed on the pack." },
+    "new-nude-compact-powder": { hex: "#E7D3BC", alpha: 0.95, label_ar: "بيج فاتح", label_en: "Light beige", note_ar: "البودرة نفسها مش ظاهرة في الصورة، دي درجتها المعتادة.", note_en: "The powder itself is not in the photo; this is its usual shade." },
+    "disaar-vitamin-c-cream": { hex: "#F7F1E9", alpha: 0.95, label_ar: "أبيض", label_en: "White", note_ar: "الكريم لونه أبيض، اللي بيبان على البشرة لمعة خفيفة.", note_en: "The cream is white; on skin it leaves a light sheen." },
+    "rose-berry-primer": { hex: "#F1EDE7", alpha: 0.45, label_ar: "شفاف", label_en: "Clear", note_ar: "الجل شفاف، وأثره على البشرة مطفي.", note_en: "The gel is clear and leaves a matte finish." }
   };
   const SKIN_TONES = [{ hex: "#F2D5BF", ar: "فاتح", en: "Light" }, { hex: "#D8A57C", ar: "متوسط", en: "Medium" }, { hex: "#7C4A32", ar: "غامق", en: "Deep" }];
   const L_T = {
     ar: { openPal: "شوف الباليتة", openSw: "شوفيه على البشرة", pan: "لون", tryIt: "جربيه", tryOnModel: "جربيه على الموديل",
       notePal: "الألوان دي متاخدة من صورة الباليتة نفسها. دوسي على أي لون عشان تجربيه على الموديل.",
-      noteSw: "دوسي على صورة المنتج عشان تقرّبيها.",
+      noteSw: "ده لون المنتج نفسه على ٣ درجات بشرة. دوسي على صورة المنتج عشان تقرّبيها.",
       tones: "على البشرة", zoom: "اضغطي للتقريب" },
     en: { openPal: "See the palette", openSw: "See it on skin", pan: "Shade", tryIt: "Try it", tryOnModel: "Try it on the model",
       notePal: "These colours are read from the palette's own photo. Tap any pan to try it on the model.",
-      noteSw: "Tap the product photo to zoom in.",
+      noteSw: "This is the product's own colour on three skin tones. Tap the product photo to zoom in.",
       tones: "On skin", zoom: "Tap to zoom" }
   };
   const lt = () => L_T[currentLang] || L_T.ar;
@@ -4741,7 +4741,7 @@
     const en = currentLang === "en";
     const tones = SKIN_TONES.map((t) =>
       '<div class="ltone" style="background:' + t.hex + '">' +
-        '<span class="blob" style="background:radial-gradient(closest-side,' + esc(spec.hex) + ' 0%,' + esc(spec.hex) + ' 62%,rgba(255,255,255,0) 100%);opacity:.9"></span>' +
+        '<span class="blob" style="--c:' + esc(spec.hex) + ';--o:' + (spec.alpha == null ? .95 : spec.alpha) + '"></span>' +
         "<b>" + esc(en ? t.en : t.ar) + "</b></div>"
     ).join("");
     return '<div class="lpal-head"><div class="lpal-title"><h3>' + esc(pName(prod)) + "</h3>" +
