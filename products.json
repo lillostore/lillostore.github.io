@@ -682,7 +682,18 @@
   "available": true,
   "image": "mn-mascara-jet-black-65ml.jpg",
   "description": "ماسكرا لاش دوبلنج بفرشاة ترفع الرموش وتكثفها، تركيبة جيت بلاك ثابتة طول اليوم.",
-  "description_en": "Lash doubling mascara with a lifting, thickening brush and a long-wear jet black formula."
+  "description_en": "Lash doubling mascara with a lifting, thickening brush and a long-wear jet black formula.",
+  "tryOn": {
+   "category": "mascara",
+   "brand": "M.N",
+   "shades": [
+    {
+     "hex": "#1A1A1A",
+     "name": "أسود",
+     "name_en": "Jet Black"
+    }
+   ]
+  }
  },
  {
   "id": "mn-mascara-jet-black-9ml",
@@ -694,7 +705,18 @@
   "available": true,
   "image": "mn-mascara-jet-black-9ml.jpg",
   "description": "التركيبة الجديدة من لاش دوبلنج: رموش أطول وأكثف من أول مرة، 9 مللي.",
-  "description_en": "The new formula: longer, thicker lashes from the first coat, 9 ml."
+  "description_en": "The new formula: longer, thicker lashes from the first coat, 9 ml.",
+  "tryOn": {
+   "category": "mascara",
+   "brand": "M.N",
+   "shades": [
+    {
+     "hex": "#181818",
+     "name": "أسود",
+     "name_en": "Jet Black"
+    }
+   ]
+  }
  },
  {
   "id": "mn-mascara-jet-black-12ml",
@@ -706,7 +728,18 @@
   "available": true,
   "image": "mn-mascara-jet-black-12ml.jpg",
   "description": "العلبة الكبيرة 12 مللي من لاش دوبلنج، تكفي لمدة أطول.",
-  "description_en": "The large 12 ml size of Lash Doubling, for longer use."
+  "description_en": "The large 12 ml size of Lash Doubling, for longer use.",
+  "tryOn": {
+   "category": "mascara",
+   "brand": "M.N",
+   "shades": [
+    {
+     "hex": "#161616",
+     "name": "أسود",
+     "name_en": "Jet Black"
+    }
+   ]
+  }
  },
  {
   "id": "mn-mascara-gold-10ml",
@@ -718,7 +751,18 @@
   "available": true,
   "image": "mn-mascara-gold-10ml.jpg",
   "description": "لاش دوبلنج بالعلبة الذهبي 10 مللي، رموش أكثف بمظهر أطول.",
-  "description_en": "Gold-pack Lash Doubling, 10 ml, for denser and longer-looking lashes."
+  "description_en": "Gold-pack Lash Doubling, 10 ml, for denser and longer-looking lashes.",
+  "tryOn": {
+   "category": "mascara",
+   "brand": "M.N",
+   "shades": [
+    {
+     "hex": "#141414",
+     "name": "أسود",
+     "name_en": "Jet Black"
+    }
+   ]
+  }
  },
  {
   "id": "mn-mascara-blue-85ml",
@@ -730,7 +774,18 @@
   "available": true,
   "image": "mn-mascara-blue-85ml.jpg",
   "description": "لاش دوبلنج الأزرق 8.5 مللي، حجم صغير مناسب للشنطة.",
-  "description_en": "Blue Lash Doubling, 8.5 ml, a handy size for your bag."
+  "description_en": "Blue Lash Doubling, 8.5 ml, a handy size for your bag.",
+  "tryOn": {
+   "category": "mascara",
+   "brand": "M.N",
+   "shades": [
+    {
+     "hex": "#17305C",
+     "name": "أزرق",
+     "name_en": "Blue"
+    }
+   ]
+  }
  },
  {
   "id": "mn-mascara-metal-gold",
@@ -742,7 +797,18 @@
   "available": true,
   "image": "mn-mascara-metal-gold.jpg",
   "description": "ماسكرا M.N معدن الذهبي، رموش طويلة وكثيفة ومقوسة.",
-  "description_en": "M.N metallic gold mascara for long, thick and curled lashes."
+  "description_en": "M.N metallic gold mascara for long, thick and curled lashes.",
+  "tryOn": {
+   "category": "mascara",
+   "brand": "M.N",
+   "shades": [
+    {
+     "hex": "#121212",
+     "name": "أسود",
+     "name_en": "Jet Black"
+    }
+   ]
+  }
  },
  {
   "id": "mn-mascara-brown-10ml",
@@ -754,7 +820,18 @@
   "available": true,
   "image": "mn-mascara-brown-10ml.jpg",
   "description": "لاش دوبلنج بالعلبة البني 10 مللي، رموش أطول وأكثف.",
-  "description_en": "Brown-pack Lash Doubling, 10 ml, for longer, thicker lashes."
+  "description_en": "Brown-pack Lash Doubling, 10 ml, for longer, thicker lashes.",
+  "tryOn": {
+   "category": "mascara",
+   "brand": "M.N",
+   "shades": [
+    {
+     "hex": "#4A2E1E",
+     "name": "بني",
+     "name_en": "Brown"
+    }
+   ]
+  }
  },
  {
   "id": "mn-mascara-shade-01-35ml",
@@ -766,7 +843,18 @@
   "available": true,
   "image": "mn-mascara-shade-01-35ml.jpg",
   "description": "ماسكرا لاش دوبلنج بحجم 3.5 مللي، متوفرة بدرجة 01 بس.",
-  "description_en": "Lash Doubling mascara, 3.5 ml, available in shade 01 only."
+  "description_en": "Lash Doubling mascara, 3.5 ml, available in shade 01 only.",
+  "tryOn": {
+   "category": "mascara",
+   "brand": "M.N",
+   "shades": [
+    {
+     "hex": "#101010",
+     "name": "أسود",
+     "name_en": "Jet Black"
+    }
+   ]
+  }
  },
  {
   "id": "eva-micellar-water",
@@ -818,6 +906,32 @@
     "hex": "#DDBB98",
     "image": "maybelline-fit-me.jpg"
    }
-  ]
+  ],
+  "tryOn": {
+   "category": "foundation",
+   "brand": "Maybelline",
+   "shades": [
+    {
+     "hex": "#F2DFC9",
+     "name": "102",
+     "name_en": "102"
+    },
+    {
+     "hex": "#EDD3B7",
+     "name": "110",
+     "name_en": "110"
+    },
+    {
+     "hex": "#E7C9AA",
+     "name": "115",
+     "name_en": "115"
+    },
+    {
+     "hex": "#DDBB98",
+     "name": "130",
+     "name_en": "130"
+    }
+   ]
+  }
  }
 ]
