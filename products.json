@@ -1,675 +1,823 @@
 [
-  {
-    "id": "kohl-pencil",
-    "name": "قلم كحل أسود",
-    "name_en": "Black Kohl Pencil",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 25,
-    "available": true,
-    "image": "kohl.jpg",
-    "description": "قلم كحل عملي للاستخدام اليومي بثبات مريح وتحديد سهل.",
-    "description_en": "Practical everyday kohl pencil with comfortable wear and easy definition."
-  },
-  {
-    "id": "blooming-peach-mist",
-    "name": "سبلاش لوشامو بلومينج بيتش (Blooming Peach)",
-    "name_en": "Le Chameau Blooming Peach Body Splash",
-    "category": "عطور وسبلاش",
-    "category_en": "Perfumes & Splashes",
-    "price": 200,
-    "size": "250 مللي",
-    "size_en": "250 ml",
-    "available": true,
-    "image": "blooming-peach.jpg",
-    "description": "معطر جسم منعش بلمسة خوخ وزهور ناعمة مناسبة للنهار — الحجم: 250 مللي.",
-    "description_en": "Refreshing body mist with peach and soft floral notes for daytime — Size: 250 ml."
-  },
-  {
-    "id": "lush-melody-mist",
-    "name": "سبلاش لوشامو لاش ميلودي (Lush Melody)",
-    "name_en": "Le Chameau Lush Melody Body Splash",
-    "category": "عطور وسبلاش",
-    "category_en": "Perfumes & Splashes",
-    "price": 200,
-    "size": "250 مللي",
-    "size_en": "250 ml",
-    "available": true,
-    "image": "lush-melody.jpg",
-    "description": "معطر جسم فاكهي حيوي بطابع استوائي خفيف ومنعش — الحجم: 250 مللي.",
-    "description_en": "Vibrant fruity body mist with a light, fresh tropical touch — Size: 250 ml."
-  },
-  {
-    "id": "magical-melon-mist",
-    "name": "سبلاش لوشامو ماجيكال ميلون (Magical Melon)",
-    "name_en": "Le Chameau Magical Melon Body Splash",
-    "category": "عطور وسبلاش",
-    "category_en": "Perfumes & Splashes",
-    "price": 200,
-    "size": "250 مللي",
-    "size_en": "250 ml",
-    "available": true,
-    "image": "magical-melon.jpg",
-    "description": "معطر جسم ناعم بنفحات شمام حلوة ولمسة زهرية خفيفة — الحجم: 250 مللي.",
-    "description_en": "Soft body mist with sweet melon notes and a light floral hint — Size: 250 ml."
-  },
-  {
-    "id": "mystery-charm-mist",
-    "name": "سبلاش دير بودي ميستري تشارم (Mystery Charm)",
-    "name_en": "Dear Body Mystery Charm Body Splash",
-    "category": "عطور وسبلاش",
-    "category_en": "Perfumes & Splashes",
-    "price": 200,
-    "size": "236 مللي",
-    "size_en": "236 ml",
-    "available": true,
-    "image": "mystery-charm.jpg",
-    "description": "معطر جسم أنثوي بطابع زهري دافئ مناسب للمساء والهدايا — الحجم: 236 مللي.",
-    "description_en": "Feminine body mist with a warm floral profile suited for evenings and gifts — Size: 236 ml."
-  },
-  {
-    "id": "be-myself-mist",
-    "name": "سبلاش دير بودي بي ماي سيلف (be myself)",
-    "name_en": "Dear Body Be Myself Body Splash",
-    "category": "عطور وسبلاش",
-    "category_en": "Perfumes & Splashes",
-    "price": 200,
-    "size": "236 مللي",
-    "size_en": "236 ml",
-    "available": true,
-    "image": "be-myself.jpg",
-    "description": "معطر جسم عصري بنفحات زهرية فاكهية متوازنة للاستخدام اليومي — الحجم: 236 مللي.",
-    "description_en": "Modern body mist with balanced floral-fruity notes for daily wear — Size: 236 ml."
-  },
-  {
-    "id": "vacation-caffeine-serum",
-    "name": "سيرم فاكيشن كافيين 5% (Vacation Caffeine Serum)",
-    "name_en": "Vacation Caffeine Serum 5%",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "price": 270,
-    "size": "30 مللي",
-    "size_en": "30 ml",
-    "available": true,
-    "image": "vacation-caffeine-serum.jpg",
-    "description": "سيرم كافيين 5% مع هيالورونيك أسيد وسنتيلا لتقليل الانتفاخ والهالات — الحجم: 30 مللي.",
-    "description_en": "5% caffeine serum with hyaluronic acid and centella to reduce puffiness & dark circles — 30 ml."
-  },
-  {
-    "id": "white-fluted-vase",
-    "name": "فازة أرضية بيضاء مضلعة مع ورد",
-    "name_en": "Fluted White Floor Vase with Roses",
-    "category": "أدوات منزلية",
-    "category_en": "Home & Decor",
-    "price": 750,
-    "available": true,
-    "image": "white-vase.jpg",
-    "description": "فازة أرضية بيضاء مضلعة مع ورد صناعي بينك وأبيض، جاهزة للتزويق في البيت أو المكتب. المقاسات كلّمنا عليها على واتساب.",
-    "description_en": "Fluted white floor vase with pink and white artificial roses, ready to display at home or the office. Ask about sizes on WhatsApp."
-  },
-  {
-    "id": "mini-bag",
-    "name": "بوك صغير مع بوم بوم",
-    "name_en": "Small Pouch with Pom-Pom",
-    "category": "إكسسوارات",
-    "category_en": "Accessories",
-    "price": 130,
-    "available": true,
-    "image": "mini-bag.jpg",
-    "description": "بوك صغير بإطار معدني وبوم بوم، مناسب للفلوس والكروت أو كهدية.",
-    "description_en": "Small pouch with a metal frame and a pom-pom, handy for money and cards or as a gift.",
-    "colors": [
-      {
-        "ar": "بيج — إطار ذهبي",
-        "en": "Beige · gold frame",
-        "hex": "#E3C9A6",
-        "image": "mini-bag.jpg"
-      },
-      {
-        "ar": "برتقالي — إطار أسود",
-        "en": "Orange · black frame",
-        "hex": "#C4763A",
-        "image": "pouch-orange.jpg"
-      },
-      {
-        "ar": "أسود — إطار ذهبي",
-        "en": "Black · gold frame",
-        "hex": "#232323",
-        "image": "pouch-black.jpg"
-      }
-    ]
-  },
-  {
-    "id": "vacation-retinol-serum",
-    "name": "سيرم فاكيشن ريتينول (Vacation Retinol Serum)",
-    "name_en": "Vacation Retinol Serum",
-    "price": 320,
-    "image": "vacation-retinol.jpg",
-    "description": "سيرم ريتينول مع سكوالان لتقليل الخطوط الرفيعة وتجديد البشرة — الحجم: 30 مللي.",
-    "description_en": "Retinol serum with squalane to reduce fine lines & wrinkles and renew the skin — 30 ml.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "size": "30 مللي",
-    "size_en": "30 ml",
-    "available": true
-  },
-  {
-    "id": "vacation-argireline-serum",
-    "name": "سيرم فاكيشن أرجيريلين 10% (Vacation Argireline Serum)",
-    "name_en": "Vacation Argireline Serum 10%",
-    "price": 320,
-    "image": "vacation-argireline.jpg",
-    "description": "سيرم أرجيريلين 10% لخطوط الجبهة والابتسامة — الحجم: 30 مللي.",
-    "description_en": "10% argireline serum for forehead and smile lines — 30 ml.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "size": "30 مللي",
-    "size_en": "30 ml",
-    "available": true
-  },
-  {
-    "id": "vacation-niacinamide-serum",
-    "name": "سيرم فاكيشن نياسيناميد 10% (Vacation Niacinamide Serum)",
-    "name_en": "Vacation Niacinamide Serum 10%",
-    "price": 275,
-    "image": "vacation-niacinamide.jpg",
-    "description": "سيرم نياسيناميد 10% مع زنك لتقليل المسام وتوحيد لون البشرة — الحجم: 30 مللي.",
-    "description_en": "10% niacinamide serum with zinc to minimize pores and even out skin tone — 30 ml.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "size": "30 مللي",
-    "size_en": "30 ml",
-    "available": true
-  },
-  {
-    "id": "vacation-copper-serum",
-    "name": "سيرم فاكيشن كوبر ببتيد 1% (Vacation Copper Peptide Serum)",
-    "name_en": "Vacation Copper Peptide Serum 1%",
-    "price": 320,
-    "image": "vacation-copper.jpg",
-    "description": "سيرم كوبر ببتيد 1% لشد البشرة وتقليل الخطوط — الحجم: 30 مللي.",
-    "description_en": "1% copper peptide serum for firmer skin and fewer lines — 30 ml.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "size": "30 مللي",
-    "size_en": "30 ml",
-    "available": true
-  },
-  {
-    "id": "vacation-hyaluronic-serum",
-    "name": "سيرم فاكيشن هيالورونيك 3% (Vacation Hyaluronic Serum)",
-    "name_en": "Vacation Hyaluronic Serum 3%",
-    "price": 320,
-    "image": "vacation-hyaluronic.jpg",
-    "description": "سيرم هيالورونيك 3% لترطيب عميق ونضارة — الحجم: 30 مللي.",
-    "description_en": "3% hyaluronic serum for deep hydration and freshness — 30 ml.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "size": "30 مللي",
-    "size_en": "30 ml",
-    "available": true
-  },
-  {
-    "id": "wallet-honey",
-    "name": "بوك جلد قلاب بقفل",
-    "name_en": "Leather Flap Wallet",
-    "price": 175,
-    "image": "wallet-honey.jpg",
-    "description": "بوك جلد لونه عسلي بحواف كانفس وقلاب بقفل، واسع للفلوس والكروت.",
-    "description_en": "Honey leather wallet with canvas trim and a clasp flap, roomy for cash and cards.",
-    "category": "إكسسوارات",
-    "category_en": "Accessories",
-    "available": true
-  },
-  {
-    "id": "wallet-duo",
-    "name": "بوك جلد بسوستة قلاب",
-    "name_en": "Zipped Leather Wallet",
-    "price": 175,
-    "image": "wallet-duo.jpg",
-    "description": "بوك جلد بسوستة وقلاب بقفل، متوفر بلونين عسلي وبيج.",
-    "description_en": "Leather wallet with a zip and a clasp flap, in honey and beige.",
-    "category": "إكسسوارات",
-    "category_en": "Accessories",
-    "available": true
-  },
-  {
-    "id": "wallet-cream",
-    "name": "بوك شمواه بسوار",
-    "name_en": "Suede Wristlet Wallet",
-    "price": 160,
-    "image": "wallet-cream.jpg",
-    "description": "بوك شمواه ناعم بسوار لليد، جيوب للكروت وقفل بضغطة.",
-    "description_en": "Soft suede wallet with a wrist strap, card slots and a press-stud close.",
-    "category": "إكسسوارات",
-    "category_en": "Accessories",
-    "available": true
-  },
-  {
-    "id": "wallet-tan",
-    "name": "بوك جلد صغير",
-    "name_en": "Small Leather Wallet",
-    "price": 160,
-    "image": "wallet-tan.jpg",
-    "description": "بوك جلد صغير بسحاب وجيوب للكروت وسوار لليد.",
-    "description_en": "Small leather wallet with a zip, card slots and a wrist strap.",
-    "category": "إكسسوارات",
-    "category_en": "Accessories",
-    "available": true
-  },
-  {
-    "id": "pouch-pink",
-    "name": "بوك صغير بسوستة",
-    "name_en": "Small Zipped Pouch",
-    "price": 160,
-    "image": "pouch-pink.jpg",
-    "description": "بوك صغير بسوستة وسوار، خفيف ومناسب للشنطة الصغيرة.",
-    "description_en": "Small zipped pouch with a strap, light enough for a small bag.",
-    "category": "إكسسوارات",
-    "category_en": "Accessories",
-    "available": true
-  },
-  {
-    "id": "pouch-phone",
-    "name": "بوك التليفون بسوستة جلد",
-    "name_en": "Leather Phone Pouch",
-    "price": 115,
-    "image": "pouch-zipper.jpg",
-    "description": "بوك صغير للتليفون بسوستة من الجلد المشجر وسوار في اليد، بيشيل الموبايل والكروت.",
-    "description_en": "Small leather phone pouch with a zip and wrist strap, fits a phone and cards.",
-    "category": "إكسسوارات",
-    "category_en": "Accessories",
-    "available": true
-  },
-  {
-    "id": "dolls-gift-set",
-    "name": "بوكس ٥ عرايس",
-    "name_en": "Set of 5 Mini Dolls",
-    "category": "هدايا",
-    "category_en": "Gifts",
-    "price": 850,
-    "available": true,
-    "image": "toys-dolls.jpg",
-    "description": "بوكس هدية فيه ٥ عرايس صغيرة بأشكال وأزياء متنوعة وشعر ناعم، جوه علبة بينك بشريطة — هدية جاهزة.",
-    "description_en": "Gift box with five mini dolls in assorted outfits, in a pink ribboned box — ready to give.",
-    "colors": [
-      {
-        "ar": "شكل ١",
-        "en": "Set 1",
-        "hex": "#E8C9B0",
-        "image": "toys-dolls.jpg"
-      },
-      {
-        "ar": "شكل ٢",
-        "en": "Set 2",
-        "hex": "#E8A33D",
-        "image": "dolls-2.jpg"
-      },
-      {
-        "ar": "شكل ٣",
-        "en": "Set 3",
-        "hex": "#C98B6B",
-        "image": "dolls-3.jpg"
-      },
-      {
-        "ar": "شكل ٤",
-        "en": "Set 4",
-        "hex": "#6B8CAE",
-        "image": "dolls-4.jpg"
-      }
-    ]
-  },
-  {
-    "id": "hayah-urepar-foot-cream",
-    "name": "كريم UREPAR للقدمين 10% يوريا",
-    "name_en": "Hayah Urepar Foot Cream 10% Urea",
-    "price": 250,
-    "image": "hayah-urepar-foot-cream.jpg",
-    "description": "كريم Hayah لعلاج تشقق وكحولة الكعب، بـ10% يوريا لترطيب وتنعيم الجلد الجاف جدًا. 75 مل.",
-    "description_en": "Hayah foot cream with 10% urea for dry, cracked heels. 75 ml.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "available": true
-  },
-  {
-    "id": "hayah-straline-hand-cream",
-    "name": "كريم STRALINE لليدين أوميجا 3-6-9",
-    "name_en": "Hayah Straline Hand Cream Omega 3,6,9",
-    "price": 250,
-    "image": "hayah-straline-hand-cream.jpg",
-    "description": "كريم Hayah لليدين بأوميجا 3 و6 و9، يرطب وينعم ويحمي البشرة الجافة والحساسة. 75 مل.",
-    "description_en": "Hayah hand cream with omega 3, 6 and 9 for dry and sensitive hands. 75 ml.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "available": true
-  },
-  {
-    "id": "skinova-mattifying-gel",
-    "name": "جل مرطب Skinova مطفي",
-    "name_en": "Skinova Image Mattifying Moisturizer Gel",
-    "price": 300,
-    "image": "skinova-mattifying-gel.jpg",
-    "description": "جل مرطب من Skinova Image بمظهر مطفي للبشرة الدهنية والمختلطة، بسيراميدات وسكوالان وزنك. 50 مل.",
-    "description_en": "Skinova Image mattifying moisturizer gel with ceramides, squalane and zinc PCA. 50 ml.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "available": true
-  },
-  {
-    "id": "skinova-sunscreen-gel",
-    "name": "صن سكرين SPF50+ جل",
-    "name_en": "Skinova Image Sun Screen SPF50+ Gel",
-    "price": 195,
-    "image": "skinova-sunscreen-gel.jpg",
-    "description": "صن سكرين جل SPF50+ من Skinova Image، خفيف وغير دهني ومقاوم للماء، للبشرة الدهنية والمعرضة للحبوب.",
-    "description_en": "Skinova Image sunscreen gel SPF50+, lightweight, oil-free and water resistant.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "available": true
-  },
-  {
-    "id": "skinova-sunscreen-lotion",
-    "name": "صن سكرين SPF50+ لوشن",
-    "name_en": "Skinova Image Sun Screen SPF50+ Lotion",
-    "price": 195,
-    "image": "skinova-sunscreen-lotion.jpg",
-    "description": "صن سكرين لوشن SPF50+ من Skinova Image، ملمس خفيف غير لامع ومضاد للحساسية ومقاوم للماء.",
-    "description_en": "Skinova Image sunscreen lotion SPF50+, light anti-shine texture, hypoallergenic.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "available": true
-  },
-  {
-    "id": "glamy-antiwrinkle-gel",
-    "name": "جل Glamy Lab ضد التجاعيد",
-    "name_en": "Glamy Lab Anti-Wrinkle Gel",
-    "price": 400,
-    "image": "glamy-antiwrinkle-gel.jpg",
-    "description": "جل مضاد للتجاعيد من Glamy Lab، بيحارب علامات تقدم السن ويرطب البشرة.",
-    "description_en": "Glamy Lab anti-wrinkle gel that fights signs of aging.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "available": true
-  },
-  {
-    "id": "glamy-hydra-cream",
-    "name": "كريم Glamy Lab ترطيب مكثف",
-    "name_en": "Glamy Lab Hydra Intense Cream",
-    "price": 490,
-    "image": "glamy-hydra-cream.jpg",
-    "description": "كريم Glamy Lab بالعسل والإيلاستين البحري، ترطيب عميق وزيادة مرونة البشرة.",
-    "description_en": "Glamy Lab Hydra Intense Cream with honey and marine elastin.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "available": true
-  },
-  {
-    "id": "glamy-sun-defender",
-    "name": "واقي شمس Glamy Lab SPF50+",
-    "name_en": "Glamy Lab Sun Defender SPF50+",
-    "price": 500,
-    "image": "glamy-sun-defender.jpg",
-    "description": "واقي شمس SPF50+ من Glamy Lab للاستخدام اليومي، بيحمي من UVA و UVB.",
-    "description_en": "Glamy Lab Sun Defender SPF50+ for daily use, UVA/UVB protection.",
-    "category": "العناية بالبشرة",
-    "category_en": "Skincare",
-    "available": true
-  },
-  {
-    "id": "nude-airbrush-flawless-foundation",
-    "name": "كريم اساس ايربراش فلوليس نود",
-    "name_en": "New Nude Airbrush Flawless Longwear Foundation",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 110,
-    "available": true,
-    "image": "nude-airbrush-flawless-foundation.jpg",
-    "gallery": [
-      "nude-airbrush-flawless-foundation.jpg",
-      "nude-airbrush-flawless-foundation-2.jpg"
-    ],
-    "description": "كريم اساس بتغطية كاملة وثبات طول اليوم والليلة، مناسب للبشرة الدهنية والعادية.",
-    "description_en": "Full-coverage foundation that stays all day and night, suited to oily and normal skin."
-  },
-  {
-    "id": "might-cinema-compact-powder",
-    "name": "بودرة مايت سينما المطفية (كومباكت + لوس)",
-    "name_en": "Might Cinema Matte Compact & Loose Powder",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 160,
-    "available": true,
-    "image": "might-cinema-compact-powder.jpg",
-    "gallery": [
-      "might-cinema-compact-powder.jpg",
-      "might-cinema-compact-powder-2.jpg"
-    ],
-    "colors": [
-      {
-        "ar": "درجة 100",
-        "en": "Shade 100",
-        "hex": "#E7CDB4"
-      },
-      {
-        "ar": "درجة 102",
-        "en": "Shade 102",
-        "hex": "#D9B291"
-      }
-    ],
-    "description": "بودرة مطفية ناعمة بتشيل اللمعة وبتخلي المكياج ثابت طول اليوم.",
-    "description_en": "Soft matte powder that kills shine and keeps makeup in place all day."
-  },
-  {
-    "id": "karite-makeup-remover-3in1",
-    "name": "مزيل مكياج كارييه 3 في 1 بالصبار",
-    "name_en": "Karité 3-in-1 Makeup Remover with Aloe Vera",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 40,
-    "size": "125 مللي",
-    "size_en": "125 ml",
-    "available": true,
-    "image": "karite-makeup-remover-3in1.jpg",
-    "description": "مزيل مكياج 3 في 1 بالصبار بينضف المكياج ويرطب البشرة في نفس الوقت.",
-    "description_en": "3-in-1 aloe vera makeup remover that cleans makeup off and hydrates the skin at the same time."
-  },
-  {
-    "id": "mn-generation-2-foundation",
-    "name": "كريم اساس M.N جينيريشن 2",
-    "name_en": "M.N Generation-II Foundation",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 110,
-    "available": true,
-    "image": "mn-generation-2-foundation.jpg",
-    "colors": [
-      {
-        "ar": "درجة 1",
-        "en": "Shade 1",
-        "hex": "#EFD3B8",
-        "image": "mn-generation-2-foundation.jpg"
-      },
-      {
-        "ar": "درجة 3",
-        "en": "Shade 3",
-        "hex": "#C69A72",
-        "image": "mn-generation-2-foundation.jpg"
-      }
-    ],
-    "description": "كريم اساس كريمي خفيف على البشرة بتغطية متوسطة وثبات 24 ساعة، متوفر بدرجتين 1 و 3.",
-    "description_en": "Creamy lightweight foundation with medium coverage and 24-hour wear, available in shades 1 and 3."
-  },
-  {
-    "id": "mn-silky-primer",
-    "name": "برايمر M.N سيلكي 15 مللي",
-    "name_en": "M.N Skin Base Visage Silky Primer",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 115,
-    "size": "15 مللي",
-    "size_en": "15 ml",
-    "available": true,
-    "image": "mn-silky-primer.jpg",
-    "description": "برايمر بينعم البشرة وبيجهزها للمكياج عشان يثبت أطول.",
-    "description_en": "Primer that smooths the skin and preps it so makeup lasts longer."
-  },
-  {
-    "id": "might-cinema-fixer-spray",
-    "name": "مثبت مكياج بخاخ من مايت سينما",
-    "name_en": "Might Cinema Fixer Spray",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 120,
-    "available": true,
-    "image": "might-cinema-fixer-spray.jpg",
-    "gallery": [
-      "might-cinema-fixer-spray.jpg",
-      "might-cinema-fixer-spray-2.jpg"
-    ],
-    "description": "بخاخ مثبت للمكياج بيثبته طول اليوم من غير ما يسيح.",
-    "description_en": "Setting spray that holds makeup all day without letting it slide."
-  },
-  {
-    "id": "sandra-skin-defense-primer",
-    "name": "برايمر ساندرا سكين ديفينس",
-    "name_en": "Sandra-Cosmetics Skin Defense Makeup Primer",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 140,
-    "available": true,
-    "image": "sandra-skin-defense-primer.jpg",
-    "description": "برايمر لكل أنواع البشرة بيملأ المسام وبيثبت المكياج.",
-    "description_en": "Primer for all skin types that fills pores and keeps makeup in place."
-  },
-  {
-    "id": "might-cinema-blur-primer",
-    "name": "برايمر مايت سينما المطفي",
-    "name_en": "Might Cinema Smooth & Blur Primer",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 155,
-    "available": true,
-    "image": "might-cinema-blur-primer.jpg",
-    "description": "برايمر مطفي بيخفي المسام واللمعة ويدي مظهر ناعم قدام الكاميرا.",
-    "description_en": "Matte primer that blurs pores and shine for a smooth, camera-ready finish."
-  },
-  {
-    "id": "reta-makeup-remover",
-    "name": "مزيل مكياج من ريتا 250 مللي",
-    "name_en": "Reta Makeup Remover 250 ml",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 40,
-    "size": "250 مللي",
-    "size_en": "250 ml",
-    "available": true,
-    "image": "reta-makeup-remover.jpg",
-    "description": "مزيل مكياج لطيف بينضف البشرة من المكياج والأتربة.",
-    "description_en": "Gentle makeup remover that clears makeup and dust from the skin."
-  },
-  {
-    "id": "might-cinema-liquid-blusher",
-    "name": "بلاشر سائل من مايت سينما",
-    "name_en": "Might Cinema Long Lasting Liquid Blusher",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 115,
-    "available": true,
-    "image": "might-cinema-liquid-blusher.jpg",
-    "colors": [
-      {
-        "ar": "درجة 103",
-        "en": "Shade 103",
-        "hex": "#E08D7E"
-      },
-      {
-        "ar": "درجة 104",
-        "en": "Shade 104",
-        "hex": "#C4626B"
-      }
-    ],
-    "description": "بلاشر سائل بلمسة مطفية وثبات طويل، بيدي لون طبيعي على الخد.",
-    "description_en": "Liquid blusher with a matte finish and long wear that gives a natural colour on the cheek."
-  },
-  {
-    "id": "mn-pro-bb-cream",
-    "name": "كريم BB من M.N",
-    "name_en": "M.N Pro BB Blemish Balm Cream",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 110,
-    "size": "42 مللي",
-    "size_en": "42 ml",
-    "available": true,
-    "image": "mn-pro-bb-cream.jpg",
-    "colors": [
-      {
-        "ar": "درجة 2",
-        "en": "Shade 2",
-        "hex": "#E8C6A8",
-        "image": "mn-pro-bb-cream.jpg"
-      },
-      {
-        "ar": "درجة 4",
-        "en": "Shade 4",
-        "hex": "#C99A6F",
-        "image": "mn-pro-bb-cream.jpg"
-      }
-    ],
-    "description": "كريم BB خفيف بيوحد لون البشرة وبيحميها من الشمس، متوفر بدرجتين 2 و 4.",
-    "description_en": "Light BB cream that evens out the skin tone and protects from the sun, available in shades 2 and 4."
-  },
-  {
-    "id": "might-cinema-remover-bunny",
-    "name": "مزيل مكياج مايت سينما باني",
-    "name_en": "Might Cinema Makeup Remover - Bunny",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 60,
-    "available": true,
-    "image": "might-cinema-remover-bunny.jpg",
-    "description": "مزيل مكياج مايت سينما بالعلبة الوردي باني، بينضف المكياج من غير ما ينشف البشرة.",
-    "description_en": "Might Cinema makeup remover in the pink Bunny bottle, clears makeup without drying the skin."
-  },
-  {
-    "id": "might-cinema-remover-dogy",
-    "name": "مزيل مكياج مايت سينما دوجي",
-    "name_en": "Might Cinema Makeup Remover - Dogy",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 60,
-    "available": true,
-    "image": "might-cinema-remover-dogy.jpg",
-    "description": "مزيل مكياج مايت سينما بالعلبة البرتقالي دوجي، بينضف المكياج من غير ما ينشف البشرة.",
-    "description_en": "Might Cinema makeup remover in the orange Dogy bottle, clears makeup without drying the skin."
-  },
-  {
-    "id": "nude-born-this-way-foundation",
-    "name": "كريم اساس نود بورن ذيس واي",
-    "name_en": "New Nude Born This Way Foundation",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 110,
-    "available": true,
-    "image": "nude-born-this-way-foundation.jpg",
-    "description": "كريم اساس من نود بتغطية قابلة للتجميع ولمسة نهائية طبيعية، مناسب للاستخدام اليومي.",
-    "description_en": "New Nude foundation with buildable coverage and a natural finish, good for everyday use."
-  },
-  {
-    "id": "sandra-face-book",
-    "name": "كتاب ساندرا – كومباكت باودر + هايلايت + ايشادو + بلاشر",
-    "name_en": "Sandra-Cosmetics 4-in-1 Face Book",
-    "category": "مكياج",
-    "category_en": "Makeup",
-    "price": 140,
-    "available": true,
-    "image": "sandra-face-book.jpg",
-    "gallery": [
-      "sandra-face-book.jpg",
-      "sandra-face-book-3.jpg",
-      "sandra-face-book-2.jpg"
-    ],
-    "description": "كتاب من ساندرا فيه 28 لون: بودرة وكومباكت باودر وهايلايت وايشادو وبلاشر في علبة واحدة، ينفع للشنطة والسفر.",
-    "description_en": "Sandra face book with 28 pans of powder, compact powder, highlighter, eyeshadow and blusher in one box, handy for a bag or travel."
-  }
+ {
+  "id": "kohl-pencil",
+  "name": "قلم كحل أسود",
+  "name_en": "Black Kohl Pencil",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 25,
+  "available": true,
+  "image": "kohl.jpg",
+  "description": "قلم كحل عملي للاستخدام اليومي بثبات مريح وتحديد سهل.",
+  "description_en": "Practical everyday kohl pencil with comfortable wear and easy definition."
+ },
+ {
+  "id": "blooming-peach-mist",
+  "name": "سبلاش لوشامو بلومينج بيتش (Blooming Peach)",
+  "name_en": "Le Chameau Blooming Peach Body Splash",
+  "category": "عطور وسبلاش",
+  "category_en": "Perfumes & Splashes",
+  "price": 200,
+  "size": "250 مللي",
+  "size_en": "250 ml",
+  "available": true,
+  "image": "blooming-peach.jpg",
+  "description": "معطر جسم منعش بلمسة خوخ وزهور ناعمة مناسبة للنهار — الحجم: 250 مللي.",
+  "description_en": "Refreshing body mist with peach and soft floral notes for daytime — Size: 250 ml."
+ },
+ {
+  "id": "lush-melody-mist",
+  "name": "سبلاش لوشامو لاش ميلودي (Lush Melody)",
+  "name_en": "Le Chameau Lush Melody Body Splash",
+  "category": "عطور وسبلاش",
+  "category_en": "Perfumes & Splashes",
+  "price": 200,
+  "size": "250 مللي",
+  "size_en": "250 ml",
+  "available": true,
+  "image": "lush-melody.jpg",
+  "description": "معطر جسم فاكهي حيوي بطابع استوائي خفيف ومنعش — الحجم: 250 مللي.",
+  "description_en": "Vibrant fruity body mist with a light, fresh tropical touch — Size: 250 ml."
+ },
+ {
+  "id": "magical-melon-mist",
+  "name": "سبلاش لوشامو ماجيكال ميلون (Magical Melon)",
+  "name_en": "Le Chameau Magical Melon Body Splash",
+  "category": "عطور وسبلاش",
+  "category_en": "Perfumes & Splashes",
+  "price": 200,
+  "size": "250 مللي",
+  "size_en": "250 ml",
+  "available": true,
+  "image": "magical-melon.jpg",
+  "description": "معطر جسم ناعم بنفحات شمام حلوة ولمسة زهرية خفيفة — الحجم: 250 مللي.",
+  "description_en": "Soft body mist with sweet melon notes and a light floral hint — Size: 250 ml."
+ },
+ {
+  "id": "mystery-charm-mist",
+  "name": "سبلاش دير بودي ميستري تشارم (Mystery Charm)",
+  "name_en": "Dear Body Mystery Charm Body Splash",
+  "category": "عطور وسبلاش",
+  "category_en": "Perfumes & Splashes",
+  "price": 200,
+  "size": "236 مللي",
+  "size_en": "236 ml",
+  "available": true,
+  "image": "mystery-charm.jpg",
+  "description": "معطر جسم أنثوي بطابع زهري دافئ مناسب للمساء والهدايا — الحجم: 236 مللي.",
+  "description_en": "Feminine body mist with a warm floral profile suited for evenings and gifts — Size: 236 ml."
+ },
+ {
+  "id": "be-myself-mist",
+  "name": "سبلاش دير بودي بي ماي سيلف (be myself)",
+  "name_en": "Dear Body Be Myself Body Splash",
+  "category": "عطور وسبلاش",
+  "category_en": "Perfumes & Splashes",
+  "price": 200,
+  "size": "236 مللي",
+  "size_en": "236 ml",
+  "available": true,
+  "image": "be-myself.jpg",
+  "description": "معطر جسم عصري بنفحات زهرية فاكهية متوازنة للاستخدام اليومي — الحجم: 236 مللي.",
+  "description_en": "Modern body mist with balanced floral-fruity notes for daily wear — Size: 236 ml."
+ },
+ {
+  "id": "vacation-caffeine-serum",
+  "name": "سيرم فاكيشن كافيين 5% (Vacation Caffeine Serum)",
+  "name_en": "Vacation Caffeine Serum 5%",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "price": 270,
+  "size": "30 مللي",
+  "size_en": "30 ml",
+  "available": true,
+  "image": "vacation-caffeine-serum.jpg",
+  "description": "سيرم كافيين 5% مع هيالورونيك أسيد وسنتيلا لتقليل الانتفاخ والهالات — الحجم: 30 مللي.",
+  "description_en": "5% caffeine serum with hyaluronic acid and centella to reduce puffiness & dark circles — 30 ml."
+ },
+ {
+  "id": "white-fluted-vase",
+  "name": "فازة أرضية بيضاء مضلعة مع ورد",
+  "name_en": "Fluted White Floor Vase with Roses",
+  "category": "أدوات منزلية",
+  "category_en": "Home & Decor",
+  "price": 750,
+  "available": true,
+  "image": "white-vase.jpg",
+  "description": "فازة أرضية بيضاء مضلعة مع ورد صناعي بينك وأبيض، جاهزة للتزويق في البيت أو المكتب. المقاسات كلّمنا عليها على واتساب.",
+  "description_en": "Fluted white floor vase with pink and white artificial roses, ready to display at home or the office. Ask about sizes on WhatsApp."
+ },
+ {
+  "id": "mini-bag",
+  "name": "بوك صغير مع بوم بوم",
+  "name_en": "Small Pouch with Pom-Pom",
+  "category": "إكسسوارات",
+  "category_en": "Accessories",
+  "price": 130,
+  "available": true,
+  "image": "mini-bag.jpg",
+  "description": "بوك صغير بإطار معدني وبوم بوم، مناسب للفلوس والكروت أو كهدية.",
+  "description_en": "Small pouch with a metal frame and a pom-pom, handy for money and cards or as a gift.",
+  "colors": [
+   {
+    "ar": "بيج — إطار ذهبي",
+    "en": "Beige · gold frame",
+    "hex": "#E3C9A6",
+    "image": "mini-bag.jpg"
+   },
+   {
+    "ar": "برتقالي — إطار أسود",
+    "en": "Orange · black frame",
+    "hex": "#C4763A",
+    "image": "pouch-orange.jpg"
+   },
+   {
+    "ar": "أسود — إطار ذهبي",
+    "en": "Black · gold frame",
+    "hex": "#232323",
+    "image": "pouch-black.jpg"
+   }
+  ]
+ },
+ {
+  "id": "vacation-retinol-serum",
+  "name": "سيرم فاكيشن ريتينول (Vacation Retinol Serum)",
+  "name_en": "Vacation Retinol Serum",
+  "price": 320,
+  "image": "vacation-retinol.jpg",
+  "description": "سيرم ريتينول مع سكوالان لتقليل الخطوط الرفيعة وتجديد البشرة — الحجم: 30 مللي.",
+  "description_en": "Retinol serum with squalane to reduce fine lines & wrinkles and renew the skin — 30 ml.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "size": "30 مللي",
+  "size_en": "30 ml",
+  "available": true
+ },
+ {
+  "id": "vacation-argireline-serum",
+  "name": "سيرم فاكيشن أرجيريلين 10% (Vacation Argireline Serum)",
+  "name_en": "Vacation Argireline Serum 10%",
+  "price": 320,
+  "image": "vacation-argireline.jpg",
+  "description": "سيرم أرجيريلين 10% لخطوط الجبهة والابتسامة — الحجم: 30 مللي.",
+  "description_en": "10% argireline serum for forehead and smile lines — 30 ml.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "size": "30 مللي",
+  "size_en": "30 ml",
+  "available": true
+ },
+ {
+  "id": "vacation-niacinamide-serum",
+  "name": "سيرم فاكيشن نياسيناميد 10% (Vacation Niacinamide Serum)",
+  "name_en": "Vacation Niacinamide Serum 10%",
+  "price": 275,
+  "image": "vacation-niacinamide.jpg",
+  "description": "سيرم نياسيناميد 10% مع زنك لتقليل المسام وتوحيد لون البشرة — الحجم: 30 مللي.",
+  "description_en": "10% niacinamide serum with zinc to minimize pores and even out skin tone — 30 ml.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "size": "30 مللي",
+  "size_en": "30 ml",
+  "available": true
+ },
+ {
+  "id": "vacation-copper-serum",
+  "name": "سيرم فاكيشن كوبر ببتيد 1% (Vacation Copper Peptide Serum)",
+  "name_en": "Vacation Copper Peptide Serum 1%",
+  "price": 320,
+  "image": "vacation-copper.jpg",
+  "description": "سيرم كوبر ببتيد 1% لشد البشرة وتقليل الخطوط — الحجم: 30 مللي.",
+  "description_en": "1% copper peptide serum for firmer skin and fewer lines — 30 ml.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "size": "30 مللي",
+  "size_en": "30 ml",
+  "available": true
+ },
+ {
+  "id": "vacation-hyaluronic-serum",
+  "name": "سيرم فاكيشن هيالورونيك 3% (Vacation Hyaluronic Serum)",
+  "name_en": "Vacation Hyaluronic Serum 3%",
+  "price": 320,
+  "image": "vacation-hyaluronic.jpg",
+  "description": "سيرم هيالورونيك 3% لترطيب عميق ونضارة — الحجم: 30 مللي.",
+  "description_en": "3% hyaluronic serum for deep hydration and freshness — 30 ml.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "size": "30 مللي",
+  "size_en": "30 ml",
+  "available": true
+ },
+ {
+  "id": "wallet-honey",
+  "name": "بوك جلد قلاب بقفل",
+  "name_en": "Leather Flap Wallet",
+  "price": 175,
+  "image": "wallet-honey.jpg",
+  "description": "بوك جلد لونه عسلي بحواف كانفس وقلاب بقفل، واسع للفلوس والكروت.",
+  "description_en": "Honey leather wallet with canvas trim and a clasp flap, roomy for cash and cards.",
+  "category": "إكسسوارات",
+  "category_en": "Accessories",
+  "available": true
+ },
+ {
+  "id": "wallet-duo",
+  "name": "بوك جلد بسوستة قلاب",
+  "name_en": "Zipped Leather Wallet",
+  "price": 175,
+  "image": "wallet-duo.jpg",
+  "description": "بوك جلد بسوستة وقلاب بقفل، متوفر بلونين عسلي وبيج.",
+  "description_en": "Leather wallet with a zip and a clasp flap, in honey and beige.",
+  "category": "إكسسوارات",
+  "category_en": "Accessories",
+  "available": true
+ },
+ {
+  "id": "wallet-cream",
+  "name": "بوك شمواه بسوار",
+  "name_en": "Suede Wristlet Wallet",
+  "price": 160,
+  "image": "wallet-cream.jpg",
+  "description": "بوك شمواه ناعم بسوار لليد، جيوب للكروت وقفل بضغطة.",
+  "description_en": "Soft suede wallet with a wrist strap, card slots and a press-stud close.",
+  "category": "إكسسوارات",
+  "category_en": "Accessories",
+  "available": true
+ },
+ {
+  "id": "wallet-tan",
+  "name": "بوك جلد صغير",
+  "name_en": "Small Leather Wallet",
+  "price": 160,
+  "image": "wallet-tan.jpg",
+  "description": "بوك جلد صغير بسحاب وجيوب للكروت وسوار لليد.",
+  "description_en": "Small leather wallet with a zip, card slots and a wrist strap.",
+  "category": "إكسسوارات",
+  "category_en": "Accessories",
+  "available": true
+ },
+ {
+  "id": "pouch-pink",
+  "name": "بوك صغير بسوستة",
+  "name_en": "Small Zipped Pouch",
+  "price": 160,
+  "image": "pouch-pink.jpg",
+  "description": "بوك صغير بسوستة وسوار، خفيف ومناسب للشنطة الصغيرة.",
+  "description_en": "Small zipped pouch with a strap, light enough for a small bag.",
+  "category": "إكسسوارات",
+  "category_en": "Accessories",
+  "available": true
+ },
+ {
+  "id": "pouch-phone",
+  "name": "بوك التليفون بسوستة جلد",
+  "name_en": "Leather Phone Pouch",
+  "price": 115,
+  "image": "pouch-zipper.jpg",
+  "description": "بوك صغير للتليفون بسوستة من الجلد المشجر وسوار في اليد، بيشيل الموبايل والكروت.",
+  "description_en": "Small leather phone pouch with a zip and wrist strap, fits a phone and cards.",
+  "category": "إكسسوارات",
+  "category_en": "Accessories",
+  "available": true
+ },
+ {
+  "id": "dolls-gift-set",
+  "name": "بوكس ٥ عرايس",
+  "name_en": "Set of 5 Mini Dolls",
+  "category": "هدايا",
+  "category_en": "Gifts",
+  "price": 850,
+  "available": true,
+  "image": "toys-dolls.jpg",
+  "description": "بوكس هدية فيه ٥ عرايس صغيرة بأشكال وأزياء متنوعة وشعر ناعم، جوه علبة بينك بشريطة — هدية جاهزة.",
+  "description_en": "Gift box with five mini dolls in assorted outfits, in a pink ribboned box — ready to give.",
+  "colors": [
+   {
+    "ar": "شكل ١",
+    "en": "Set 1",
+    "hex": "#E8C9B0",
+    "image": "toys-dolls.jpg"
+   },
+   {
+    "ar": "شكل ٢",
+    "en": "Set 2",
+    "hex": "#E8A33D",
+    "image": "dolls-2.jpg"
+   },
+   {
+    "ar": "شكل ٣",
+    "en": "Set 3",
+    "hex": "#C98B6B",
+    "image": "dolls-3.jpg"
+   },
+   {
+    "ar": "شكل ٤",
+    "en": "Set 4",
+    "hex": "#6B8CAE",
+    "image": "dolls-4.jpg"
+   }
+  ]
+ },
+ {
+  "id": "hayah-urepar-foot-cream",
+  "name": "كريم UREPAR للقدمين 10% يوريا",
+  "name_en": "Hayah Urepar Foot Cream 10% Urea",
+  "price": 250,
+  "image": "hayah-urepar-foot-cream.jpg",
+  "description": "كريم Hayah لعلاج تشقق وكحولة الكعب، بـ10% يوريا لترطيب وتنعيم الجلد الجاف جدًا. 75 مل.",
+  "description_en": "Hayah foot cream with 10% urea for dry, cracked heels. 75 ml.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "available": true
+ },
+ {
+  "id": "hayah-straline-hand-cream",
+  "name": "كريم STRALINE لليدين أوميجا 3-6-9",
+  "name_en": "Hayah Straline Hand Cream Omega 3,6,9",
+  "price": 250,
+  "image": "hayah-straline-hand-cream.jpg",
+  "description": "كريم Hayah لليدين بأوميجا 3 و6 و9، يرطب وينعم ويحمي البشرة الجافة والحساسة. 75 مل.",
+  "description_en": "Hayah hand cream with omega 3, 6 and 9 for dry and sensitive hands. 75 ml.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "available": true
+ },
+ {
+  "id": "skinova-mattifying-gel",
+  "name": "جل مرطب Skinova مطفي",
+  "name_en": "Skinova Image Mattifying Moisturizer Gel",
+  "price": 300,
+  "image": "skinova-mattifying-gel.jpg",
+  "description": "جل مرطب من Skinova Image بمظهر مطفي للبشرة الدهنية والمختلطة، بسيراميدات وسكوالان وزنك. 50 مل.",
+  "description_en": "Skinova Image mattifying moisturizer gel with ceramides, squalane and zinc PCA. 50 ml.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "available": true
+ },
+ {
+  "id": "skinova-sunscreen-gel",
+  "name": "صن سكرين SPF50+ جل",
+  "name_en": "Skinova Image Sun Screen SPF50+ Gel",
+  "price": 195,
+  "image": "skinova-sunscreen-gel.jpg",
+  "description": "صن سكرين جل SPF50+ من Skinova Image، خفيف وغير دهني ومقاوم للماء، للبشرة الدهنية والمعرضة للحبوب.",
+  "description_en": "Skinova Image sunscreen gel SPF50+, lightweight, oil-free and water resistant.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "available": true
+ },
+ {
+  "id": "skinova-sunscreen-lotion",
+  "name": "صن سكرين SPF50+ لوشن",
+  "name_en": "Skinova Image Sun Screen SPF50+ Lotion",
+  "price": 195,
+  "image": "skinova-sunscreen-lotion.jpg",
+  "description": "صن سكرين لوشن SPF50+ من Skinova Image، ملمس خفيف غير لامع ومضاد للحساسية ومقاوم للماء.",
+  "description_en": "Skinova Image sunscreen lotion SPF50+, light anti-shine texture, hypoallergenic.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "available": true
+ },
+ {
+  "id": "glamy-antiwrinkle-gel",
+  "name": "جل Glamy Lab ضد التجاعيد",
+  "name_en": "Glamy Lab Anti-Wrinkle Gel",
+  "price": 400,
+  "image": "glamy-antiwrinkle-gel.jpg",
+  "description": "جل مضاد للتجاعيد من Glamy Lab، بيحارب علامات تقدم السن ويرطب البشرة.",
+  "description_en": "Glamy Lab anti-wrinkle gel that fights signs of aging.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "available": true
+ },
+ {
+  "id": "glamy-hydra-cream",
+  "name": "كريم Glamy Lab ترطيب مكثف",
+  "name_en": "Glamy Lab Hydra Intense Cream",
+  "price": 490,
+  "image": "glamy-hydra-cream.jpg",
+  "description": "كريم Glamy Lab بالعسل والإيلاستين البحري، ترطيب عميق وزيادة مرونة البشرة.",
+  "description_en": "Glamy Lab Hydra Intense Cream with honey and marine elastin.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "available": true
+ },
+ {
+  "id": "glamy-sun-defender",
+  "name": "واقي شمس Glamy Lab SPF50+",
+  "name_en": "Glamy Lab Sun Defender SPF50+",
+  "price": 500,
+  "image": "glamy-sun-defender.jpg",
+  "description": "واقي شمس SPF50+ من Glamy Lab للاستخدام اليومي، بيحمي من UVA و UVB.",
+  "description_en": "Glamy Lab Sun Defender SPF50+ for daily use, UVA/UVB protection.",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "available": true
+ },
+ {
+  "id": "nude-airbrush-flawless-foundation",
+  "name": "كريم اساس ايربراش فلوليس نود",
+  "name_en": "New Nude Airbrush Flawless Longwear Foundation",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 110,
+  "available": true,
+  "image": "nude-airbrush-flawless-foundation.jpg",
+  "gallery": [
+   "nude-airbrush-flawless-foundation.jpg",
+   "nude-airbrush-flawless-foundation-2.jpg"
+  ],
+  "description": "كريم اساس بتغطية كاملة وثبات طول اليوم والليلة، مناسب للبشرة الدهنية والعادية.",
+  "description_en": "Full-coverage foundation that stays all day and night, suited to oily and normal skin."
+ },
+ {
+  "id": "might-cinema-compact-powder",
+  "name": "بودرة مايت سينما المطفية (كومباكت + لوس)",
+  "name_en": "Might Cinema Matte Compact & Loose Powder",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 160,
+  "available": true,
+  "image": "might-cinema-compact-powder.jpg",
+  "gallery": [
+   "might-cinema-compact-powder.jpg",
+   "might-cinema-compact-powder-2.jpg"
+  ],
+  "colors": [
+   {
+    "ar": "درجة 100",
+    "en": "Shade 100",
+    "hex": "#E7CDB4"
+   },
+   {
+    "ar": "درجة 102",
+    "en": "Shade 102",
+    "hex": "#D9B291"
+   }
+  ],
+  "description": "بودرة مطفية ناعمة بتشيل اللمعة وبتخلي المكياج ثابت طول اليوم.",
+  "description_en": "Soft matte powder that kills shine and keeps makeup in place all day."
+ },
+ {
+  "id": "karite-makeup-remover-3in1",
+  "name": "مزيل مكياج كارييه 3 في 1 بالصبار",
+  "name_en": "Karité 3-in-1 Makeup Remover with Aloe Vera",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 40,
+  "size": "125 مللي",
+  "size_en": "125 ml",
+  "available": true,
+  "image": "karite-makeup-remover-3in1.jpg",
+  "description": "مزيل مكياج 3 في 1 بالصبار بينضف المكياج ويرطب البشرة في نفس الوقت.",
+  "description_en": "3-in-1 aloe vera makeup remover that cleans makeup off and hydrates the skin at the same time."
+ },
+ {
+  "id": "mn-generation-2-foundation",
+  "name": "كريم اساس M.N جينيريشن 2",
+  "name_en": "M.N Generation-II Foundation",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 110,
+  "available": true,
+  "image": "mn-generation-2-foundation.jpg",
+  "colors": [
+   {
+    "ar": "درجة 1",
+    "en": "Shade 1",
+    "hex": "#EFD3B8",
+    "image": "mn-generation-2-foundation.jpg"
+   },
+   {
+    "ar": "درجة 3",
+    "en": "Shade 3",
+    "hex": "#C69A72",
+    "image": "mn-generation-2-foundation.jpg"
+   }
+  ],
+  "description": "كريم اساس كريمي خفيف على البشرة بتغطية متوسطة وثبات 24 ساعة، متوفر بدرجتين 1 و 3.",
+  "description_en": "Creamy lightweight foundation with medium coverage and 24-hour wear, available in shades 1 and 3."
+ },
+ {
+  "id": "mn-silky-primer",
+  "name": "برايمر M.N سيلكي 15 مللي",
+  "name_en": "M.N Skin Base Visage Silky Primer",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 115,
+  "size": "15 مللي",
+  "size_en": "15 ml",
+  "available": true,
+  "image": "mn-silky-primer.jpg",
+  "description": "برايمر بينعم البشرة وبيجهزها للمكياج عشان يثبت أطول.",
+  "description_en": "Primer that smooths the skin and preps it so makeup lasts longer."
+ },
+ {
+  "id": "might-cinema-fixer-spray",
+  "name": "مثبت مكياج بخاخ من مايت سينما",
+  "name_en": "Might Cinema Fixer Spray",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 120,
+  "available": true,
+  "image": "might-cinema-fixer-spray.jpg",
+  "gallery": [
+   "might-cinema-fixer-spray.jpg",
+   "might-cinema-fixer-spray-2.jpg"
+  ],
+  "description": "بخاخ مثبت للمكياج بيثبته طول اليوم من غير ما يسيح.",
+  "description_en": "Setting spray that holds makeup all day without letting it slide."
+ },
+ {
+  "id": "sandra-skin-defense-primer",
+  "name": "برايمر ساندرا سكين ديفينس",
+  "name_en": "Sandra-Cosmetics Skin Defense Makeup Primer",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 140,
+  "available": true,
+  "image": "sandra-skin-defense-primer.jpg",
+  "description": "برايمر لكل أنواع البشرة بيملأ المسام وبيثبت المكياج.",
+  "description_en": "Primer for all skin types that fills pores and keeps makeup in place."
+ },
+ {
+  "id": "might-cinema-blur-primer",
+  "name": "برايمر مايت سينما المطفي",
+  "name_en": "Might Cinema Smooth & Blur Primer",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 155,
+  "available": true,
+  "image": "might-cinema-blur-primer.jpg",
+  "description": "برايمر مطفي بيخفي المسام واللمعة ويدي مظهر ناعم قدام الكاميرا.",
+  "description_en": "Matte primer that blurs pores and shine for a smooth, camera-ready finish."
+ },
+ {
+  "id": "reta-makeup-remover",
+  "name": "مزيل مكياج من ريتا 250 مللي",
+  "name_en": "Reta Makeup Remover 250 ml",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 40,
+  "size": "250 مللي",
+  "size_en": "250 ml",
+  "available": true,
+  "image": "reta-makeup-remover.jpg",
+  "description": "مزيل مكياج لطيف بينضف البشرة من المكياج والأتربة.",
+  "description_en": "Gentle makeup remover that clears makeup and dust from the skin."
+ },
+ {
+  "id": "might-cinema-liquid-blusher",
+  "name": "بلاشر سائل من مايت سينما",
+  "name_en": "Might Cinema Long Lasting Liquid Blusher",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 115,
+  "available": true,
+  "image": "might-cinema-liquid-blusher.jpg",
+  "colors": [
+   {
+    "ar": "درجة 103",
+    "en": "Shade 103",
+    "hex": "#E08D7E"
+   },
+   {
+    "ar": "درجة 104",
+    "en": "Shade 104",
+    "hex": "#C4626B"
+   }
+  ],
+  "description": "بلاشر سائل بلمسة مطفية وثبات طويل، بيدي لون طبيعي على الخد.",
+  "description_en": "Liquid blusher with a matte finish and long wear that gives a natural colour on the cheek."
+ },
+ {
+  "id": "mn-pro-bb-cream",
+  "name": "كريم BB من M.N",
+  "name_en": "M.N Pro BB Blemish Balm Cream",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 110,
+  "size": "42 مللي",
+  "size_en": "42 ml",
+  "available": true,
+  "image": "mn-pro-bb-cream.jpg",
+  "colors": [
+   {
+    "ar": "درجة 2",
+    "en": "Shade 2",
+    "hex": "#E8C6A8",
+    "image": "mn-pro-bb-cream.jpg"
+   },
+   {
+    "ar": "درجة 4",
+    "en": "Shade 4",
+    "hex": "#C99A6F",
+    "image": "mn-pro-bb-cream.jpg"
+   }
+  ],
+  "description": "كريم BB خفيف بيوحد لون البشرة وبيحميها من الشمس، متوفر بدرجتين 2 و 4.",
+  "description_en": "Light BB cream that evens out the skin tone and protects from the sun, available in shades 2 and 4."
+ },
+ {
+  "id": "might-cinema-remover-bunny",
+  "name": "مزيل مكياج مايت سينما باني",
+  "name_en": "Might Cinema Makeup Remover - Bunny",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 60,
+  "available": true,
+  "image": "might-cinema-remover-bunny.jpg",
+  "description": "مزيل مكياج مايت سينما بالعلبة الوردي باني، بينضف المكياج من غير ما ينشف البشرة.",
+  "description_en": "Might Cinema makeup remover in the pink Bunny bottle, clears makeup without drying the skin."
+ },
+ {
+  "id": "might-cinema-remover-dogy",
+  "name": "مزيل مكياج مايت سينما دوجي",
+  "name_en": "Might Cinema Makeup Remover - Dogy",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 60,
+  "available": true,
+  "image": "might-cinema-remover-dogy.jpg",
+  "description": "مزيل مكياج مايت سينما بالعلبة البرتقالي دوجي، بينضف المكياج من غير ما ينشف البشرة.",
+  "description_en": "Might Cinema makeup remover in the orange Dogy bottle, clears makeup without drying the skin."
+ },
+ {
+  "id": "nude-born-this-way-foundation",
+  "name": "كريم اساس نود بورن ذيس واي",
+  "name_en": "New Nude Born This Way Foundation",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 110,
+  "available": true,
+  "image": "nude-born-this-way-foundation.jpg",
+  "description": "كريم اساس من نود بتغطية قابلة للتجميع ولمسة نهائية طبيعية، مناسب للاستخدام اليومي.",
+  "description_en": "New Nude foundation with buildable coverage and a natural finish, good for everyday use."
+ },
+ {
+  "id": "sandra-face-book",
+  "name": "كتاب ساندرا – كومباكت باودر + هايلايت + ايشادو + بلاشر",
+  "name_en": "Sandra-Cosmetics 4-in-1 Face Book",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 140,
+  "available": true,
+  "image": "sandra-face-book.jpg",
+  "gallery": [
+   "sandra-face-book.jpg",
+   "sandra-face-book-3.jpg",
+   "sandra-face-book-2.jpg"
+  ],
+  "description": "كتاب من ساندرا فيه 28 لون: بودرة وكومباكت باودر وهايلايت وايشادو وبلاشر في علبة واحدة، ينفع للشنطة والسفر.",
+  "description_en": "Sandra face book with 28 pans of powder, compact powder, highlighter, eyeshadow and blusher in one box, handy for a bag or travel."
+ },
+ {
+  "id": "mn-mascara-jet-black-65ml",
+  "name": "ماسكرا M.N لاش دوبلنج 6.5 مللي",
+  "name_en": "M.N Lash Doubling Mascara 6.5 ml",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 100,
+  "available": true,
+  "image": "mn-mascara-jet-black-65ml.jpg",
+  "description": "ماسكرا لاش دوبلنج بفرشاة ترفع الرموش وتكثفها، تركيبة جيت بلاك ثابتة طول اليوم.",
+  "description_en": "Lash doubling mascara with a lifting, thickening brush and a long-wear jet black formula."
+ },
+ {
+  "id": "mn-mascara-jet-black-9ml",
+  "name": "ماسكرا M.N لاش دوبلنج 9 مللي (تركيبة جديدة)",
+  "name_en": "M.N Lash Doubling Mascara 9 ml (New Formula)",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 110,
+  "available": true,
+  "image": "mn-mascara-jet-black-9ml.jpg",
+  "description": "التركيبة الجديدة من لاش دوبلنج: رموش أطول وأكثف من أول مرة، 9 مللي.",
+  "description_en": "The new formula: longer, thicker lashes from the first coat, 9 ml."
+ },
+ {
+  "id": "mn-mascara-jet-black-12ml",
+  "name": "ماسكرا M.N لاش دوبلنج 12 مللي",
+  "name_en": "M.N Lash Doubling Mascara 12 ml",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 120,
+  "available": true,
+  "image": "mn-mascara-jet-black-12ml.jpg",
+  "description": "العلبة الكبيرة 12 مللي من لاش دوبلنج، تكفي لمدة أطول.",
+  "description_en": "The large 12 ml size of Lash Doubling, for longer use."
+ },
+ {
+  "id": "mn-mascara-gold-10ml",
+  "name": "ماسكرا M.N لاش دوبلنج ذهبي 10 مللي",
+  "name_en": "M.N Lash Doubling Mascara Gold 10 ml",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 115,
+  "available": true,
+  "image": "mn-mascara-gold-10ml.jpg",
+  "description": "لاش دوبلنج بالعلبة الذهبي 10 مللي، رموش أكثف بمظهر أطول.",
+  "description_en": "Gold-pack Lash Doubling, 10 ml, for denser and longer-looking lashes."
+ },
+ {
+  "id": "mn-mascara-blue-85ml",
+  "name": "ماسكرا M.N لاش دوبلنج أزرق 8.5 مللي",
+  "name_en": "M.N Lash Doubling Mascara Blue 8.5 ml",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 95,
+  "available": true,
+  "image": "mn-mascara-blue-85ml.jpg",
+  "description": "لاش دوبلنج الأزرق 8.5 مللي، حجم صغير مناسب للشنطة.",
+  "description_en": "Blue Lash Doubling, 8.5 ml, a handy size for your bag."
+ },
+ {
+  "id": "mn-mascara-metal-gold",
+  "name": "ماسكرا M.N معدن الذهبي",
+  "name_en": "M.N Metallic Gold Mascara",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 120,
+  "available": true,
+  "image": "mn-mascara-metal-gold.jpg",
+  "description": "ماسكرا M.N معدن الذهبي، رموش طويلة وكثيفة ومقوسة.",
+  "description_en": "M.N metallic gold mascara for long, thick and curled lashes."
+ },
+ {
+  "id": "mn-mascara-brown-10ml",
+  "name": "ماسكرا M.N لاش دوبلنج بني 10 مللي",
+  "name_en": "M.N Lash Doubling Mascara Brown 10 ml",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 115,
+  "available": true,
+  "image": "mn-mascara-brown-10ml.jpg",
+  "description": "لاش دوبلنج بالعلبة البني 10 مللي، رموش أطول وأكثف.",
+  "description_en": "Brown-pack Lash Doubling, 10 ml, for longer, thicker lashes."
+ },
+ {
+  "id": "mn-mascara-shade-01-35ml",
+  "name": "ماسكرا M.N لاش دوبلنج 3.5 مللي",
+  "name_en": "M.N Lash Doubling Mascara 3.5 ml",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 110,
+  "available": true,
+  "image": "mn-mascara-shade-01-35ml.jpg",
+  "description": "ماسكرا لاش دوبلنج بحجم 3.5 مللي، متوفرة بدرجة 01 بس.",
+  "description_en": "Lash Doubling mascara, 3.5 ml, available in shade 01 only."
+ },
+ {
+  "id": "eva-micellar-water",
+  "name": "ماء ميسيلار إيفا سكين كلينك بالهيالورونيك",
+  "name_en": "Eva Skin Clinic Hyaluronic Acid Micellar Water",
+  "category": "العناية بالبشرة",
+  "category_en": "Skincare",
+  "price": 210,
+  "available": true,
+  "image": "eva-micellar-water.jpg",
+  "description": "ماء ميسيلار إيفا سكين كلينك بالهيالورونيك، ينضف ويرطب البشرة من غير شد.",
+  "description_en": "Eva Skin Clinic micellar water with hyaluronic acid, for clean, refreshed and hydrated skin."
+ },
+ {
+  "id": "maybelline-fit-me-matte-poreless",
+  "name": "فاونديشن ميبيلين فيت مي مات + بورلس (Fit Me Matte + Poreless)",
+  "name_en": "Maybelline Fit Me Matte + Poreless Foundation",
+  "category": "مكياج",
+  "category_en": "Makeup",
+  "price": 350,
+  "available": true,
+  "image": "maybelline-fit-me.jpg",
+  "size": "30 مللي",
+  "size_en": "30 ml",
+  "description": "فاونديشن ميبيلين فيت مي مات + بورلس، تغطية طبيعية بلمسة مطفيّة وثبات لحد ١٢ ساعة، مناسب للبشرة الدهنية والمختلطة. متوفر بأربع درجات: 102 و110 و115 و130.",
+  "description_en": "Maybelline Fit Me Matte + Poreless liquid foundation, natural matte finish with up to 12-hour wear, made for normal to oily skin. Available in four shades: 102, 110, 115 and 130.",
+  "colors": [
+   {
+    "ar": "102",
+    "en": "102",
+    "hex": "#F2DFC9",
+    "image": "maybelline-fit-me.jpg"
+   },
+   {
+    "ar": "110",
+    "en": "110",
+    "hex": "#EDD3B7",
+    "image": "maybelline-fit-me.jpg"
+   },
+   {
+    "ar": "115",
+    "en": "115",
+    "hex": "#E7C9AA",
+    "image": "maybelline-fit-me.jpg"
+   },
+   {
+    "ar": "130",
+    "en": "130",
+    "hex": "#DDBB98",
+    "image": "maybelline-fit-me.jpg"
+   }
+  ]
+ }
 ]
