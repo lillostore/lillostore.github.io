@@ -6957,6 +6957,53 @@
       }, 60);
     };
 
+    /* ---------- A look you can send as a link ----------
+       The whole look lives in the address, so one link carries it: whoever
+       opens it lands on the same model with the same shades at the same
+       strength, and can change it and order it from there. A shade that is
+       no longer in the catalogue is skipped, so an old link still opens. */
+    function lookUrl() {
+      const l = {};
+      Object.keys(look).forEach((c) => {
+        const s = shadeFor(c);
+        if (s) l[c] = [s.id, lvlOf(c)];
+      });
+      if (!Object.keys(l).length) return "";
+      const payload = JSON.stringify({ v: 1, m: modelIdx, l: l });
+      return location.origin + location.pathname + "#look=" + encodeURIComponent(payload);
+    }
+
+    const lookHash = (function () {
+      const h = String(location.hash || "");
+      if (h.indexOf("#look=") !== 0) return null;
+      try { return JSON.parse(decodeURIComponent(h.slice(6))); } catch (e) { return null; }
+    })();
+
+    function applyLookFromHash() {
+      if (!lookHash || !lookHash.l || lookApplied) return;
+      Object.keys(lookHash.l).forEach((c) => {
+        const pair = lookHash.l[c];
+        if (!Array.isArray(pair)) return;
+        setShade(c, pair[0]);
+        if (pair[1] != null) levels[c] = Number(pair[1]);
+      });
+      /* The built-in catalogue is already in memory when the page starts, so
+         a shade from products.json does not resolve on the first try. Keep
+         trying until at least one shade lands, then open. */
+      if (!Object.keys(look).length) {
+        if (++lookHashTries < 100) setTimeout(applyLookFromHash, 120);
+        return;
+      }
+      lookApplied = true;
+      modelIdx = Number(lookHash.m) || 0;
+      const first = Object.keys(lookHash.l).find((c) => shadeFor(c));
+      if (first) catId = first;
+      openVto();
+    }
+    let lookApplied = false;
+    let lookHashTries = 0;
+    applyLookFromHash();
+
     /* Tap the model to fill the screen with it, tap again to come back. */
     const stageBox = $("vto-stage");
     const zoomBtn = $("vto-zoom-btn");
@@ -7067,9 +7114,16 @@
       const blob = await new Promise((res) => out.toBlob(res, "image/jpeg", 0.92));
       if (!blob) { showToast(T().shareFail); return; }
       const file = new File([blob], "lillo-look.jpg", { type: "image/jpeg" });
+      const link = lookUrl();
+      const caption = T().shareCaption + (link ? "\n" + link : "");
+      /* Some apps drop the caption when a file is attached, so the link also
+         goes to the clipboard: she always leaves with a way back to the look. */
+      if (link && navigator.clipboard && navigator.clipboard.writeText) {
+        try { await navigator.clipboard.writeText(link); } catch (e) {}
+      }
       try {
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], text: T().shareCaption });
+          await navigator.share({ files: [file], text: caption });
           return;
         }
       } catch (e) { if (e && e.name === "AbortError") return; }
