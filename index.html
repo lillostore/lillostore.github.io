@@ -4552,12 +4552,11 @@
      printed on the pack where the pack shows it, otherwise the product's real
      colour in words (a cream is white, a primer gel is clear) rather than a
      colour read off the box it comes in. */
-  const SW_SPEC = {
-    "new-nude-loose-powder": { hex: "#C9A98C", alpha: 0.95, label_ar: "بيج", label_en: "Beige", note_ar: "درجة البودرة زي ما هي مطبوعة على العلبة.", note_en: "The shade as printed on the pack." },
-    "new-nude-compact-powder": { hex: "#E7D3BC", alpha: 0.95, label_ar: "بيج فاتح", label_en: "Light beige", note_ar: "البودرة نفسها مش ظاهرة في الصورة، دي درجتها المعتادة.", note_en: "The powder itself is not in the photo; this is its usual shade." },
-    "disaar-vitamin-c-cream": { hex: "#F7F1E9", alpha: 0.95, label_ar: "أبيض", label_en: "White", note_ar: "الكريم لونه أبيض، اللي بيبان على البشرة لمعة خفيفة.", note_en: "The cream is white; on skin it leaves a light sheen." },
-    "rose-berry-primer": { hex: "#F1EDE7", alpha: 0.45, label_ar: "شفاف", label_en: "Clear", note_ar: "الجل شفاف، وأثره على البشرة مطفي.", note_en: "The gel is clear and leaves a matte finish." }
-  };
+  /* Removed Dec 30, 2026: this screen showed a static illustration and the
+     only tap on it just zoomed the photo, so on a phone it read as a button
+     that does nothing. Products that used it now show their photo and the
+     cart button only. The palette and model try-on paths are untouched. */
+  const SW_SPEC = {};
   const SKIN_TONES = [{ hex: "#F2D5BF", ar: "فاتح", en: "Light" }, { hex: "#D8A57C", ar: "متوسط", en: "Medium" }, { hex: "#7C4A32", ar: "غامق", en: "Deep" }];
   const L_T = {
     ar: { openPal: "شوف الباليتة", openSw: "شوفيه على البشرة", pan: "لون", tryIt: "جربيه", tryOnModel: "جربيه على الموديل",
