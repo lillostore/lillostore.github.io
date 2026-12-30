@@ -1877,6 +1877,9 @@
   .vto-look-x { font-size: 0.62rem; color: var(--accent-text); }
 
   .vto-order-btn { margin-top: 2px; }
+  .vto-share-btn { margin-top: 8px; width: 100%; padding: 11px 12px; border-radius: 14px; border: 1.5px solid var(--accent); background: var(--surface); color: var(--accent-text); font: inherit; font-weight: 800; font-size: 0.86rem; cursor: pointer; }
+  .vto-share-btn:active { transform: scale(.985); }
+  .vto-share-btn[disabled] { opacity: .55; }
 
   .vto-sel-row {
     display: flex;
@@ -2861,6 +2864,7 @@
           <span id="vto-look-items" class="vto-look-items"></span>
         </div>
         <button id="vto-order-btn" class="add-btn vto-order-btn" type="button" data-i18n="vtoOrderLook">اطلبي اللوك كله</button>
+        <button id="vto-share-btn" class="vto-share-btn" type="button" data-i18n="vtoShareLook">شير اللوك</button>
       </div>
 
       <div>
@@ -4229,6 +4233,10 @@
       vtoHint: "الدرجات اللي لسه مش في المتجر بتتطلب على واتساب في رسالة واحدة.",
       vtoLookLead: "اللوك بتاعك:",
       vtoOrderLook: "اطلبي اللوك كله",
+      vtoShareLook: "شير اللوك",
+      shareSaved: "اتحفظت الصورة — ابعتها لأي حد",
+      shareFail: "مقدرتش أجهز الصورة، جربي تاني",
+      shareCaption: "جربت اللوك ده على ليلو ستور 👇\nlillostore.github.io",
       vtoClear: "امسحي الدرجة",
       vtoRemove: "شيلها من اللوك",
       vtoAddedLook: function (n) { return n + " في السلة — افتحي السلة وكملي الأوردر"; },
@@ -4358,6 +4366,10 @@
       vtoHint: "Shades that are not in the store yet are ordered on WhatsApp in one message.",
       vtoLookLead: "Your look:",
       vtoOrderLook: "Order the whole look",
+      vtoShareLook: "Share the look",
+      shareSaved: "Saved — send it to anyone",
+      shareFail: "Could not make the picture, try again",
+      shareCaption: "I tried this look at Lillo Store 👇\nlillostore.github.io",
       vtoClear: "Clear shade",
       vtoRemove: "Remove from the look",
       vtoAddedLook: function (n) { return n + " in your cart — open the cart to finish"; },
@@ -6068,6 +6080,7 @@
     const lookBox = $("vto-look");
     const lookItemsEl = $("vto-look-items");
     const orderBtn = $("vto-order-btn");
+    const shareBtn = $("vto-share-btn");
     const closeBtn = $("close-vto-btn");
 
     const photos = {};
@@ -6203,9 +6216,16 @@
 
     function swatchHTML(s) {
       const label = (brandOf(s) ? brandOf(s) + " · " : "") + shadeLabel(s) + (s.price ? " · " + s.price + " " + T().currency : "");
+      /* A shade whose name is a code (102, 110, NC20) shows the code, not the
+         price: four foundations at one price would otherwise be four identical
+         "350"s and she could not tell them apart. Every other shade keeps the
+         price, which is what it has always shown. */
+      const code = String(s.name_en || s.name || "").trim();
+      const isCode = /^[0-9A-Za-z][0-9A-Za-z .\/-]{0,5}$/.test(code);
+      const under = isCode ? esc(code) : (s.price ? esc(s.price) : "");
       return '<button type="button" class="vto-swatch' + (s.id === (shadeFor(catId) || {}).id ? " on" : "") + '" data-shade="' + esc(s.id) + '" title="' + esc(label) + '" aria-label="' + esc(label) + '">' +
           '<span class="vto-swatch-dot" style="background:' + esc(s.hex) + '"></span>' +
-          (s.price ? '<span class="vto-swatch-price">' + esc(s.price) + "</span>" : "") +
+          (under ? '<span class="vto-swatch-price">' + under + "</span>" : "") +
         "</button>";
     }
 
@@ -6858,6 +6878,7 @@
           "</button>";
       }).join("");
       orderBtn.textContent = items.length ? T().vtoOrderLook + " (" + items.length + ")" : T().vtoOrderLook;
+      shareBtn.textContent = T().vtoShareLook;
     }
 
     function renderUI() {
@@ -7024,6 +7045,43 @@
     /* One action for the whole look. Shades with a product go to the cart,
        shades without one go to WhatsApp in a single message; a mixed look
        does both and says what it did. */
+    /* One tap turns the stage into a picture she can send to a friend. The
+       preview canvas is copied, so what she is looking at does not change, a
+       thin store strip goes under the photo, and the phone's own share sheet
+       takes it from there. Where sharing a file is not supported, it saves
+       the picture instead. */
+    async function shareLook() {
+      const src = $("vto-canvas");
+      if (!src || !src.width) return;
+      const W = src.width, H = src.height, BAR = Math.round(H * 0.085);
+      const out = document.createElement("canvas");
+      out.width = W; out.height = H + BAR;
+      const c = out.getContext("2d");
+      c.fillStyle = "#fbf9f9"; c.fillRect(0, 0, W, H + BAR);
+      try { c.drawImage(src, 0, 0); } catch (e) { showToast(T().shareFail); return; }
+      c.fillStyle = "#a66b75"; c.fillRect(0, H, W, BAR);
+      c.fillStyle = "#ffffff";
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.font = "700 " + Math.round(BAR * 0.34) + "px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+      c.fillText("Lillo Store  \u00b7  lillostore.github.io", W / 2, H + BAR / 2);
+      const blob = await new Promise((res) => out.toBlob(res, "image/jpeg", 0.92));
+      if (!blob) { showToast(T().shareFail); return; }
+      const file = new File([blob], "lillo-look.jpg", { type: "image/jpeg" });
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text: T().shareCaption });
+          return;
+        }
+      } catch (e) { if (e && e.name === "AbortError") return; }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "lillo-look.jpg";
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      showToast(T().shareSaved);
+    }
+    shareBtn.addEventListener("click", shareLook);
+
     orderBtn.addEventListener("click", () => {
       const items = lookItems();
       if (!items.length) return;
