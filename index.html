@@ -777,6 +777,8 @@
     text-decoration: none;
   }
 
+  .help-link.is-live { border-style: solid; border-color: rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.1); }
+  .help-link.is-live:hover { background: rgba(255, 255, 255, 0.17); border-color: rgba(255, 255, 255, 0.5); }
   .help-link small {
     font-size: 0.68rem;
     font-weight: 600;
@@ -2662,16 +2664,22 @@
         </div>
 
         <div class="help-links">
-          <!-- PLACEHOLDER: رابط إنستجرام — استبدل النص برابط الحساب لما يجهز -->
-          <div class="help-link" id="help-instagram">
+          <a class="help-link is-live" id="help-instagram" href="https://www.instagram.com/lilostore298/" target="_blank" rel="noopener">
             <span data-i18n="helpIg">إنستجرام</span>
-            <small data-i18n="helpSoon">يُضاف قريبًا</small>
-          </div>
-          <!-- PLACEHOLDER: رقم تليفون ثابت — استبدله بالرقم لما يجي -->
-          <div class="help-link" id="help-phone">
+            <small>@lilostore298</small>
+          </a>
+          <a class="help-link is-live" id="help-tiktok" href="https://www.tiktok.com/@lilostore08" target="_blank" rel="noopener">
+            <span data-i18n="helpTt">تيك توك</span>
+            <small>@lilostore08</small>
+          </a>
+          <a class="help-link is-live" id="help-facebook" href="https://www.facebook.com/profile.php?id=61597742892340" target="_blank" rel="noopener">
+            <span data-i18n="helpFb">فيسبوك</span>
+            <small>Lillo Store</small>
+          </a>
+          <a class="help-link is-live" id="help-phone" href="tel:+201014504354">
             <span data-i18n="helpPhone">تليفون</span>
-            <small data-i18n="helpSoon">يُضاف قريبًا</small>
-          </div>
+            <small>01014504354</small>
+          </a>
         </div>
       </div>
 
@@ -4176,6 +4184,8 @@
       helpLead: "كلمنا على واتساب في أي وقت، بنرد بسرعة.",
       helpWa: "واتساب 01014504354",
       helpIg: "إنستجرام",
+      helpTt: "تيك توك",
+      helpFb: "فيسبوك",
       helpPhone: "تليفون",
       helpSoon: "يُضاف قريبًا",
       footCity: "القاهرة، مصر",
@@ -4309,6 +4319,8 @@
       helpLead: "Message us on WhatsApp any time, we reply fast.",
       helpWa: "WhatsApp 01014504354",
       helpIg: "Instagram",
+      helpTt: "TikTok",
+      helpFb: "Facebook",
       helpPhone: "Phone",
       helpSoon: "Coming soon",
       footCity: "Cairo, Egypt",
